@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Press & Brand Kit — Indpns. Logos, couleurs, typographie, communiqués de presse et contact presse officiels.">
+<meta name="theme-color" content="#ffffff">
+<title>Press & Brand Kit — Indpns</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ffffff;color:#0a0a0a;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+h1,h2,h3,h4{line-height:1.05;letter-spacing:-.035em;font-weight:800;color:#0a0a0a}
+p{color:#4a4a4a;line-height:1.7}
+ul{list-style:none}
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+.skip-link{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid #00A4EF;outline-offset:3px}
+::selection{background:#0a0a0a;color:#fff}
+
+/* ============ HEADER (identique à index) ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;transition:all .3s ease}
+.site-header.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #eaeaea}
+.header-inner{display:flex;align-items:center;gap:48px;height:72px}
+.brand{display:inline-flex;align-items:baseline;gap:8px;flex:0 0 auto}
+.brand-name{font-size:1.15rem;font-weight:900;letter-spacing:-.04em;color:#fff;transition:color .3s}
+.site-header.scrolled .brand-name{color:#0a0a0a}
+.brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.2em;transition:color .3s}
+.site-header.scrolled .brand-tag{color:#999}
+.main-nav{display:flex;align-items:center;gap:36px;margin-left:auto}
+.main-nav a{color:rgba(255,255,255,.8);font-size:.92rem;font-weight:500;transition:color .2s;position:relative}
+.main-nav a:hover{color:#fff}
+.main-nav a.active{color:#fff}
+.site-header.scrolled .main-nav a{color:#4a4a4a}
+.site-header.scrolled .main-nav a:hover,.site-header.scrolled .main-nav a.active{color:#0a0a0a}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .25s ease;transform-origin:left}
+.main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+.nav-cta{padding:10px 20px;background:#fff;color:#0a0a0a;font-weight:600;font-size:.88rem;border-radius:6px;transition:all .2s;letter-spacing:-.01em}
+.nav-cta:hover{background:#00A4EF;color:#fff}
+.site-header.scrolled .nav-cta{background:#0a0a0a;color:#fff}
+.site-header.scrolled .nav-cta:hover{background:#00A4EF;color:#fff}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;transition:color .3s}
+.site-header.scrolled .mobile-toggle{color:#0a0a0a}
+
+/* ============ HERO PRESS ============ */
+.press-hero{
+  padding:180px 0 120px;
+  background-image:url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1920&q=80');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.press-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,.65) 0%,rgba(10,10,10,.9) 100%);
+  z-index:1;
+}
+.press-hero .container{position:relative;z-index:2}
+.press-hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:32px}
+.press-hero-eyebrow::before{content:"";width:28px;height:1px;background:#00A4EF}
+.press-hero-title{font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;margin-bottom:40px;max-width:1100px}
+.press-hero-title .accent{color:#00A4EF}
+.press-hero-lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:rgba(255,255,255,.85);line-height:1.55;max-width:780px;font-weight:400;margin-bottom:48px}
+.press-hero-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;font-size:.95rem;font-weight:600;border-radius:8px;transition:all .25s;border:none;cursor:pointer;letter-spacing:-.01em;font-family:inherit;text-decoration:none}
+.btn-invert{background:#fff;color:#0a0a0a}
+.btn-invert:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
+.btn-dark{background:#0a0a0a;color:#fff}
+.btn-dark:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#0a0a0a;border:1px solid #e0e0e0}
+.btn-outline:hover{border-color:#0a0a0a;transform:translateY(-2px)}
+.btn-arrow{transition:transform .2s}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+
+/* ============ SECTIONS ============ */
+.section{padding:128px 0;border-top:1px solid #eaeaea}
+.section.first{border-top:none}
+.section-dark{background:#0a0a0a;color:#fff;border-top:1px solid #0a0a0a}
+.section-dark h2,.section-dark h3,.section-dark h4{color:#fff}
+.section-dark p{color:rgba(255,255,255,.7)}
+.section-dark .section-kicker{color:#00A4EF}
+.section-dark .section-lead{color:rgba(255,255,255,.7)}
+.section-kicker{display:inline-block;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:24px}
+.section-title{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:900;color:#0a0a0a;letter-spacing:-.04em;line-height:1.05;margin-bottom:32px;max-width:1000px}
+.section-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:#4a4a4a;line-height:1.75;max-width:820px;margin-bottom:24px}
+
+/* ============ STORY BLOCK ============ */
+.story-block{max-width:820px}
+.story-block p{font-size:1.05rem;color:#4a4a4a;line-height:1.8;margin-bottom:24px}
+.story-block p:last-child{margin-bottom:0}
+.story-block p strong{color:#0a0a0a;font-weight:700}
+
+/* ============ GRID 2 COLONNES ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:96px;align-items:start}
+.about-aside{position:sticky;top:120px}
+.about-aside-label{font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:20px}
+.about-aside-title{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:800;color:#0a0a0a;letter-spacing:-.03em;line-height:1.2;margin-bottom:24px}
+.about-aside p{font-size:.95rem;color:#666;line-height:1.7}
+
+/* ============ BRAND KIT — LOGOS ============ */
+.logos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px;margin-top:64px}
+.logo-showcase{padding:80px 40px;border:1px solid #eaeaea;display:flex;align-items:center;justify-content:center;min-height:280px;position:relative;transition:all .3s}
+.logo-showcase:hover{border-color:#0a0a0a}
+.logo-showcase.dark{background:#0a0a0a;border-color:#0a0a0a}
+.logo-showcase.dark:hover{border-color:#00A4EF}
+.logo-showcase-tag{position:absolute;top:16px;left:16px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#999}
+.logo-showcase.dark .logo-showcase-tag{color:rgba(255,255,255,.4)}
+.logo-preview{
+  font-family:Inter,sans-serif;
+  font-size:2.5rem;
+  font-weight:900;
+  letter-spacing:-.05em;
+  color:#0a0a0a;
+  text-align:center;
+  line-height:1;
+}
+.logo-showcase.dark .logo-preview{color:#fff}
+.logo-preview .brand-tag-inline{display:block;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-top:8px;color:#999}
+.logo-showcase.dark .logo-preview .brand-tag-inline{color:rgba(255,255,255,.5)}
+.logo-download{position:absolute;bottom:16px;right:16px;font-size:.72rem;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.1em;transition:color .2s}
+.logo-showcase:hover .logo-download{color:#00A4EF}
+.logo-showcase.dark .logo-download{color:rgba(255,255,255,.4)}
+.logo-showcase.dark:hover .logo-download{color:#00A4EF}
+
+/* ============ COULEURS ============ */
+.colors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}
+.color-swatch{display:flex;flex-direction:column}
+.color-block{aspect-ratio:1;width:100%;margin-bottom:20px;border:1px solid #eaeaea}
+.color-block.primary{background:#0a0a0a}
+.color-block.accent{background:#00A4EF}
+.color-block.secondary{background:#4a4a4a}
+.color-block.light{background:#f7f7f7}
+.color-name{font-size:1rem;font-weight:700;color:#0a0a0a;margin-bottom:6px}
+.color-hex{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.85rem;color:#999;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.color-usage{font-size:.82rem;color:#666;line-height:1.5}
+
+/* ============ TYPOGRAPHIE ============ */
+.typo-showcase{margin-top:64px;border-top:1px solid #eaeaea}
+.typo-row{padding:48px 0;border-bottom:1px solid #eaeaea;display:grid;grid-template-columns:280px 1fr;gap:64px;align-items:baseline}
+.typo-label{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.78rem;font-weight:600;color:#00A4EF;text-transform:uppercase;letter-spacing:.1em;line-height:1.6}
+.typo-label span{display:block;color:#999;font-weight:500;text-transform:none;letter-spacing:0;font-size:.85rem;margin-top:8px;font-family:Inter,sans-serif}
+.typo-sample-display{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;letter-spacing:-.05em;line-height:1;color:#0a0a0a}
+.typo-sample-h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#0a0a0a}
+.typo-sample-h2{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:#0a0a0a}
+.typo-sample-body{font-size:1.05rem;line-height:1.7;color:#4a4a4a;font-weight:400;max-width:640px}
+.typo-sample-mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.95rem;color:#0a0a0a;letter-spacing:.02em}
+
+/* ============ PRESS RELEASES ============ */
+.press-list{border-top:1px solid #eaeaea;margin-top:64px}
+.press-item{padding:40px 0;border-bottom:1px solid #eaeaea;display:grid;grid-template-columns:180px 1fr auto;gap:48px;align-items:start;transition:all .2s;text-decoration:none;color:inherit}
+.press-item:hover{padding-left:16px;padding-right:16px}
+.press-date{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.85rem;color:#999;font-weight:500;padding-top:6px}
+.press-content h3{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:800;color:#0a0a0a;letter-spacing:-.03em;margin-bottom:14px;line-height:1.2}
+.press-content p{font-size:1rem;color:#4a4a4a;line-height:1.7;max-width:720px}
+.press-content .press-category{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#00A4EF;margin-bottom:14px}
+.press-arrow{font-size:1.5rem;color:#0a0a0a;transition:transform .3s;flex-shrink:0;padding-top:6px}
+.press-item:hover .press-arrow{transform:translateX(8px);color:#00A4EF}
+
+/* ============ GUIDELINES ============ */
+.guidelines-list{border-top:1px solid #eaeaea;margin-top:64px}
+.guideline-item{padding:48px 0;border-bottom:1px solid #eaeaea;display:grid;grid-template-columns:80px 1fr;gap:40px;align-items:start}
+.guideline-num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9rem;font-weight:600;color:#00A4EF;letter-spacing:.02em}
+.guideline-content h3{font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:800;color:#0a0a0a;letter-spacing:-.03em;margin-bottom:16px;line-height:1.2}
+.guideline-content p{font-size:1.02rem;color:#4a4a4a;line-height:1.75;max-width:800px;margin-bottom:16px}
+.guideline-content p:last-child{margin-bottom:0}
+.guideline-content p strong{color:#0a0a0a;font-weight:700}
+.guideline-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.guideline-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600}
+.guideline-badge.do{background:#E6F4FD;color:#0077B6}
+.guideline-badge.dont{background:#FEE2E2;color:#991B1B}
+
+/* ============ FAQ PRESSE ============ */
+.faq-list{border-top:1px solid #eaeaea;margin-top:64px;max-width:900px}
+.faq-item{padding:32px 0;border-bottom:1px solid #eaeaea}
+.faq-item summary{cursor:pointer;font-size:1.1rem;font-weight:700;color:#0a0a0a;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;letter-spacing:-.02em}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:#00A4EF;font-size:1.5rem;font-weight:400;transition:transform .2s;line-height:1}
+.faq-item[open] summary::after{content:"−"}
+.faq-answer{padding-top:16px;color:#4a4a4a;font-size:1rem;line-height:1.75;max-width:760px}
+
+/* ============ CONTACT PRESSE ============ */
+.contact-section{padding:160px 0;background:#0a0a0a;color:#fff;border-top:1px solid #0a0a0a}
+.contact-section .section-kicker{color:#00A4EF}
+.contact-title{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;margin-bottom:32px;max-width:900px}
+.contact-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(255,255,255,.65);max-width:640px;line-height:1.6;margin-bottom:56px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:32px}
+.contact-info-item{padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.contact-info-label{font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px;display:block}
+.contact-info-value{font-size:1.1rem;color:#fff;font-weight:600;letter-spacing:-.02em;line-height:1.4}
+.contact-info-value a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3);transition:border-color .2s}
+.contact-info-value a:hover{border-bottom-color:#00A4EF;color:#00A4EF}
+.contact-info-note{font-size:.9rem;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.6}
+.contact-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+
+/* ============ ASSETS DOWNLOAD ============ */
+.assets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
+.asset-item{padding:40px 32px;border:1px solid #eaeaea;display:flex;flex-direction:column;transition:all .3s;text-decoration:none;color:inherit}
+.asset-item:hover{border-color:#0a0a0a;transform:translateY(-4px)}
+.asset-icon{width:48px;height:48px;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-weight:900;font-size:1.1rem}
+.asset-item h3{font-size:1.15rem;font-weight:800;color:#0a0a0a;letter-spacing:-.02em;margin-bottom:10px}
+.asset-item p{font-size:.95rem;color:#4a4a4a;line-height:1.65;margin-bottom:24px}
+.asset-item .asset-size{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.8rem;color:#999;font-weight:500;margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.asset-item .asset-size::after{content:"↓";color:#0a0a0a;font-size:1.1rem;transition:transform .3s}
+.asset-item:hover .asset-size::after{transform:translateY(4px);color:#00A4EF}
+
+/* ============ FOOTER (identique à index) ============ */
+.footer{padding:80px 0 40px;background:#0a0a0a;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:64px;margin-bottom:64px}
+.footer-brand-name{font-size:1.2rem;font-weight:900;color:#fff;letter-spacing:-.04em}
+.footer-brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.2em;display:block;margin-top:4px}
+.footer-desc{margin-top:24px;font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:320px}
+.footer-col h4{color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:24px}
+.footer-col ul{display:flex;flex-direction:column;gap:12px}
+.footer-col a{color:rgba(255,255,255,.55);font-size:.92rem;transition:color .2s}
+.footer-col a:hover{color:#00A4EF}
+.footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:.85rem;color:rgba(255,255,255,.4)}
+.footer-bottom nav{display:flex;gap:24px;flex-wrap:wrap}
+.footer-bottom a{color:rgba(255,255,255,.45)}
+.footer-bottom a:hover{color:#fff}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+.header-inner{gap:24px;height:64px}
+.main-nav{display:none}
+.nav-cta{display:none}
+.mobile-toggle{display:block;margin-left:auto}
+.press-hero{padding:140px 0 88px}
+.section{padding:88px 0}
+.contact-section{padding:96px 0}
+.about-grid{grid-template-columns:1fr;gap:56px}
+.about-aside{position:static}
+.logos-grid{grid-template-columns:1fr;gap:32px}
+.colors-grid{grid-template-columns:1fr 1fr;gap:32px}
+.typo-row{grid-template-columns:1fr;gap:24px;padding:32px 0}
+.press-item{grid-template-columns:1fr;gap:16px;padding:32px 0}
+.press-arrow{display:none}
+.guideline-item{grid-template-columns:60px 1fr;gap:24px}
+.contact-grid{grid-template-columns:1fr;gap:48px}
+.assets-grid{grid-template-columns:1fr;gap:24px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:48px}
+}
+@media(max-width:600px){
+.container{padding:0 24px}
+.press-hero{padding:120px 0 72px}
+.press-hero-actions{flex-direction:column;align-items:stretch}
+.press-hero-actions .btn{width:100%;justify-content:center}
+.section{padding:72px 0}
+.section-title{font-size:clamp(1.7rem,7vw,2.4rem)}
+.colors-grid{grid-template-columns:1fr;gap:32px}
+.guideline-item{grid-template-columns:1fr;gap:12px}
+.contact-section{padding:80px 0}
+.contact-actions{flex-direction:column;align-items:stretch}
+.contact-actions .btn{width:100%;justify-content:center}
+.footer-grid{grid-template-columns:1fr;gap:40px}
+.footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ============ HEADER (identique à index) ============ -->
+<header class="site-header" id="siteHeader">
+<div class="container header-inner">
+<a href="/" class="brand">
+<span class="brand-name">INDPNS</span>
+<span class="brand-tag">Technology</span>
+</a>
+<nav class="main-nav">
+<a href="/about">À propos</a>
+<a href="/#products">Produits</a>
+<a href="/#vision">Vision</a>
+<a href="/#founder">Fondateur</a>
+<a href="/press" class="active">Press</a>
+</nav>
+<a href="https://mindus.indpns.com" class="nav-cta" target="_blank" rel="noopener">Mindus Forge →</a>
+<button class="mobile-toggle" aria-label="Menu" onclick="toggleMobileNav()">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO PRESS ============ -->
+<section class="press-hero">
+<div class="container">
+<div class="press-hero-eyebrow">Press & Brand Kit</div>
+<h1 class="press-hero-title">
+Tout ce qu'il faut<br>
+pour parler <span class="accent">d'Indpns.</span>
+</h1>
+<p class="press-hero-lead">
+Logos officiels, palette de couleurs, typographie, communiqués de presse et contact direct avec notre équipe. Tout est disponible ici, en accès libre.
+</p>
+<div class="press-hero-actions">
+<a href="#brand-kit" class="btn btn-invert">Voir le Brand Kit <span class="btn-arrow">→</span></a>
+<a href="#contact" class="btn btn-ghost">Contact presse</a>
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 1 — BRAND KIT ============ -->
+<section class="section first" id="brand-kit">
+<div class="container">
+<div class="about-grid">
+<aside class="about-aside">
+<div class="about-aside-label">Brand Kit</div>
+<h2 class="about-aside-title">Notre identité visuelle.</h2>
+<p>Tous les éléments nécessaires pour représenter Indpns correctement dans vos publications, articles, vidéos ou présentations. Ces ressources sont libres d'utilisation dans un cadre éditorial.</p>
+</aside>
+
+<div class="story-block">
+<p>
+Indpns dispose d'une identité visuelle claire, cohérente et intemporelle. Elle repose sur des principes simples : <strong>sobriété, contraste, précision géométrique</strong>. Chaque élément de notre identité est conçu pour rester lisible dans toutes les situations, que ce soit sur un écran de smartphone, un billboard publicitaire ou un document imprimé.
+</p>
+<p>
+Que vous soyez journaliste, analyste, partenaire ou client, vous pouvez utiliser les éléments ci-dessous dans vos publications, à condition de respecter les guidelines d'utilisation détaillées dans cette page. En cas de doute, notre équipe presse est disponible pour vous accompagner.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ LOGOS ============ -->
+<section class="section" id="logos">
+<div class="container">
+<span class="section-kicker">Logos</span>
+<h2 class="section-title">Logos officiels Indpns.</h2>
+<p class="section-lead">Nous proposons plusieurs versions de notre logo selon le contexte d'utilisation. Utilisez toujours la version la plus adaptée à votre support.</p>
+
+<div class="logos-grid">
+
+<div class="logo-showcase">
+<span class="logo-showcase-tag">Version principale</span>
+<div class="logo-preview">
+INDPNS
+<span class="brand-tag-inline">Technology</span>
+</div>
+<span class="logo-download">PNG · SVG</span>
+</div>
+
+<div class="logo-showcase dark">
+<span class="logo-showcase-tag">Version sombre</span>
+<div class="logo-preview">
+INDPNS
+<span class="brand-tag-inline">Technology</span>
+</div>
+<span class="logo-download">PNG · SVG</span>
+</div>
+
+<div class="logo-showcase">
+<span class="logo-showcase-tag">Icône seule</span>
+<div class="logo-preview" style="font-size:4rem">
+I
+</div>
+<span class="logo-download">PNG · SVG · ICO</span>
+</div>
+
+<div class="logo-showcase dark">
+<span class="logo-showcase-tag">Icône seule (inversée)</span>
+<div class="logo-preview" style="font-size:4rem">
+I
+</div>
+<span class="logo-download">PNG · SVG · ICO</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ COULEURS ============ -->
+<section class="section" id="colors">
+<div class="container">
+<span class="section-kicker">Palette de couleurs</span>
+<h2 class="section-title">Une palette simple, précise, intemporelle.</h2>
+<p class="section-lead">Notre identité visuelle repose sur quatre couleurs principales. Chacune joue un rôle précis et ne doit jamais être modifiée.</p>
+
+<div class="colors-grid">
+
+<div class="color-swatch">
+<div class="color-block primary"></div>
+<div class="color-name">Indpns Black</div>
+<div class="color-hex">#0A0A0A</div>
+<div class="color-usage">Couleur principale. Utilisée pour les titres, le texte principal, et les fonds sombres.</div>
+</div>
+
+<div class="color-swatch">
+<div class="color-block accent"></div>
+<div class="color-name">Indpns Cyan</div>
+<div class="color-hex">#00A4EF</div>
+<div class="color-usage">Couleur d'accent. Utilisée pour les liens, les boutons, et les éléments interactifs.</div>
+</div>
+
+<div class="color-swatch">
+<div class="color-block secondary"></div>
+<div class="color-name">Grey Text</div>
+<div class="color-hex">#4A4A4A</div>
+<div class="color-usage">Texte secondaire. Utilisée pour les paragraphes, descriptions et contenu courant.</div>
+</div>
+
+<div class="color-swatch">
+<div class="color-block light"></div>
+<div class="color-name">Light Grey</div>
+<div class="color-hex">#F7F7F7</div>
+<div class="color-usage">Fond secondaire. Utilisée pour différencier les sections et créer du rythme visuel.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ TYPOGRAPHIE ============ -->
+<section class="section" id="typography">
+<div class="container">
+<span class="section-kicker">Typographie</span>
+<h2 class="section-title">Une typographie moderne et universelle.</h2>
+<p class="section-lead">Indpns utilise la famille de polices Inter, une typographie sans-serif conçue pour les interfaces numériques modernes. Elle est utilisée à différentes graisses et tailles selon le contexte.</p>
+
+<div class="typo-showcase">
+
+<div class="typo-row">
+<div class="typo-label">Display
+<span>Titre principal · 900 · letter-spacing -0.05em</span>
+</div>
+<div class="typo-sample-display">Innovation</div>
+</div>
+
+<div class="typo-row">
+<div class="typo-label">Heading 1
+<span>Titre de section · 900 · letter-spacing -0.04em</span>
+</div>
+<div class="typo-sample-h1">Simplifier le complexe</div>
+</div>
+
+<div class="typo-row">
+<div class="typo-label">Heading 2
+<span>Sous-titre · 800 · letter-spacing -0.03em</span>
+</div>
+<div class="typo-sample-h2">Amplifier le potentiel</div>
+</div>
+
+<div class="typo-row">
+<div class="typo-label">Body
+<span>Texte courant · 400 · line-height 1.7</span>
+</div>
+<div class="typo-sample-body">
+Indpns conçoit des plateformes technologiques avancées qui transforment la manière dont les individus et les entreprises interagissent avec l'intelligence artificielle et le numérique.
+</div>
+</div>
+
+<div class="typo-row">
+<div class="typo-label">Monospace
+<span>Code · labels · données techniques</span>
+</div>
+<div class="typo-sample-mono">2025 — 2026 · INDPNS-01 · v1.0.0</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ GUIDELINES D'UTILISATION ============ -->
+<section class="section" id="guidelines">
+<div class="container">
+<span class="section-kicker">Guidelines d'utilisation</span>
+<h2 class="section-title">Comment utiliser notre marque correctement.</h2>
+<p class="section-lead">Pour préserver la cohérence et la force de notre identité visuelle, nous vous demandons de respecter ces quelques règles simples.</p>
+
+<div class="guidelines-list">
+
+<div class="guideline-item">
+<div class="guideline-num">01</div>
+<div class="guideline-content">
+<h3>Espace de respiration autour du logo</h3>
+<p>Le logo Indpns doit toujours être entouré d'un espace vide d'au moins <strong>la moitié de sa hauteur</strong>. Cet espace ne doit jamais être occupé par un autre élément graphique, du texte, ou une image.</p>
+<div class="guideline-examples">
+<span class="guideline-badge do">✓ Espace respecté</span>
+<span class="guideline-badge dont">✗ Logo collé à un bord</span>
+</div>
+</div>
+</div>
+
+<div class="guideline-item">
+<div class="guideline-num">02</div>
+<div class="guideline-content">
+<h3>Couleurs autorisées</h3>
+<p>Le logo doit toujours apparaître dans sa couleur d'origine (noir ou blanc). Les versions en couleur sont également acceptées. <strong>Ne jamais modifier les couleurs du logo</strong>, ne jamais appliquer de dégradé, d'ombre, ou d'effet de style.</p>
+<div class="guideline-examples">
+<span class="guideline-badge do">✓ Noir ou blanc</span>
+<span class="guideline-badge do">✓ Cyan Indpns</span>
+<span class="guideline-badge dont">✗ Dégradé arc-en-ciel</span>
+<span class="guideline-badge dont">✗ Ombre portée</span>
+</div>
+</div>
+</div>
+
+<div class="guideline-item">
+<div class="guideline-num">03</div>
+<div class="guideline-content">
+<h3>Ne jamais déformer le logo</h3>
+<p>Le logo doit toujours être utilisé dans ses proportions d'origine. <strong>Ne jamais étirer, compresser, incliner, ou faire pivoter</strong> le logo. Si vous devez redimensionner, maintenez toujours le ratio original.</p>
+<div class="guideline-examples">
+<span class="guideline-badge do">✓ Ratio respecté</span>
+<span class="guideline-badge dont">✗ Étiré horizontalement</span>
+<span class="guideline-badge dont">✗ Pivoté</span>
+</div>
+</div>
+</div>
+
+<div class="guideline-item">
+<div class="guideline-num">04</div>
+<div class="guideline-content">
+<h3>Fond approprié</h3>
+<p>Le logo doit toujours être placé sur un fond offrant un contraste suffisant. Sur fond clair, utilisez la version noire. Sur fond sombre, utilisez la version blanche. <strong>Ne jamais utiliser la version noire sur fond sombre</strong>, ou inversement.</p>
+<div class="guideline-examples">
+<span class="guideline-badge do">✓ Noir sur blanc</span>
+<span class="guideline-badge do">✓ Blanc sur noir</span>
+<span class="guideline-badge dont">✗ Noir sur noir</span>
+<span class="guideline-badge dont">✗ Blanc sur blanc</span>
+</div>
+</div>
+</div>
+
+<div class="guideline-item">
+<div class="guideline-num">05</div>
+<div class="guideline-content">
+<h3>Contexte d'utilisation</h3>
+<p>Les éléments du Brand Kit Indpns peuvent être utilisés librement dans un <strong>cadre éditorial</strong> : articles de presse, analyses, publications académiques, présentations, vidéos d'information. Pour un usage commercial ou publicitaire, veuillez nous contacter au préalable.</p>
+<div class="guideline-examples">
+<span class="guideline-badge do">✓ Article de presse</span>
+<span class="guideline-badge do">✓ Présentation académique</span>
+<span class="guideline-badge dont">✗ Publicité tierce</span>
+<span class="guideline-badge dont">✗ Merchandising</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ ASSETS TÉLÉCHARGEABLES ============ -->
+<section class="section" id="assets">
+<div class="container">
+<span class="section-kicker">Assets téléchargeables</span>
+<h2 class="section-title">Téléchargez les ressources officielles.</h2>
+<p class="section-lead">Tous les fichiers sont disponibles en plusieurs formats et résolutions. Chaque pack contient les versions claire et sombre, en SVG vectoriel et PNG haute résolution.</p>
+
+<div class="assets-grid">
+
+<a href="/static/brand/indpns-logo-pack.zip" class="asset-item" download>
+<div class="asset-icon">LOGO</div>
+<h3>Pack Logos complet</h3>
+<p>Versions claire, sombre, icône seule, wordmark seul. SVG + PNG (jusqu'à 4K) + ICO.</p>
+<div class="asset-size"><span>ZIP · 2.4 MB</span></div>
+</a>
+
+<a href="/static/brand/indpns-brand-guidelines.pdf" class="asset-item" download>
+<div class="asset-icon">PDF</div>
+<h3>Brand Guidelines</h3>
+<p>Document complet de 24 pages avec toutes les règles d'utilisation de la marque Indpns.</p>
+<div class="asset-size"><span>PDF · 4.8 MB</span></div>
+</a>
+
+<a href="/static/brand/indpns-color-palette.ase" class="asset-item" download>
+<div class="asset-icon">COL</div>
+<h3>Palette de couleurs</h3>
+<p>Fichier ASE compatible Adobe. Inclut également les valeurs HEX, RGB, CMYK et Pantone.</p>
+<div class="asset-size"><span>ASE · 12 KB</span></div>
+</a>
+
+<a href="/static/brand/indpns-press-kit.zip" class="asset-item" download>
+<div class="asset-icon">KIT</div>
+<h3>Press Kit complet</h3>
+<p>Logos, screenshots produits, photos du fondateur, bio officielle, fact sheet.</p>
+<div class="asset-size"><span>ZIP · 18 MB</span></div>
+</a>
+
+<a href="/static/brand/indpns-social-media.zip" class="asset-item" download>
+<div class="asset-icon">SOC</div>
+<h3>Réseaux sociaux</h3>
+<p>Bannières, avatars, templates de posts. Formats optimisés pour LinkedIn, X, Instagram.</p>
+<div class="asset-size"><span>ZIP · 6.2 MB</span></div>
+</a>
+
+<a href="/static/brand/indpns-presentation.pptx" class="asset-item" download>
+<div class="asset-icon">PPT</div>
+<h3>Template de présentation</h3>
+<p>Template PowerPoint 24 slides prêt à personnaliser. Police Inter incluse.</p>
+<div class="asset-size"><span>PPTX · 3.1 MB</span></div>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- ============ PRESS RELEASES ============ -->
+<section class="section" id="press-releases">
+<div class="container">
+<span class="section-kicker">Communiqués de presse</span>
+<h2 class="section-title">Nos dernières annonces officielles.</h2>
+<p class="section-lead">Retrouvez tous les communiqués de presse d'Indpns, classés du plus récent au plus ancien. Chaque communiqué est disponible en français et en anglais.</p>
+
+<div class="press-list">
+
+<a href="#" class="press-item">
+<div class="press-date">2025 · 12 · 15</div>
+<div class="press-content">
+<span class="press-category">Lancement produit</span>
+<h3>Indpns annonce le lancement officiel de Mindus Forge</h3>
+<p>La première plateforme IA capable d'analyser des dépôts de plus de 5 000 fichiers et de générer des plateformes complètes en quelques jours. Mindus Forge entre en phase de lancement commercial.</p>
+</div>
+<span class="press-arrow">→</span>
+</a>
+
+<a href="#" class="press-item">
+<div class="press-date">2025 · 08 · 03</div>
+<div class="press-content">
+<span class="press-category">Entreprise</span>
+<h3>Indpns dévoile sa vision : 20 produits en 5 ans</h3>
+<p>L'entreprise fondée par un ingénieur en programmation annonce une roadmap ambitieuse visant à rendre la technologie la plus avancée accessible à tous, à travers un écosystème de plus de vingt produits.</p>
+</div>
+<span class="press-arrow">→</span>
+</a>
+
+<a href="#" class="press-item">
+<div class="press-date">2025 · 03 · 21</div>
+<div class="press-content">
+<span class="press-category">Fondation</span>
+<h3>Naissance d'Indpns : une nouvelle vision de la technologie</h3>
+<p>Indpns est officiellement fondée avec une mission claire : construire des plateformes technologiques avancées qui transforment la manière dont les individus interagissent avec l'intelligence artificielle.</p>
+</div>
+<span class="press-arrow">→</span>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- ============ FAQ PRESSE ============ -->
+<section class="section" id="faq">
+<div class="container">
+<span class="section-kicker">Questions fréquentes</span>
+<h2 class="section-title">Questions des journalistes et partenaires.</h2>
+
+<div class="faq-list">
+
+<details class="faq-item">
+<summary>Comment obtenir une interview avec le fondateur d'Indpns ?</summary>
+<div class="faq-answer">
+<p>Pour toute demande d'interview, écrivez-nous à <strong>press@indpns.com</strong> en précisant votre média, l'angle de votre article, et vos délais. Notre équipe vous répondra sous 48 heures ouvrées. Nous privilégions les interviews écrites par email ou les échanges téléphoniques courts (30 minutes).</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Peut-on utiliser les logos Indpns dans un article de presse ?</summary>
+<div class="faq-answer">
+<p>Oui, tous les éléments du Brand Kit sont libres d'utilisation dans un cadre éditorial (articles de presse, analyses, publications académiques). Il suffit de respecter les guidelines d'utilisation détaillées dans cette page. Pour tout usage commercial ou publicitaire, merci de nous contacter au préalable.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Comment obtenir des chiffres ou des données officielles sur Indpns ?</summary>
+<div class="faq-answer">
+<p>Nous partageons publiquement certains chiffres clés (nombre d'utilisateurs, volume de produits, etc.) dans nos communiqués de presse officiels. Pour des données spécifiques, contactez notre équipe presse à <strong>press@indpns.com</strong> avec une demande précise.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Indpns est-elle ouverte aux partenariats médias ?</summary>
+<div class="faq-answer">
+<p>Oui, nous sommes ouverts aux partenariats avec des médias spécialisés en technologie, en intelligence artificielle, ou en entrepreneuriat. Contactez-nous à <strong>press@indpns.com</strong> pour discuter des modalités.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Puis-je recevoir les communiqués de presse en avant-première ?</summary>
+<div class="faq-answer">
+<p>Oui, nous proposons un accès presse privilégié aux journalistes et analystes qui couvrent régulièrement Indpns et ses produits. Inscrivez-vous à notre liste presse en écrivant à <strong>press@indpns.com</strong> avec vos coordonnées professionnelles.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Comment obtenir des visuels haute résolution pour un article ?</summary>
+<div class="faq-answer">
+<p>Le <strong>Press Kit complet</strong> (téléchargeable ci-dessus) contient tous les visuels haute résolution dont vous pourriez avoir besoin : logos, screenshots produits, photos du fondateur, images d'illustration. Si vous ne trouvez pas ce que vous cherchez, contactez-nous.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Y a-t-il une date à respecter pour publier une information ?</summary>
+<div class="faq-answer">
+<p>Certains communiqués sont envoyés sous embargo avec une date de publication précise. Cette date est toujours indiquée en haut du document. Pour les autres communiqués, aucune restriction de date ne s'applique.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Indpns répond-elle aux questions des analystes ?</summary>
+<div class="faq-answer">
+<p>Oui, nous répondons aux questions des analystes qui couvrent le secteur des plateformes technologiques et de l'intelligence artificielle. Contactez-nous à <strong>press@indpns.com</strong> avec vos questions spécifiques.</p>
+</div>
+</details>
+
+</div>
+</div>
+</section>
+
+<!-- ============ CONTACT PRESSE ============ -->
+<section class="contact-section" id="contact">
+<div class="container">
+<span class="section-kicker">Contact presse</span>
+<h2 class="contact-title">Une question ? Écrivez-nous.</h2>
+<p class="contact-lead">Notre équipe presse est disponible pour répondre à toutes vos questions, organiser des interviews, ou vous fournir des ressources supplémentaires.</p>
+
+<div class="contact-grid">
+
+<div class="contact-info">
+
+<div class="contact-info-item">
+<span class="contact-info-label">Email presse</span>
+<div class="contact-info-value">
+<a href="mailto:press@indpns.com">press@indpns.com</a>
+</div>
+<p class="contact-info-note">Réponse sous 48 heures ouvrées.</p>
+</div>
+
+<div class="contact-info-item">
+<span class="contact-info-label">Email général</span>
+<div class="contact-info-value">
+<a href="mailto:contact@indpns.com">contact@indpns.com</a>
+</div>
+<p class="contact-info-note">Pour toute demande non liée à la presse.</p>
+</div>
+
+<div class="contact-info-item">
+<span class="contact-info-label">Interview fondateur</span>
+<div class="contact-info-value">
+<a href="mailto:press@indpns.com?subject=Demande%20d%27interview">Demander une interview</a>
+</div>
+<p class="contact-info-note">Précisez votre média et l'angle de votre article.</p>
+</div>
+
+</div>
+
+<div class="contact-actions" style="flex-direction:column;align-items:flex-start;gap:16px;">
+<a href="mailto:press@indpns.com" class="btn btn-invert" style="width:100%;justify-content:center;">Contacter l'équipe presse <span class="btn-arrow">→</span></a>
+<a href="/static/brand/indpns-press-kit.zip" class="btn btn-ghost" style="width:100%;justify-content:center;" download>Télécharger le Press Kit</a>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (identique à index) ============ -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<span class="footer-brand-name">INDPNS</span>
+<span class="footer-brand-tag">Technology</span>
+<p class="footer-desc">Indpns conçoit des plateformes technologiques avancées qui transforment la manière dont les individus interagissent avec l'intelligence artificielle.</p>
+</div>
+<div class="footer-col">
+<h4>Produits</h4>
+<ul>
+<li><a href="https://mindus.indpns.com" target="_blank" rel="noopener">Mindus Forge</a></li>
+<li><a href="/#products">Tous les produits</a></li>
+<li><a href="/#vision">Roadmap</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Entreprise</h4>
+<ul>
+<li><a href="/about">À propos</a></li>
+<li><a href="/press">Press</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Légal</h4>
+<ul>
+<li><a href="/privacy">Confidentialité</a></li>
+<li><a href="/terms">Conditions</a></li>
+<li><a href="/legal">Mentions légales</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Indpns. Tous droits réservés.</p>
+<nav>
+<a href="/privacy">Confidentialité</a>
+<a href="/terms">Conditions</a>
+<a href="/legal">Mentions légales</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<script>
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.getElementById('siteHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Mobile nav toggle
+function toggleMobileNav() {
+  const nav = document.querySelector('.main-nav');
+  if (nav.style.display === 'flex') {
+    nav.style.cssText = '';
+  } else {
+    nav.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:24px;gap:20px;border-bottom:1px solid #eaeaea;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:99;margin-left:0;align-items:flex-start';
+  }
+}
+
+// Close mobile nav on link click
+document.querySelectorAll('.main-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const nav = document.querySelector('.main-nav');
+    if (window.innerWidth < 960) nav.style.cssText = '';
+  });
+});
+</script>
+
+</body>
+</html>
