@@ -444,4 +444,222 @@ Contrairement à la majorité des outils existants, Mindus Forge ne se contente 
 <div class="cs-block">
 <div class="cs-block-label">
 <div class="cs-block-num">Défi 01</div>
-<h3 class="cs-block-title">Analyser 5 000+ fichiers sans exploser le contexte</h3
+<h3 class="cs-block-title">Analyser 5 000+ fichiers sans exploser le contexte</h3>
+</div>
+<div class="cs-block-content">
+<p>
+La première difficulté majeure a été technique. Les modèles de langage actuels ont une limite stricte sur la quantité de texte qu'ils peuvent traiter simultanément. Or, analyser un dépôt complet de 5 000 fichiers signifie traiter plusieurs millions de lignes de code. <strong>Aucun modèle IA existant ne peut absorber une telle quantité d'information en une seule fois.</strong>
+</p>
+<p>
+Nous avons dû concevoir une architecture multi-niveaux. Plutôt que de tout envoyer au modèle, nous avons construit un système qui analyse d'abord la structure globale du dépôt, identifie les fichiers critiques, extrait les informations essentielles (conventions, dépendances, patterns), et construit une représentation compressée du projet. Cette représentation est ensuite utilisée pour guider les générations futures.
+</p>
+<p>
+Cette approche a nécessité plusieurs mois de recherche et d'expérimentation. Chaque décision architecturale était un compromis entre précision et performance. Finalement, nous avons abouti à un système capable d'analyser n'importe quel dépôt en quelques minutes, quelle que soit sa taille.
+</p>
+</div>
+</div>
+
+<div class="cs-block">
+<div class="cs-block-label">
+<div class="cs-block-num">Défi 02</div>
+<h3 class="cs-block-title">Générer du code qui fonctionne vraiment</h3>
+</div>
+<div class="cs-block-content">
+<p>
+Générer du code qui compile est une chose. <strong>Générer du code qui fonctionne dans un contexte réel en est une autre.</strong> Les outils IA existants produisent souvent du code syntaxiquement correct, mais qui ne s'intègre pas au projet, utilise des dépendances inexistantes, ou casse des fonctionnalités existantes.
+</p>
+<p>
+Nous avons dû construire un système de validation multi-couches. Chaque génération passe par : (1) une vérification syntaxique, (2) une analyse de compatibilité avec les dépendances existantes, (3) une vérification de non-régression sur les fichiers modifiés, (4) un test d'intégration qui simule le comportement attendu. Ce système a considérablement réduit le taux d'erreur, mais a également augmenté la complexité de la plateforme.
+</p>
+<p>
+Chaque fonctionnalité ajoutée devait s'intégrer à ce système sans le ralentir. C'est l'un des aspects les plus difficiles du projet — et probablement l'un des plus invisibles pour les utilisateurs, qui ne voient que le résultat final.
+</p>
+</div>
+</div>
+
+<div class="cs-block">
+<div class="cs-block-label">
+<div class="cs-block-num">Défi 03</div>
+<h3 class="cs-block-title">Rester simple malgré la complexité technique</h3>
+</div>
+<div class="cs-block-content">
+<p>
+La plateforme Mindus Forge est techniquement complexe. Pourtant, elle doit rester d'une simplicité absolue pour ses utilisateurs. <strong>Un utilisateur non-technique doit pouvoir générer une plateforme complète en quelques clics.</strong> Cet objectif a conditionné chaque décision de design et d'architecture.
+</p>
+<p>
+Nous avons passé autant de temps sur l'expérience utilisateur que sur l'infrastructure technique. Chaque écran, chaque bouton, chaque flux a été pensé pour minimiser la friction. Nous avons testé chaque fonctionnalité avec des utilisateurs de tous niveaux pour nous assurer qu'elle restait accessible, même pour ceux qui n'avaient jamais codé de leur vie.
+</p>
+<p>
+Ce travail invisible — celui qui ne se voit pas sur les captures d'écran — représente probablement 40 % du temps total de développement. Mais c'est ce qui distingue Mindus Forge d'un simple wrapper autour d'une API IA.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="section first">
+<div class="container">
+<div class="quote-block">
+<blockquote>
+« La vraie difficulté n'était pas de construire Mindus Forge. C'était de le construire de manière qu'une personne seule puisse l'utiliser aussi facilement qu'un développeur senior avec une équipe entière derrière lui. »
+</blockquote>
+<div class="quote-attribution">
+<strong>Le fondateur</strong> · Indpns
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 4 — LEÇONS APPRISES ============ -->
+<section class="section" id="lessons">
+<div class="container">
+<span class="section-kicker">Leçons apprises</span>
+<h2 class="section-title">Ce que Mindus Forge nous a appris sur le développement de produits technologiques.</h2>
+<p class="section-lead">Chaque projet d'envergure enseigne des leçons qui transcendent le produit lui-même. Voici les quatre enseignements les plus marquants de la construction de Mindus Forge.</p>
+
+<div class="lessons-grid">
+
+<div class="lesson">
+<span class="lesson-num">01</span>
+<h3>L'ingénierie rigoureuse paie toujours.</h3>
+<p>Chaque fois que nous avons été tentés de prendre un raccourci technique — pour gagner du temps, pour livrer plus vite — nous l'avons payé plus tard. Chaque fois que nous avons pris le temps de bien concevoir, de bien documenter, de bien tester, nous avons gagné du temps sur la durée. La rigueur n'est pas une perte de temps. C'est l'investissement le plus rentable qu'un développeur puisse faire.</p>
+</div>
+
+<div class="lesson">
+<span class="lesson-num">02</span>
+<h3>La simplicité est le résultat d'un effort intense.</h3>
+<p>Il est facile de construire quelque chose de complexe. Il est extrêmement difficile de construire quelque chose de simple qui fonctionne parfaitement. La simplicité n'est pas une caractéristique par défaut : c'est le résultat d'une lutte constante contre la complexité. Chaque fonctionnalité simple de Mindus Forge cache des dizaines d'heures de simplification.</p>
+</div>
+
+<div class="lesson">
+<span class="lesson-num">03</span>
+<h3>Le meilleur feedback vient des utilisateurs réels.</h3>
+<p>Aucune quantité de réflexion théorique ne remplace l'observation d'un utilisateur réel en train d'utiliser le produit. Chaque session de test nous a révélé des frictions que nous n'avions jamais anticipées. Les utilisateurs ne lisent pas la documentation. Ils ne suivent pas le parcours prévu. Ils cliquent là où on ne s'attend pas. C'est ce qui rend leur feedback si précieux.</p>
+</div>
+
+<div class="lesson">
+<span class="lesson-num">04</span>
+<h3>Un produit fini vaut mille prototypes.</h3>
+<p>Il est tentant de passer des mois à explorer des idées, à prototyper des fonctionnalités, à tester des hypothèses. Mais la véritable valeur d'un produit apparaît le jour où il est mis entre les mains des utilisateurs. Livrer une version 1.0 imparfaite vaut mieux que de peaufiner indéfiniment une version 0.9 parfaite. Le marché est le seul juge qui compte.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 5 — PROCHAINES ÉTAPES ============ -->
+<section class="section section-dark" id="next">
+<div class="container">
+<span class="section-kicker">Prochaines étapes</span>
+<h2 class="section-title">Ce qui vient après Mindus Forge.</h2>
+<p class="section-lead" style="color:rgba(255,255,255,.7);">Mindus Forge est la première pierre d'un édifice bien plus grand. Voici ce que nous prévoyons pour les prochaines années.</p>
+
+<div class="story-block" style="margin-top:56px;">
+<p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;margin-bottom:24px;">
+<strong style="color:#fff;">2026 — Lancement commercial de Mindus Forge.</strong> La plateforme est déjà prête. Nous préparons son lancement commercial avec un positionnement clair : l'outil de référence pour la génération de plateformes IA complètes. Les premiers utilisateurs arriveront via AppSumo, Product Hunt, et notre communauté technique.
+</p>
+<p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;margin-bottom:24px;">
+<strong style="color:#fff;">2027 — Produits #02 et #03.</strong> Chaque nouveau produit Indpns bénéficiera de la marque, de la communauté, et de l'infrastructure déjà construite. Nous avons plusieurs idées en cours d'exploration, toutes liées à l'accessibilité de la technologie et à l'intelligence artificielle appliquée.
+</p>
+<p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;margin-bottom:24px;">
+<strong style="color:#fff;">2028 — API publique et écosystème développeur.</strong> Notre API permettra à n'importe quel développeur d'intégrer les capacités de Mindus Forge dans ses propres applications. Nous ouvrirons également une marketplace de plugins et d'extensions, créés par la communauté.
+</p>
+<p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;">
+<strong style="color:#fff;">2029 — Passage à l'échelle.</strong> Avec plus de dix produits en production et une équipe distribuée à travers le monde, Indpns deviendra une référence dans l'écosystème technologique francophone et international. La plateforme dépassera le cap des cent mille utilisateurs actifs.
+</p>
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 6 — CTA FINAL ============ -->
+<section class="cta-section" id="contact">
+<div class="container">
+<span class="section-kicker">Découvrir Mindus Forge</span>
+<h2 class="cta-title">Voyez la plateforme par vous-même.</h2>
+<p class="cta-lead">Mindus Forge est déjà disponible. Analysez un dépôt, générez une plateforme, ou modifiez un projet existant — tout cela depuis votre navigateur.</p>
+<div class="cta-actions">
+<a href="https://mindus.indpns.com" class="btn btn-invert" target="_blank" rel="noopener">Essayer Mindus Forge <span class="btn-arrow">→</span></a>
+<a href="/about" class="btn btn-ghost">En savoir plus sur Indpns</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (identique à index) ============ -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<span class="footer-brand-name">INDPNS</span>
+<span class="footer-brand-tag">Technology</span>
+<p class="footer-desc">Indpns conçoit des plateformes technologiques avancées qui transforment la manière dont les individus interagissent avec l'intelligence artificielle.</p>
+</div>
+<div class="footer-col">
+<h4>Produits</h4>
+<ul>
+<li><a href="https://mindus.indpns.com" target="_blank" rel="noopener">Mindus Forge</a></li>
+<li><a href="/#products">Tous les produits</a></li>
+<li><a href="/#vision">Roadmap</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Entreprise</h4>
+<ul>
+<li><a href="/about">À propos</a></li>
+<li><a href="/#founder">Fondateur</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Légal</h4>
+<ul>
+<li><a href="/privacy">Confidentialité</a></li>
+<li><a href="/terms">Conditions</a></li>
+<li><a href="/legal">Mentions légales</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Indpns. Tous droits réservés.</p>
+<nav>
+<a href="/privacy">Confidentialité</a>
+<a href="/terms">Conditions</a>
+<a href="/legal">Mentions légales</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<script>
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.getElementById('siteHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Mobile nav toggle
+function toggleMobileNav() {
+  const nav = document.querySelector('.main-nav');
+  if (nav.style.display === 'flex') {
+    nav.style.cssText = '';
+  } else {
+    nav.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:24px;gap:20px;border-bottom:1px solid #eaeaea;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:99;margin-left:0;align-items:flex-start';
+  }
+}
+
+// Close mobile nav on link click
+document.querySelectorAll('.main-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const nav = document.querySelector('.main-nav');
+    if (window.innerWidth < 960) nav.style.cssText = '';
+  });
+});
+</script>
+
+</body>
+</html>
