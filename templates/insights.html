@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Insights — Le blog technique d'Indpns. Articles sur l'IA, l'ingénierie, la construction de produits et les coulisses de l'entreprise.">
+<meta name="theme-color" content="#ffffff">
+<title>Insights — Blog Indpns</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ffffff;color:#0a0a0a;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+h1,h2,h3,h4{line-height:1.05;letter-spacing:-.035em;font-weight:800;color:#0a0a0a}
+p{color:#4a4a4a;line-height:1.7}
+ul{list-style:none}
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+.skip-link{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid #00A4EF;outline-offset:3px}
+::selection{background:#0a0a0a;color:#fff}
+
+/* ============ HEADER ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;transition:all .3s ease}
+.site-header.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #eaeaea}
+.header-inner{display:flex;align-items:center;gap:48px;height:72px}
+.brand{display:inline-flex;align-items:baseline;gap:8px;flex:0 0 auto}
+.brand-name{font-size:1.15rem;font-weight:900;letter-spacing:-.04em;color:#fff;transition:color .3s}
+.site-header.scrolled .brand-name{color:#0a0a0a}
+.brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.2em;transition:color .3s}
+.site-header.scrolled .brand-tag{color:#999}
+.main-nav{display:flex;align-items:center;gap:36px;margin-left:auto}
+.main-nav a{color:rgba(255,255,255,.8);font-size:.92rem;font-weight:500;transition:color .2s;position:relative}
+.main-nav a:hover{color:#fff}
+.main-nav a.active{color:#fff}
+.site-header.scrolled .main-nav a{color:#4a4a4a}
+.site-header.scrolled .main-nav a:hover,.site-header.scrolled .main-nav a.active{color:#0a0a0a}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .25s ease;transform-origin:left}
+.main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+.nav-cta{padding:10px 20px;background:#fff;color:#0a0a0a;font-weight:600;font-size:.88rem;border-radius:6px;transition:all .2s;letter-spacing:-.01em}
+.nav-cta:hover{background:#00A4EF;color:#fff}
+.site-header.scrolled .nav-cta{background:#0a0a0a;color:#fff}
+.site-header.scrolled .nav-cta:hover{background:#00A4EF;color:#fff}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;transition:color .3s}
+.site-header.scrolled .mobile-toggle{color:#0a0a0a}
+
+/* ============ HERO INSIGHTS ============ */
+.insights-hero{
+  padding:180px 0 100px;
+  background-image:url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1920&q=80');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.insights-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,.65) 0%,rgba(10,10,10,.9) 100%);
+  z-index:1;
+}
+.insights-hero .container{position:relative;z-index:2}
+.insights-hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:32px}
+.insights-hero-eyebrow::before{content:"";width:28px;height:1px;background:#00A4EF}
+.insights-hero-title{font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;margin-bottom:40px;max-width:1100px}
+.insights-hero-title .accent{color:#00A4EF}
+.insights-hero-lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:rgba(255,255,255,.85);line-height:1.55;max-width:780px;font-weight:400}
+
+/* ============ SECTIONS ============ */
+.section{padding:96px 0;border-top:1px solid #eaeaea}
+.section.first{border-top:none}
+.section-dark{background:#0a0a0a;color:#fff;border-top:1px solid #0a0a0a}
+.section-dark h2,.section-dark h3,.section-dark h4{color:#fff}
+.section-dark p{color:rgba(255,255,255,.7)}
+.section-dark .section-kicker{color:#00A4EF}
+.section-dark .section-lead{color:rgba(255,255,255,.7)}
+.section-kicker{display:inline-block;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:24px}
+.section-title{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:900;color:#0a0a0a;letter-spacing:-.04em;line-height:1.05;margin-bottom:32px;max-width:1000px}
+.section-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:#4a4a4a;line-height:1.75;max-width:820px;margin-bottom:24px}
+
+/* ============ FEATURED ARTICLE ============ */
+.featured{padding:96px 0;background:#f7f7f7;border-top:1px solid #eaeaea}
+.featured-label{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:32px}
+.featured-label::before{content:"";width:28px;height:1px;background:#00A4EF}
+.featured-content{max-width:900px}
+.featured-title{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;color:#0a0a0a;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;transition:color .2s}
+.featured-title:hover{color:#00A4EF}
+.featured-excerpt{font-size:1.15rem;color:#4a4a4a;line-height:1.7;margin-bottom:32px;max-width:820px}
+.featured-meta{display:flex;align-items:center;gap:20px;font-size:.9rem;color:#666;flex-wrap:wrap}
+.featured-meta-category{display:inline-block;padding:6px 14px;background:#0a0a0a;color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;border-radius:999px}
+.featured-meta-separator{color:#ccc}
+.featured-meta-date,.featured-meta-time{font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#999}
+.featured-cta{margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;font-size:.95rem;font-weight:600;border-radius:8px;transition:all .25s;border:none;cursor:pointer;letter-spacing:-.01em;font-family:inherit;text-decoration:none}
+.btn-dark{background:#0a0a0a;color:#fff}
+.btn-dark:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#0a0a0a;border:1px solid #e0e0e0}
+.btn-outline:hover{border-color:#0a0a0a;transform:translateY(-2px)}
+.btn-invert{background:#fff;color:#0a0a0a}
+.btn-invert:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.btn-arrow{transition:transform .2s}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+
+/* ============ FILTRES ============ */
+.filters-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:32px;
+  padding:40px 0;
+  border-bottom:1px solid #eaeaea;
+  flex-wrap:wrap;
+}
+.filters-categories{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  padding:10px 20px;
+  background:transparent;
+  border:1px solid #eaeaea;
+  color:#4a4a4a;
+  font-size:.9rem;
+  font-weight:500;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:inherit;
+}
+.filter-btn:hover{border-color:#0a0a0a;color:#0a0a0a}
+.filter-btn.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 18px;
+  border:1px solid #eaeaea;
+  border-radius:6px;
+  min-width:280px;
+  background:#fff;
+  transition:border-color .2s;
+}
+.search-box:focus-within{border-color:#0a0a0a}
+.search-box svg{width:18px;height:18px;color:#999;flex-shrink:0}
+.search-box input{
+  flex:1;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-size:.95rem;
+  color:#0a0a0a;
+  min-width:0;
+}
+.search-box input::placeholder{color:#999}
+
+/* ============ ARTICLES LIST ============ */
+.articles-list{border-top:1px solid #eaeaea;margin-top:0}
+.article-row{
+  padding:40px 0;
+  border-bottom:1px solid #eaeaea;
+  display:grid;
+  grid-template-columns:180px 1fr auto;
+  gap:48px;
+  align-items:start;
+  transition:all .25s;
+  text-decoration:none;
+  color:inherit;
+}
+.article-row:hover{padding-left:16px;padding-right:16px}
+.article-date{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:.85rem;
+  color:#999;
+  font-weight:500;
+  padding-top:6px;
+  line-height:1.5;
+}
+.article-date .article-date-cat{
+  display:block;
+  font-family:Inter,sans-serif;
+  font-size:.72rem;
+  color:#00A4EF;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  margin-bottom:10px;
+}
+.article-content h3{
+  font-size:clamp(1.3rem,2vw,1.7rem);
+  font-weight:800;
+  color:#0a0a0a;
+  letter-spacing:-.03em;
+  margin-bottom:14px;
+  line-height:1.2;
+}
+.article-content p{
+  font-size:1rem;
+  color:#4a4a4a;
+  line-height:1.7;
+  max-width:720px;
+}
+.article-meta{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  margin-top:14px;
+  font-size:.82rem;
+  color:#999;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+}
+.article-meta-dot{width:3px;height:3px;border-radius:50%;background:#ccc}
+.article-arrow{
+  font-size:1.5rem;
+  color:#0a0a0a;
+  transition:transform .3s;
+  flex-shrink:0;
+  padding-top:6px;
+}
+.article-row:hover .article-arrow{transform:translateX(8px);color:#00A4EF}
+
+/* ============ PAGINATION ============ */
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin-top:64px;
+  padding-top:64px;
+  border-top:1px solid #eaeaea;
+}
+.page-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  height:44px;
+  padding:0 16px;
+  background:transparent;
+  border:1px solid #eaeaea;
+  color:#4a4a4a;
+  font-size:.92rem;
+  font-weight:600;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:inherit;
+  text-decoration:none;
+}
+.page-btn:hover{border-color:#0a0a0a;color:#0a0a0a}
+.page-btn.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.page-btn.disabled{opacity:.3;cursor:not-allowed}
+.page-btn.disabled:hover{border-color:#eaeaea;color:#4a4a4a}
+.page-separator{color:#999;font-size:.92rem;padding:0 4px}
+
+/* ============ NEWSLETTER ============ */
+.newsletter{padding:160px 0;background:#0a0a0a;color:#fff;border-top:1px solid #0a0a0a}
+.newsletter .section-kicker{color:#00A4EF}
+.newsletter-title{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;margin-bottom:32px;max-width:900px}
+.newsletter-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(255,255,255,.65);max-width:640px;line-height:1.6;margin-bottom:56px}
+.newsletter-form{display:flex;gap:12px;max-width:560px;flex-wrap:wrap}
+.newsletter-form input{
+  flex:1;
+  min-width:240px;
+  padding:16px 20px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff;
+  font-size:.95rem;
+  border-radius:8px;
+  outline:none;
+  transition:all .2s;
+  font-family:inherit;
+}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.4)}
+.newsletter-form input:focus{border-color:#00A4EF;background:rgba(255,255,255,.08)}
+.newsletter-form button{
+  padding:16px 28px;
+  background:#fff;
+  color:#0a0a0a;
+  font-weight:600;
+  font-size:.95rem;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all .25s;
+  font-family:inherit;
+  letter-spacing:-.01em;
+}
+.newsletter-form button:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.newsletter-note{font-size:.82rem;color:rgba(255,255,255,.4);margin-top:16px}
+
+/* ============ FOOTER ============ */
+.footer{padding:80px 0 40px;background:#0a0a0a;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:64px;margin-bottom:64px}
+.footer-brand-name{font-size:1.2rem;font-weight:900;color:#fff;letter-spacing:-.04em}
+.footer-brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.2em;display:block;margin-top:4px}
+.footer-desc{margin-top:24px;font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:320px}
+.footer-col h4{color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:24px}
+.footer-col ul{display:flex;flex-direction:column;gap:12px}
+.footer-col a{color:rgba(255,255,255,.55);font-size:.92rem;transition:color .2s}
+.footer-col a:hover{color:#00A4EF}
+.footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:.85rem;color:rgba(255,255,255,.4)}
+.footer-bottom nav{display:flex;gap:24px;flex-wrap:wrap}
+.footer-bottom a{color:rgba(255,255,255,.45)}
+.footer-bottom a:hover{color:#fff}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+.header-inner{gap:24px;height:64px}
+.main-nav{display:none}
+.nav-cta{display:none}
+.mobile-toggle{display:block;margin-left:auto}
+.insights-hero{padding:140px 0 72px}
+.section{padding:72px 0}
+.featured{padding:72px 0}
+.newsletter{padding:96px 0}
+.filters-bar{flex-direction:column;align-items:stretch;gap:20px}
+.search-box{min-width:0;width:100%}
+.article-row{grid-template-columns:1fr;gap:16px;padding:32px 0}
+.article-date{padding-top:0}
+.article-arrow{display:none}
+.footer-grid{grid-template-columns:1fr 1fr;gap:48px}
+}
+@media(max-width:600px){
+.container{padding:0 24px}
+.insights-hero{padding:120px 0 56px}
+.section{padding:56px 0}
+.featured{padding:56px 0}
+.featured-title{font-size:clamp(1.5rem,7vw,2rem)}
+.section-title{font-size:clamp(1.7rem,7vw,2.4rem)}
+.newsletter{padding:80px 0}
+.newsletter-form{flex-direction:column}
+.newsletter-form input,.newsletter-form button{width:100%}
+.footer-grid{grid-template-columns:1fr;gap:40px}
+.footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
+.pagination{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+<div class="container header-inner">
+<a href="/" class="brand">
+<span class="brand-name">INDPNS</span>
+<span class="brand-tag">Technology</span>
+</a>
+<nav class="main-nav">
+<a href="/about">À propos</a>
+<a href="/#products">Produits</a>
+<a href="/insights" class="active">Insights</a>
+<a href="/careers">Careers</a>
+<a href="/press">Press</a>
+</nav>
+<a href="https://mindus.indpns.com" class="nav-cta" target="_blank" rel="noopener">Mindus Forge →</a>
+<button class="mobile-toggle" aria-label="Menu" onclick="toggleMobileNav()">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="insights-hero">
+<div class="container">
+<div class="insights-hero-eyebrow">Insights · Blog Indpns</div>
+<h1 class="insights-hero-title">
+Idées, analyses,<br>
+et coulisses <span class="accent">d'Indpns.</span>
+</h1>
+<p class="insights-hero-lead">
+Nous partageons ici nos réflexions sur l'intelligence artificielle, l'ingénierie, la construction de produits, et les coulisses de la création d'Indpns. Des articles longs, réfléchis, et sans bullshit.
+</p>
+</div>
+</section>
+
+<!-- ============ FEATURED ARTICLE ============ -->
+<section class="featured">
+<div class="container">
+<div class="featured-label">À la une</div>
+<div class="featured-content">
+<a href="/insights/construire-mindus-forge" style="display:block;">
+<h2 class="featured-title">Comment nous avons construit Mindus Forge en 6 mois, seul.</h2>
+</a>
+<p class="featured-excerpt">
+Une plongée en profondeur dans les coulisses techniques du développement de notre premier produit. Les défis, les obstacles, les décisions architecturales — et ce que nous avons appris en construisant une plateforme IA capable d'analyser 5 000 fichiers.
+</p>
+<div class="featured-meta">
+<span class="featured-meta-category">Building Indpns</span>
+<span class="featured-meta-separator">·</span>
+<span class="featured-meta-date">2025 · 12 · 20</span>
+<span class="featured-meta-separator">·</span>
+<span class="featured-meta-time">18 min de lecture</span>
+</div>
+<div class="featured-cta">
+<a href="/insights/construire-mindus-forge" class="btn btn-dark">Lire l'article <span class="btn-arrow">→</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ FILTRES + ARTICLES ============ -->
+<section class="section first">
+<div class="container">
+
+<div class="filters-bar">
+<div class="filters-categories">
+<button class="filter-btn active" data-filter="all">Tous</button>
+<button class="filter-btn" data-filter="tech">Tech</button>
+<button class="filter-btn" data-filter="ia">Intelligence Artificielle</button>
+<button class="filter-btn" data-filter="building">Building Indpns</button>
+<button class="filter-btn" data-filter="design">Design</button>
+</div>
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input type="text" placeholder="Rechercher un article..." id="searchInput">
+</div>
+</div>
+
+<div class="articles-list" id="articlesList">
+
+<a href="/insights/construire-mindus-forge" class="article-row" data-category="building">
+<div class="article-date">
+<span class="article-date-cat">Building Indpns</span>
+2025 · 12 · 20
+</div>
+<div class="article-content">
+<h3>Comment nous avons construit Mindus Forge en 6 mois, seul.</h3>
+<p>Une plongée en profondeur dans les coulisses techniques du développement de notre premier produit. Les défis, les obstacles, les décisions architecturales — et ce que nous avons appris en construisant une plateforme IA capable d'analyser 5 000 fichiers.</p>
+<div class="article-meta">
+<span>18 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Building Indpns</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/architecture-rag-5000-fichiers" class="article-row" data-category="tech">
+<div class="article-date">
+<span class="article-date-cat">Tech</span>
+2025 · 12 · 14
+</div>
+<div class="article-content">
+<h3>Comment analyser un dépôt de 5 000 fichiers sans exploser les limites des modèles IA.</h3>
+<p>Les modèles de langage ont des limites strictes sur la quantité de texte qu'ils peuvent traiter. Nous expliquons comment nous avons conçu une architecture multi-niveaux capable d'analyser n'importe quel dépôt, quelle que soit sa taille, sans jamais dépasser ces limites.</p>
+<div class="article-meta">
+<span>12 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Tech · Architecture</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/pourquoi-notre-code-est-lisible" class="article-row" data-category="tech">
+<div class="article-date">
+<span class="article-date-cat">Tech</span>
+2025 · 12 · 08
+</div>
+<div class="article-content">
+<h3>Pourquoi nous écrivons du code que les autres peuvent lire.</h3>
+<p>La lisibilité du code est souvent négligée au profit de la performance ou de la concision. Nous expliquons pourquoi, chez Indpns, nous privilégions systématiquement la clarté — et pourquoi cela nous rend plus rapides, pas plus lents.</p>
+<div class="article-meta">
+<span>9 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Tech · Ingénierie</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/ia-vraie-difference" class="article-row" data-category="ia">
+<div class="article-date">
+<span class="article-date-cat">Intelligence Artificielle</span>
+2025 · 12 · 02
+</div>
+<div class="article-content">
+<h3>Ce que l'IA change vraiment dans le développement logiciel.</h3>
+<p>Entre les promesses marketing et la réalité du terrain, il y a un fossé énorme. Nous partageons notre vision de ce que l'IA apporte réellement au développement logiciel — et ce qu'elle ne remplacera jamais.</p>
+<div class="article-meta">
+<span>15 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>IA · Réflexion</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/design-systeme-minimaliste" class="article-row" data-category="design">
+<div class="article-date">
+<span class="article-date-cat">Design</span>
+2025 · 11 · 25
+</div>
+<div class="article-content">
+<h3>Pourquoi nos interfaces sont volontairement minimalistes.</h3>
+<p>Beaucoup de produits technologiques confondent richesse fonctionnelle et complexité visuelle. Nous expliquons notre philosophie du design : moins d'éléments, plus de clarté, et un focus absolu sur l'essentiel.</p>
+<div class="article-meta">
+<span>8 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Design · Produit</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/construire-solo-ou-en-equipe" class="article-row" data-category="building">
+<div class="article-date">
+<span class="article-date-cat">Building Indpns</span>
+2025 · 11 · 18
+</div>
+<div class="article-content">
+<h3>Construire seul ou en équipe : le vrai débat.</h3>
+<p>Nous avons construit Indpns en solo jusqu'à aujourd'hui. Nous expliquons pourquoi ce choix était le bon — et pourquoi nous allons recruter dans les prochains mois.</p>
+<div class="article-meta">
+<span>11 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Building Indpns</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/roadmap-5-ans" class="article-row" data-category="building">
+<div class="article-date">
+<span class="article-date-cat">Building Indpns</span>
+2025 · 11 · 10
+</div>
+<div class="article-content">
+<h3>Notre roadmap 5 ans : 20 produits, une vision.</h3>
+<p>Nous détaillons notre plan à long terme : comment nous allons passer d'un produit à vingt, dans quels secteurs nous allons nous étendre, et pourquoi nous croyons que cette approche est la bonne.</p>
+<div class="article-meta">
+<span>13 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Building Indpns · Vision</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/pourquoi-remote" class="article-row" data-category="building">
+<div class="article-date">
+<span class="article-date-cat">Building Indpns</span>
+2025 · 10 · 30
+</div>
+<div class="article-content">
+<h3>Pourquoi Indpns sera 100 % remote, pour toujours.</h3>
+<p>Le travail distant n'est pas une mode passagère — c'est le futur du travail intellectuel. Nous expliquons pourquoi nous nous engageons à rester remote, indépendamment des tendances du marché.</p>
+<div class="article-meta">
+<span>10 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Building Indpns · Culture</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/ia-et-creation" class="article-row" data-category="ia">
+<div class="article-date">
+<span class="article-date-cat">Intelligence Artificielle</span>
+2025 · 10 · 22
+</div>
+<div class="article-content">
+<h3>L'IA ne remplace pas les créateurs. Elle les amplifie.</h3>
+<p>Le débat sur l'IA et la création artistique est souvent mal posé. Nous expliquons comment nous voyons la relation entre l'intelligence artificielle et les créateurs humains — et pourquoi nous croyons à une complémentarité, pas à un remplacement.</p>
+<div class="article-meta">
+<span>12 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>IA · Culture</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+<a href="/insights/notre-stack-technique" class="article-row" data-category="tech">
+<div class="article-date">
+<span class="article-date-cat">Tech</span>
+2025 · 10 · 15
+</div>
+<div class="article-content">
+<h3>Notre stack technique : les choix que nous avons faits (et pourquoi).</h3>
+<p>Python, Flask, PostgreSQL, React, Tailwind, Render. Nous expliquons pourquoi nous avons choisi ces technologies, quels compromis nous avons acceptés, et ce que nous ferions différemment aujourd'hui.</p>
+<div class="article-meta">
+<span>14 min de lecture</span>
+<span class="article-meta-dot"></span>
+<span>Tech · Stack</span>
+</div>
+</div>
+<span class="article-arrow">→</span>
+</a>
+
+</div>
+
+<!-- ============ PAGINATION ============ -->
+<div class="pagination">
+<a href="#" class="page-btn disabled">← Précédent</a>
+<a href="#" class="page-btn active">1</a>
+<a href="#" class="page-btn">2</a>
+<a href="#" class="page-btn">3</a>
+<span class="page-separator">...</span>
+<a href="#" class="page-btn">8</a>
+<a href="#" class="page-btn">Suivant →</a>
+</div>
+
+</div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter" id="newsletter">
+<div class="container">
+<span class="section-kicker">Newsletter</span>
+<h2 class="newsletter-title">Recevez les nouveaux articles.</h2>
+<p class="newsletter-lead">Un email par semaine maximum. Pas de spam, pas de contenu promotionnel. Juste nos réflexions, nos analyses, et les coulisses d'Indpns.</p>
+<form class="newsletter-form" onsubmit="event.preventDefault();alert('Merci ! Vous recevrez bientôt de nos nouvelles.');">
+<input type="email" placeholder="votre@email.com" required>
+<button type="submit">S'inscrire <span class="btn-arrow">→</span></button>
+</form>
+<p class="newsletter-note">Vous pouvez vous désinscrire à tout moment. Nous ne partageons jamais votre email.</p>
+</div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<span class="footer-brand-name">INDPNS</span>
+<span class="footer-brand-tag">Technology</span>
+<p class="footer-desc">Indpns conçoit des plateformes technologiques avancées qui transforment la manière dont les individus interagissent avec l'intelligence artificielle.</p>
+</div>
+<div class="footer-col">
+<h4>Produits</h4>
+<ul>
+<li><a href="https://mindus.indpns.com" target="_blank" rel="noopener">Mindus Forge</a></li>
+<li><a href="/#products">Tous les produits</a></li>
+<li><a href="/#vision">Roadmap</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Entreprise</h4>
+<ul>
+<li><a href="/about">À propos</a></li>
+<li><a href="/insights">Insights</a></li>
+<li><a href="/press">Press</a></li>
+<li><a href="/careers">Careers</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Légal</h4>
+<ul>
+<li><a href="/privacy">Confidentialité</a></li>
+<li><a href="/terms">Conditions</a></li>
+<li><a href="/legal">Mentions légales</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Indpns. Tous droits réservés.</p>
+<nav>
+<a href="/privacy">Confidentialité</a>
+<a href="/terms">Conditions</a>
+<a href="/legal">Mentions légales</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<script>
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.getElementById('siteHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Mobile nav toggle
+function toggleMobileNav() {
+  const nav = document.querySelector('.main-nav');
+  if (nav.style.display === 'flex') {
+    nav.style.cssText = '';
+  } else {
+    nav.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:24px;gap:20px;border-bottom:1px solid #eaeaea;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:99;margin-left:0;align-items:flex-start';
+  }
+}
+
+// Close mobile nav on link click
+document.querySelectorAll('.main-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const nav = document.querySelector('.main-nav');
+    if (window.innerWidth < 960) nav.style.cssText = '';
+  });
+});
+
+// Category filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.article-row').forEach(row => {
+      if (filter === 'all' || row.dataset.category === filter) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Search
+document.getElementById('searchInput')?.addEventListener('input', function() {
+  const query = this.value.toLowerCase();
+  document.querySelectorAll('.article-row').forEach(row => {
+    const text = row.textContent.toLowerCase();
+    if (text.includes(query)) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
