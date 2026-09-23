@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="À propos d'Indpns — Notre histoire, notre vision, notre fondateur. Découvrez l'entreprise qui construit 20+ produits technologiques en 5 ans.">
+<meta name="theme-color" content="#ffffff">
+<title>À propos — Indpns</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ffffff;color:#0a0a0a;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+h1,h2,h3,h4{line-height:1.05;letter-spacing:-.035em;font-weight:800;color:#0a0a0a}
+p{color:#4a4a4a;line-height:1.7}
+ul{list-style:none}
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+.skip-link{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid #00A4EF;outline-offset:3px}
+::selection{background:#0a0a0a;color:#fff}
+
+/* ============ HEADER (identique à index) ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;transition:all .3s ease}
+.site-header.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #eaeaea}
+.header-inner{display:flex;align-items:center;gap:48px;height:72px}
+.brand{display:inline-flex;align-items:baseline;gap:8px;flex:0 0 auto}
+.brand-name{font-size:1.15rem;font-weight:900;letter-spacing:-.04em;color:#fff;transition:color .3s}
+.site-header.scrolled .brand-name{color:#0a0a0a}
+.brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.2em;transition:color .3s}
+.site-header.scrolled .brand-tag{color:#999}
+.main-nav{display:flex;align-items:center;gap:36px;margin-left:auto}
+.main-nav a{color:rgba(255,255,255,.8);font-size:.92rem;font-weight:500;transition:color .2s;position:relative}
+.main-nav a:hover{color:#fff}
+.main-nav a.active{color:#fff}
+.site-header.scrolled .main-nav a{color:#4a4a4a}
+.site-header.scrolled .main-nav a:hover,.site-header.scrolled .main-nav a.active{color:#0a0a0a}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .25s ease;transform-origin:left}
+.main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+.nav-cta{padding:10px 20px;background:#fff;color:#0a0a0a;font-weight:600;font-size:.88rem;border-radius:6px;transition:all .2s;letter-spacing:-.01em}
+.nav-cta:hover{background:#00A4EF;color:#fff}
+.site-header.scrolled .nav-cta{background:#0a0a0a;color:#fff}
+.site-header.scrolled .nav-cta:hover{background:#00A4EF;color:#fff}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;transition:color .3s}
+.site-header.scrolled .mobile-toggle{color:#0a0a0a}
+
+/* ============ HERO ABOUT ============ */
+.about-hero{
+  padding:180px 0 120px;
+  background-image:url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1920&q=80');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.about-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,.65) 0%,rgba(10,10,10,.85) 100%);
+  z-index:1;
+}
+.about-hero .container{position:relative;z-index:2}
+.about-hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:32px}
+.about-hero-eyebrow::before{content:"";width:28px;height:1px;background:#00A4EF}
+.about-hero-title{font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;margin-bottom:40px;max-width:1000px}
+.about-hero-title .accent{color:#00A4EF}
+.about-hero-lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:rgba(255,255,255,.85);line-height:1.55;max-width:720px;font-weight:400}
+
+/* ============ SECTIONS ============ */
+.section{padding:128px 0;border-top:1px solid #eaeaea}
+.section.first{border-top:none}
+.section-dark{background:#0a0a0a;color:#fff;border-top:1px solid #0a0a0a}
+.section-dark h2,.section-dark h3,.section-dark h4{color:#fff}
+.section-dark p{color:rgba(255,255,255,.7)}
+.section-dark .section-kicker{color:#00A4EF}
+.section-kicker{display:inline-block;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:24px}
+.section-title{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:900;color:#0a0a0a;letter-spacing:-.04em;line-height:1.05;margin-bottom:32px;max-width:1000px}
+.section-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:#4a4a4a;line-height:1.75;max-width:800px;margin-bottom:24px}
+
+/* ============ STORY / PARAGRAPHES LONGS ============ */
+.story-block{max-width:820px}
+.story-block p{font-size:1.05rem;color:#4a4a4a;line-height:1.8;margin-bottom:24px}
+.story-block p:last-child{margin-bottom:0}
+.story-block p strong{color:#0a0a0a;font-weight:700}
+.story-block p em{font-style:italic;color:#0a0a0a}
+
+/* Drop cap sur le premier paragraphe */
+.story-block.intro p:first-of-type::first-letter{
+  font-size:4.5em;
+  font-weight:900;
+  float:left;
+  line-height:.9;
+  padding:8px 14px 0 0;
+  color:#0a0a0a;
+  letter-spacing:-.05em;
+}
+
+/* ============ 2 COLONNES (About grid) ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:96px;align-items:start}
+.about-aside{position:sticky;top:120px}
+.about-aside-label{font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:20px}
+.about-aside-title{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:800;color:#0a0a0a;letter-spacing:-.03em;line-height:1.2;margin-bottom:24px}
+.about-aside p{font-size:.95rem;color:#666;line-height:1.7}
+
+/* ============ TIMELINE ============ */
+.timeline{border-top:1px solid #eaeaea;margin-top:64px}
+.timeline-item{padding:40px 0;border-bottom:1px solid #eaeaea;display:grid;grid-template-columns:160px 1fr;gap:40px;align-items:baseline}
+.timeline-year{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9rem;color:#00A4EF;font-weight:600;letter-spacing:.02em}
+.timeline-item.future .timeline-year{color:#999}
+.timeline-item h3{font-size:1.2rem;font-weight:800;color:#0a0a0a;letter-spacing:-.02em;margin-bottom:12px}
+.timeline-item p{font-size:1rem;color:#4a4a4a;line-height:1.7}
+
+/* ============ VALUES (liste verticale) ============ */
+.values-list{border-top:1px solid #eaeaea;margin-top:64px}
+.value-item{padding:40px 0;border-bottom:1px solid #eaeaea;display:grid;grid-template-columns:80px 1fr;gap:40px;align-items:start}
+.value-num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9rem;font-weight:600;color:#00A4EF;letter-spacing:.02em}
+.value-content h3{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:800;color:#0a0a0a;letter-spacing:-.03em;margin-bottom:16px;line-height:1.15}
+.value-content p{font-size:1.02rem;color:#4a4a4a;line-height:1.75;max-width:760px}
+
+/* ============ FOUNDER ============ */
+.founder-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:96px;align-items:start}
+.founder-aside{position:sticky;top:120px}
+.founder-badge{display:inline-block;padding:6px 14px;background:#00A4EF;color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;border-radius:999px;margin-bottom:24px}
+.founder-name{font-size:1.4rem;font-weight:800;color:#0a0a0a;letter-spacing:-.03em;margin-bottom:8px}
+.founder-role{font-size:.9rem;color:#666;font-weight:500;margin-bottom:32px}
+.founder-facts{display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #eaeaea}
+.founder-fact{font-size:.9rem;color:#666;line-height:1.6}
+.founder-fact strong{display:block;font-size:.78rem;color:#00A4EF;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:6px}
+.founder-quote{font-size:clamp(1.3rem,2vw,1.7rem);color:#0a0a0a;line-height:1.4;font-weight:500;letter-spacing:-.02em;padding-left:32px;border-left:2px solid #00A4EF;margin:48px 0 40px;font-style:italic}
+.founder-text p{font-size:1.02rem;color:#4a4a4a;line-height:1.8;margin-bottom:22px}
+
+/* ============ CTA FINAL ============ */
+.cta-section{padding:160px 0;background:#0a0a0a;color:#fff;border-top:1px solid #0a0a0a}
+.cta-section .section-kicker{color:#00A4EF}
+.cta-title{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:900;color:#fff;letter-spacing:-.05em;line-height:1;margin-bottom:32px;max-width:900px}
+.cta-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(255,255,255,.65);max-width:640px;line-height:1.6;margin-bottom:56px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;font-size:.95rem;font-weight:600;border-radius:8px;transition:all .25s;border:none;cursor:pointer;letter-spacing:-.01em;font-family:inherit}
+.btn-invert{background:#fff;color:#0a0a0a}
+.btn-invert:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
+.btn-arrow{transition:transform .2s}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+
+/* ============ FOOTER (identique à index) ============ */
+.footer{padding:80px 0 40px;background:#0a0a0a;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:64px;margin-bottom:64px}
+.footer-brand-name{font-size:1.2rem;font-weight:900;color:#fff;letter-spacing:-.04em}
+.footer-brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.2em;display:block;margin-top:4px}
+.footer-desc{margin-top:24px;font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:320px}
+.footer-col h4{color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:24px}
+.footer-col ul{display:flex;flex-direction:column;gap:12px}
+.footer-col a{color:rgba(255,255,255,.55);font-size:.92rem;transition:color .2s}
+.footer-col a:hover{color:#00A4EF}
+.footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:.85rem;color:rgba(255,255,255,.4)}
+.footer-bottom nav{display:flex;gap:24px;flex-wrap:wrap}
+.footer-bottom a{color:rgba(255,255,255,.45)}
+.footer-bottom a:hover{color:#fff}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+.header-inner{gap:24px;height:64px}
+.main-nav{display:none}
+.nav-cta{display:none}
+.mobile-toggle{display:block;margin-left:auto}
+.about-hero{padding:140px 0 88px}
+.section{padding:88px 0}
+.cta-section{padding:96px 0}
+.about-grid,.founder-grid{grid-template-columns:1fr;gap:56px}
+.about-aside,.founder-aside{position:static}
+.timeline-item{grid-template-columns:1fr;gap:12px}
+.value-item{grid-template-columns:60px 1fr;gap:24px}
+.story-block.intro p:first-of-type::first-letter{font-size:3.5em;padding:6px 10px 0 0}
+.footer-grid{grid-template-columns:1fr 1fr;gap:48px}
+}
+@media(max-width:600px){
+.container{padding:0 24px}
+.about-hero{padding:120px 0 72px}
+.section{padding:72px 0}
+.section-title{font-size:clamp(1.7rem,7vw,2.4rem)}
+.story-block p{font-size:1rem}
+.founder-quote{font-size:1.2rem;padding-left:20px;margin:32px 0 32px}
+.cta-section{padding:80px 0}
+.cta-actions{flex-direction:column;align-items:stretch}
+.btn{width:100%;justify-content:center}
+.value-item{grid-template-columns:1fr;gap:12px}
+.timeline-item h3{font-size:1.1rem}
+.footer-grid{grid-template-columns:1fr;gap:40px}
+.footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ============ HEADER (identique à index) ============ -->
+<header class="site-header" id="siteHeader">
+<div class="container header-inner">
+<a href="/" class="brand">
+<span class="brand-name">INDPNS</span>
+<span class="brand-tag">Technology</span>
+</a>
+<nav class="main-nav">
+<a href="/about" class="active">À propos</a>
+<a href="/#products">Produits</a>
+<a href="/#vision">Vision</a>
+<a href="/#founder">Fondateur</a>
+<a href="/#contact">Contact</a>
+</nav>
+<a href="https://mindus.indpns.com" class="nav-cta" target="_blank" rel="noopener">Mindus Forge →</a>
+<button class="mobile-toggle" aria-label="Menu" onclick="toggleMobileNav()">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="about-hero">
+<div class="container">
+<div class="about-hero-eyebrow">À propos d'Indpns</div>
+<h1 class="about-hero-title">
+Notre histoire<br>
+commence <span class="accent">ici.</span>
+</h1>
+<p class="about-hero-lead">
+Indpns est née d'une conviction simple : la technologie la plus avancée doit rester accessible à tous. Nous construisons des produits qui transforment la manière dont les individus interagissent avec l'intelligence artificielle et le numérique.
+</p>
+</div>
+</section>
+
+<!-- ============ SECTION 1 — POURQUOI INDPNS EXISTE ============ -->
+<section class="section first" id="why">
+<div class="container">
+<div class="about-grid">
+<aside class="about-aside">
+<div class="about-aside-label">Notre raison d'être</div>
+<h2 class="about-aside-title">Pourquoi Indpns existe.</h2>
+<p>Nous construisons des outils que nous aurions aimé avoir. Des outils puissants, simples, abordables, et capables de s'adapter à chaque situation.</p>
+</aside>
+
+<div class="story-block intro">
+<p>
+Le monde de la technologie a changé. Ce qui prenait des mois à construire ne prend plus que des jours. Ce qui nécessitait une équipe entière peut désormais être accompli par une seule personne, à condition qu'elle dispose des bons outils et d'une vision claire.
+</p>
+<p>
+<strong>Indpns a été fondée sur une idée précise</strong> : personne ne devrait être exclu de la révolution technologique à cause de son manque de ressources, de temps ou de compétences techniques. La puissance de l'intelligence artificielle doit être un levier universel, pas un privilège réservé à quelques initiés.
+</p>
+<p>
+Nous avons commencé par résoudre ce problème pour les développeurs et les créateurs. <strong>Mindus Forge</strong>, notre premier produit, permet à quiconque de générer, analyser, modifier et déployer des plateformes complètes en quelques jours — là où il fallait auparavant des équipes entières et plusieurs mois de travail.
+</p>
+<p>
+Mais Mindus Forge n'est qu'un début. Dans les cinq prochaines années, nous construirons <strong>plus de vingt produits</strong> qui toucheront tous les aspects de la vie numérique : l'éducation, la santé, la finance, la création, la communication, l'analyse de données, la sécurité, et bien plus encore.
+</p>
+<p>
+Chaque produit que nous lançons est pensé avec la même exigence : <em>l'innovation doit servir les gens, pas l'inverse</em>. Chaque ligne de code, chaque interface, chaque décision de design vise à simplifier le complexe, amplifier le potentiel, et rendre la technologie réellement accessible.
+</p>
+<p>
+Indpns n'est pas une startup éphémère portée par une mode passagère. C'est une entreprise construite pour durer — portée par l'ingénierie, guidée par la vision, et animée par une obsession du détail qui ne cède jamais à la facilité.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 2 — VALEURS ============ -->
+<section class="section" id="values">
+<div class="container">
+<span class="section-kicker">Nos valeurs</span>
+<h2 class="section-title">Quatre piliers qui guident chaque décision.</h2>
+<p class="section-lead">Ces valeurs ne sont pas des mots sur un mur. Elles dictent chaque produit que nous construisons, chaque interaction avec nos utilisateurs, et chaque arbitrage technique que nous prenons.</p>
+
+<div class="values-list">
+
+<div class="value-item">
+<div class="value-num">01</div>
+<div class="value-content">
+<h3>Innovation permanente</h3>
+<p>Nous repoussons constamment les limites de ce qui est possible. Chaque année, la technologie évolue à une vitesse vertigineuse. Plutôt que de courir après, nous anticipons. Nous explorons les technologies émergentes — intelligence artificielle, modèles de langage, automatisation avancée — pour créer des solutions que d'autres n'osent même pas imaginer. Innover ne signifie pas seulement ajouter des fonctionnalités. Cela signifie repenser les fondements, remettre en question les évidences, et trouver des chemins là où d'autres voient des murs.</p>
+</div>
+</div>
+
+<div class="value-item">
+<div class="value-num">02</div>
+<div class="value-content">
+<h3>Rigueur d'ingénierie</h3>
+<p>La rigueur technique est au cœur de notre ADN. Nous construisons des systèmes robustes, scalables et maintenables sur le long terme. Chaque ligne de code est écrite avec l'intention qu'elle sera lue, modifiée et améliorée par d'autres. Chaque architecture est pensée pour supporter dix fois, cent fois, mille fois plus de charge. Chaque décision technique est documentée, testée, et validée. Nous ne livrons rien qui ne soit pas prêt à passer à l'échelle. La précipitation est l'ennemi du produit durable.</p>
+</div>
+</div>
+
+<div class="value-item">
+<div class="value-num">03</div>
+<div class="value-content">
+<h3>Accessibilité universelle</h3>
+<p>Nos produits sont conçus pour tout le monde. Un étudiant qui apprend à coder, un entrepreneur qui lance sa première entreprise, une équipe marketing qui veut automatiser ses processus, une institution publique qui cherche à moderniser ses services — tous doivent pouvoir utiliser nos outils sans barrière technique, financière ou culturelle. L'accessibilité ne se limite pas à l'interface. Elle concerne aussi les prix, la documentation, le support, et la manière dont nos produits s'intègrent dans les écosystèmes existants.</p>
+</div>
+</div>
+
+<div class="value-item">
+<div class="value-num">04</div>
+<div class="value-content">
+<h3>Impact concret et mesurable</h3>
+<p>Chaque décision que nous prenons vise à créer un impact concret et mesurable. Nous ne construisons pas pour le plaisir de construire. Nous construisons parce que nous croyons qu'une technologie bien conçue peut transformer la vie des gens, accélérer la croissance des entreprises, et résoudre des problèmes qui semblaient insolubles. Nous mesurons systématiquement l'impact de nos produits : temps gagné, argent économisé, opportunités créées, problèmes résolus. Le succès d'Indpns se mesure à l'aune de l'impact réel sur ses utilisateurs.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 3 — TIMELINE ============ -->
+<section class="section" id="timeline">
+<div class="container">
+<span class="section-kicker">Notre parcours</span>
+<h2 class="section-title">L'histoire d'Indpns, étape par étape.</h2>
+<p class="section-lead">Nous ne construisons pas pour un trimestre. Nous construisons pour une décennie. Voici comment nous voyons notre évolution dans les cinq prochaines années.</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<span class="timeline-year">2025</span>
+<div>
+<h3>Fondation d'Indpns</h3>
+<p>Création de l'entreprise et lancement du développement de Mindus Forge. Le premier produit d'Indpns est conçu, développé et déployé en production en moins de six mois — une prouesse qui démontre la puissance de notre approche.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<span class="timeline-year">2026</span>
+<div>
+<h3>Lancement commercial de Mindus Forge</h3>
+<p>Mindus Forge est lancé publiquement. Les premiers utilisateurs découvrent la puissance de la génération de code assistée par IA. Les premiers revenus arrivent. La plateforme se consolide, s'enrichit de nouvelles fonctionnalités, et commence à être utilisée par des entreprises.</p>
+</div>
+</div>
+
+<div class="timeline-item future">
+<span class="timeline-year">2027</span>
+<div>
+<h3>Expansion de l'écosystème</h3>
+<p>Lancement des produits #02 et #03. Chaque nouveau produit s'intègre à l'écosystème Indpns et bénéficie de la communauté, de la marque, et de l'infrastructure technique déjà en place. Le nombre d'utilisateurs dépasse les dix mille.</p>
+</div>
+</div>
+
+<div class="timeline-item future">
+<span class="timeline-year">2028</span>
+<div>
+<h3>Consolidation</h3>
+<p>Avec plus de dix produits en production, Indpns devient une référence dans l'écosystème technologique. Notre API publique est utilisée par des centaines de développeurs et d'entreprises. La plateforme est reconnue pour sa qualité d'ingénierie et son attention à l'expérience utilisateur.</p>
+</div>
+</div>
+
+<div class="timeline-item future">
+<span class="timeline-year">2029</span>
+<div>
+<h3>Passage à l'échelle</h3>
+<p>Indpns passe le cap des cent mille utilisateurs actifs. La structure s'étoffe avec une équipe distribuée à travers le monde. L'entreprise est rentable et autofinancée. Chaque produit génère un revenu récurrent significatif.</p>
+</div>
+</div>
+
+<div class="timeline-item future">
+<span class="timeline-year">2030</span>
+<div>
+<h3>Écosystème complet</h3>
+<p>Vingt produits en production. Une communauté mondiale de plusieurs centaines de milliers d'utilisateurs. Une API ouverte utilisée par des milliers d'applications tierces. Indpns est devenue ce que nous avons toujours voulu qu'elle soit : une entreprise qui rend la technologie accessible à tous, sans compromis sur la qualité.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 4 — FONDATEUR ============ -->
+<section class="section" id="founder">
+<div class="container">
+<span class="section-kicker">Le fondateur</span>
+<h2 class="section-title">Une vision portée par l'ingénierie.</h2>
+
+<div class="founder-grid">
+
+<aside class="founder-aside">
+<div class="founder-badge">Fondateur</div>
+<div class="founder-name">Fondateur d'Indpns</div>
+<div class="founder-role">Ingénieur en programmation</div>
+
+<div class="founder-facts">
+<div class="founder-fact">
+<strong>Expertise</strong>
+Ingénierie logicielle, intelligence artificielle, architecture de plateformes, développement full-stack.
+</div>
+<div class="founder-fact">
+<strong>Approche</strong>
+Vision long terme, exécution obsessionnelle, attention absolue au détail.
+</div>
+<div class="founder-fact">
+<strong>Mission</strong>
+Rendre la technologie la plus avancée accessible à tous, sans compromis sur la qualité.
+</div>
+</div>
+</aside>
+
+<div class="founder-text">
+<blockquote class="founder-quote">
+« J'ai créé Indpns pour prouver qu'une personne seule, armée d'une vision claire et d'une exécution obsessionnelle, peut construire un écosystème technologique de classe mondiale. »
+</blockquote>
+
+<p>
+Indpns est née d'une conviction simple : la technologie la plus avancée doit rester accessible à tous. En tant qu'ingénieur en programmation, j'ai conçu chaque produit d'Indpns avec une exigence technique absolue et une obsession du détail qui ne cède jamais à la facilité.
+</p>
+
+<p>
+J'ai passé les dernières années à construire des plateformes complexes, à explorer les possibilités offertes par l'intelligence artificielle, et à repousser les limites de ce que l'on peut accomplir avec un code bien écrit. Mindus Forge, notre premier produit, est la démonstration la plus concrète de cette approche : une plateforme complète, robuste, et prête à l'échelle, développée en quelques mois.
+</p>
+
+<p>
+Mais Mindus Forge n'est pas une fin en soi. C'est la première pierre d'un édifice bien plus grand. L'ambition est claire : construire plus de vingt produits en cinq ans, chacun résolvant un problème réel, chacun repoussant les limites de ce qui est possible avec les technologies actuelles. Chaque produit que nous lançons doit être pensé pour durer, pour évoluer, et pour servir ses utilisateurs pendant des années.
+</p>
+
+<p>
+Je crois profondément que la prochaine décennie sera marquée par une transformation radicale de la manière dont nous interagissons avec la technologie. L'intelligence artificielle n'est pas une mode. C'est un changement de paradigme comparable à l'arrivée d'Internet dans les années 90 ou du smartphone dans les années 2000. Indpns sera au cœur de cette transformation.
+</p>
+
+<p>
+Chaque ligne de code, chaque design, chaque décision est pensée pour durer. Indpns n'est pas une startup éphémère portée par une tendance. C'est une vision à long terme, portée par l'ingénierie et l'innovation continue. Je mets ma réputation, mon temps, et mon énergie dans chaque produit que nous construisons. C'est la garantie que ce que nous livrons est à la hauteur de ce que nous promettons.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ SECTION 5 — CTA FINAL ============ -->
+<section class="cta-section" id="contact">
+<div class="container">
+<span class="section-kicker">Construisons ensemble</span>
+<h2 class="cta-title">L'aventure ne fait que commencer.</h2>
+<p class="cta-lead">Que vous soyez un utilisateur curieux, un développeur ambitieux, un futur partenaire, ou un investisseur visionnaire — nous serions ravis d'échanger avec vous.</p>
+<div class="cta-actions">
+<a href="mailto:contact@indpns.com" class="btn btn-invert">Nous contacter <span class="btn-arrow">→</span></a>
+<a href="/#products" class="btn btn-ghost">Découvrir nos produits</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (identique à index) ============ -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<span class="footer-brand-name">INDPNS</span>
+<span class="footer-brand-tag">Technology</span>
+<p class="footer-desc">Indpns conçoit des plateformes technologiques avancées qui transforment la manière dont les individus interagissent avec l'intelligence artificielle.</p>
+</div>
+<div class="footer-col">
+<h4>Produits</h4>
+<ul>
+<li><a href="https://mindus.indpns.com" target="_blank" rel="noopener">Mindus Forge</a></li>
+<li><a href="/#products">Tous les produits</a></li>
+<li><a href="/#vision">Roadmap</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Entreprise</h4>
+<ul>
+<li><a href="/about">À propos</a></li>
+<li><a href="/#founder">Fondateur</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Légal</h4>
+<ul>
+<li><a href="/privacy">Confidentialité</a></li>
+<li><a href="/terms">Conditions</a></li>
+<li><a href="/legal">Mentions légales</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Indpns. Tous droits réservés.</p>
+<nav>
+<a href="/privacy">Confidentialité</a>
+<a href="/terms">Conditions</a>
+<a href="/legal">Mentions légales</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<script>
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.getElementById('siteHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Mobile nav toggle
+function toggleMobileNav() {
+  const nav = document.querySelector('.main-nav');
+  if (nav.style.display === 'flex') {
+    nav.style.cssText = '';
+  } else {
+    nav.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:24px;gap:20px;border-bottom:1px solid #eaeaea;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:99;margin-left:0;align-items:flex-start';
+  }
+}
+
+// Close mobile nav on link click
+document.querySelectorAll('.main-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const nav = document.querySelector('.main-nav');
+    if (window.innerWidth < 960) nav.style.cssText = '';
+  });
+});
+</script>
+
+</body>
+</html>
