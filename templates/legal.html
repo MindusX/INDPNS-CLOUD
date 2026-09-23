@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mentions légales, Conditions Générales d'Utilisation et Politique de Confidentialité — Indpns.">
+<meta name="theme-color" content="#ffffff">
+<title>Mentions légales, CGU & Confidentialité — Indpns</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ffffff;color:#0a0a0a;line-height:1.7;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.03em;font-weight:800;color:#0a0a0a}
+p{color:#1a1a1a;line-height:1.75}
+ul{list-style:none}
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+.skip-link{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid #00A4EF;outline-offset:3px}
+::selection{background:#0a0a0a;color:#fff}
+
+/* ============ HEADER ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;transition:all .3s ease}
+.site-header.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #eaeaea}
+.header-inner{display:flex;align-items:center;gap:48px;height:72px}
+.brand{display:inline-flex;align-items:baseline;gap:8px;flex:0 0 auto}
+.brand-name{font-size:1.15rem;font-weight:900;letter-spacing:-.04em;color:#fff;transition:color .3s}
+.site-header.scrolled .brand-name{color:#0a0a0a}
+.brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.2em;transition:color .3s}
+.site-header.scrolled .brand-tag{color:#999}
+.main-nav{display:flex;align-items:center;gap:36px;margin-left:auto}
+.main-nav a{color:rgba(255,255,255,.8);font-size:.92rem;font-weight:500;transition:color .2s;position:relative}
+.main-nav a:hover{color:#fff}
+.main-nav a.active{color:#fff}
+.site-header.scrolled .main-nav a{color:#4a4a4a}
+.site-header.scrolled .main-nav a:hover,.site-header.scrolled .main-nav a.active{color:#0a0a0a}
+.main-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .25s ease;transform-origin:left}
+.main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+.nav-cta{padding:10px 20px;background:#fff;color:#0a0a0a;font-weight:600;font-size:.88rem;border-radius:6px;transition:all .2s;letter-spacing:-.01em}
+.nav-cta:hover{background:#00A4EF;color:#fff}
+.site-header.scrolled .nav-cta{background:#0a0a0a;color:#fff}
+.site-header.scrolled .nav-cta:hover{background:#00A4EF;color:#fff}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;transition:color .3s}
+.site-header.scrolled .mobile-toggle{color:#0a0a0a}
+
+/* ============ HERO LEGAL ============ */
+.legal-hero{
+  padding:180px 0 80px;
+  background-image:url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1920&q=80');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.legal-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,.75) 0%,rgba(10,10,10,.95) 100%);
+  z-index:1;
+}
+.legal-hero .container{position:relative;z-index:2}
+.legal-hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:#00A4EF;text-transform:uppercase;letter-spacing:.18em;margin-bottom:32px}
+.legal-hero-eyebrow::before{content:"";width:28px;height:1px;background:#00A4EF}
+.legal-hero-title{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.045em;line-height:1.05;margin-bottom:28px;max-width:1000px}
+.legal-hero-title .accent{color:#00A4EF}
+.legal-hero-lead{font-size:clamp(1rem,1.3vw,1.15rem);color:rgba(255,255,255,.75);line-height:1.7;max-width:720px;font-weight:400}
+.legal-hero-updated{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem;color:rgba(255,255,255,.5);font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+/* ============ LAYOUT LEGAL ============ */
+.legal-layout{
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  gap:80px;
+  max-width:1240px;
+  margin:0 auto;
+  padding:96px 32px 128px;
+  align-items:start;
+}
+
+/* ============ SIDEBAR NAV ============ */
+.legal-sidebar{
+  position:sticky;
+  top:120px;
+}
+.legal-sidebar-title{
+  font-size:.72rem;
+  font-weight:700;
+  color:#999;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  margin-bottom:24px;
+}
+.legal-nav{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  border-left:1px solid #eaeaea;
+  padding-left:0;
+}
+.legal-nav-item{
+  display:block;
+  padding:12px 16px;
+  font-size:.9rem;
+  color:#666;
+  border-left:2px solid transparent;
+  margin-left:-1px;
+  transition:all .2s;
+  line-height:1.4;
+}
+.legal-nav-item:hover{color:#0a0a0a}
+.legal-nav-item.active{color:#0a0a0a;font-weight:600;border-left-color:#00A4EF}
+.legal-nav-sub{
+  display:block;
+  padding:8px 16px 8px 28px;
+  font-size:.82rem;
+  color:#999;
+  border-left:2px solid transparent;
+  margin-left:-1px;
+  transition:all .2s;
+  line-height:1.4;
+}
+.legal-nav-sub:hover{color:#0a0a0a}
+.legal-nav-sub.active{color:#0a0a0a;font-weight:500;border-left-color:#00A4EF}
+
+/* ============ CONTENT ============ */
+.legal-content{
+  max-width:820px;
+}
+.legal-doc{
+  padding-bottom:120px;
+  margin-bottom:120px;
+  border-bottom:2px solid #eaeaea;
+}
+.legal-doc:last-child{
+  padding-bottom:0;
+  margin-bottom:0;
+  border-bottom:none;
+}
+.legal-doc-title{
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:900;
+  color:#0a0a0a;
+  letter-spacing:-.04em;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+.legal-doc-meta{
+  font-size:.85rem;
+  color:#999;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  padding-bottom:32px;
+  border-bottom:1px solid #eaeaea;
+  margin-bottom:48px;
+}
+.legal-doc h2{
+  font-size:clamp(1.3rem,2vw,1.6rem);
+  font-weight:800;
+  color:#0a0a0a;
+  letter-spacing:-.025em;
+  line-height:1.25;
+  margin-top:56px;
+  margin-bottom:20px;
+  scroll-margin-top:120px;
+}
+.legal-doc h2:first-of-type{margin-top:0}
+.legal-doc h3{
+  font-size:1.1rem;
+  font-weight:700;
+  color:#0a0a0a;
+  letter-spacing:-.02em;
+  line-height:1.3;
+  margin-top:32px;
+  margin-bottom:14px;
+  scroll-margin-top:120px;
+}
+.legal-doc h4{
+  font-size:1rem;
+  font-weight:700;
+  color:#0a0a0a;
+  margin-top:24px;
+  margin-bottom:10px;
+  scroll-margin-top:120px;
+}
+.legal-doc p{
+  font-size:1rem;
+  color:#1a1a1a;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+.legal-doc p strong{color:#0a0a0a;font-weight:700}
+.legal-doc p em{font-style:italic;color:#0a0a0a}
+.legal-doc p a{color:#0a0a0a;border-bottom:1px solid rgba(10,10,10,.2);transition:border-color .2s}
+.legal-doc p a:hover{border-bottom-color:#00A4EF;color:#00A4EF}
+
+.legal-doc ul,.legal-doc ol{
+  padding-left:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin:20px 0 24px;
+}
+.legal-doc li{
+  position:relative;
+  padding-left:28px;
+  color:#1a1a1a;
+  line-height:1.75;
+  font-size:1rem;
+}
+.legal-doc ul li::before{
+  content:"—";
+  position:absolute;
+  left:0;
+  color:#00A4EF;
+  font-weight:700;
+}
+.legal-doc ol{counter-reset:item}
+.legal-doc ol li{counter-increment:item}
+.legal-doc ol li::before{
+  content:counter(item,decimal-leading-zero);
+  position:absolute;
+  left:0;
+  color:#00A4EF;
+  font-weight:700;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:.85rem;
+  top:4px;
+}
+
+.legal-doc table{
+  width:100%;
+  border-collapse:collapse;
+  margin:24px 0 32px;
+  font-size:.95rem;
+}
+.legal-doc table th{
+  text-align:left;
+  padding:14px 16px;
+  background:#f7f7f7;
+  border-bottom:1px solid #eaeaea;
+  font-weight:700;
+  color:#0a0a0a;
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.legal-doc table td{
+  padding:14px 16px;
+  border-bottom:1px solid #eaeaea;
+  color:#1a1a1a;
+  vertical-align:top;
+  line-height:1.6;
+}
+.legal-doc table tr:last-child td{border-bottom:none}
+
+.legal-doc blockquote{
+  padding:16px 0 16px 24px;
+  border-left:3px solid #00A4EF;
+  font-size:1rem;
+  color:#4a4a4a;
+  line-height:1.7;
+  margin:24px 0;
+  font-style:italic;
+}
+
+.legal-doc .callout{
+  padding:20px 24px;
+  background:#f7f7f7;
+  border-left:3px solid #00A4EF;
+  margin:24px 0;
+}
+.legal-doc .callout p{
+  font-size:.95rem;
+  color:#4a4a4a;
+  margin-bottom:0;
+  line-height:1.7;
+}
+.legal-doc .callout p strong{color:#0a0a0a}
+
+.legal-doc code{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:.9em;
+  background:#f7f7f7;
+  padding:3px 8px;
+  border-radius:4px;
+  color:#0a0a0a;
+  border:1px solid #eaeaea;
+}
+
+/* ============ CONTACT CTA ============ */
+.legal-cta{
+  padding:120px 0;
+  background:#0a0a0a;
+  color:#fff;
+  border-top:1px solid #0a0a0a;
+  text-align:left;
+}
+.legal-cta .section-kicker{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:700;
+  color:#00A4EF;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  margin-bottom:24px;
+}
+.legal-cta-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:900;
+  color:#fff;
+  letter-spacing:-.04em;
+  line-height:1.1;
+  margin-bottom:24px;
+  max-width:720px;
+}
+.legal-cta-lead{
+  font-size:1.05rem;
+  color:rgba(255,255,255,.65);
+  max-width:640px;
+  line-height:1.7;
+  margin-bottom:40px;
+}
+.legal-cta-actions{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 28px;
+  font-size:.95rem;
+  font-weight:600;
+  border-radius:8px;
+  transition:all .25s;
+  border:none;
+  cursor:pointer;
+  letter-spacing:-.01em;
+  font-family:inherit;
+  text-decoration:none;
+}
+.btn-invert{background:#fff;color:#0a0a0a}
+.btn-invert:hover{background:#00A4EF;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
+.btn-arrow{transition:transform .2s}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+
+/* ============ FOOTER ============ */
+.footer{padding:80px 0 40px;background:#0a0a0a;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:64px;margin-bottom:64px}
+.footer-brand-name{font-size:1.2rem;font-weight:900;color:#fff;letter-spacing:-.04em}
+.footer-brand-tag{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.2em;display:block;margin-top:4px}
+.footer-desc{margin-top:24px;font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:320px}
+.footer-col h4{color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:24px}
+.footer-col ul{display:flex;flex-direction:column;gap:12px}
+.footer-col a{color:rgba(255,255,255,.55);font-size:.92rem;transition:color .2s}
+.footer-col a:hover{color:#00A4EF}
+.footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:.85rem;color:rgba(255,255,255,.4)}
+.footer-bottom nav{display:flex;gap:24px;flex-wrap:wrap}
+.footer-bottom a{color:rgba(255,255,255,.45)}
+.footer-bottom a:hover{color:#fff}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+.header-inner{gap:24px;height:64px}
+.main-nav{display:none}
+.nav-cta{display:none}
+.mobile-toggle{display:block;margin-left:auto}
+.legal-hero{padding:140px 0 56px}
+.legal-layout{grid-template-columns:1fr;gap:48px;padding:64px 32px 96px}
+.legal-sidebar{position:static;padding-bottom:32px;border-bottom:1px solid #eaeaea}
+.legal-nav{flex-direction:row;flex-wrap:wrap;border-left:none;gap:8px}
+.legal-nav-item{border:1px solid #eaeaea;border-radius:6px;margin-left:0;padding:8px 14px;font-size:.85rem}
+.legal-nav-item.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.legal-nav-sub{display:none}
+.legal-cta{padding:80px 0}
+.footer-grid{grid-template-columns:1fr 1fr;gap:48px}
+}
+@media(max-width:600px){
+.container{padding:0 24px}
+.legal-hero{padding:120px 0 48px}
+.legal-layout{padding:48px 24px 64px}
+.legal-doc{padding-bottom:80px;margin-bottom:80px}
+.legal-doc-title{font-size:1.6rem}
+.legal-doc h2{font-size:1.15rem;margin-top:40px}
+.legal-doc h3{font-size:1rem}
+.legal-doc p,.legal-doc li{font-size:.95rem}
+.legal-doc table{font-size:.85rem}
+.legal-doc table th,.legal-doc table td{padding:10px 12px}
+.legal-cta{padding:64px 0}
+.legal-cta-actions{flex-direction:column;align-items:stretch}
+.legal-cta-actions .btn{width:100%;justify-content:center}
+.footer-grid{grid-template-columns:1fr;gap:40px}
+.footer-bottom{flex-direction:column;align-items:flex-start;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+<div class="container header-inner">
+<a href="/" class="brand">
+<span class="brand-name">INDPNS</span>
+<span class="brand-tag">Technology</span>
+</a>
+<nav class="main-nav">
+<a href="/about">À propos</a>
+<a href="/#products">Produits</a>
+<a href="/insights">Insights</a>
+<a href="/careers">Careers</a>
+<a href="/legal" class="active">Légal</a>
+</nav>
+<a href="https://mindus.indpns.com" class="nav-cta" target="_blank" rel="noopener">Mindus Forge →</a>
+<button class="mobile-toggle" aria-label="Menu" onclick="toggleMobileNav()">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO LEGAL ============ -->
+<section class="legal-hero">
+<div class="container">
+<div class="legal-hero-eyebrow">Informations légales</div>
+<h1 class="legal-hero-title">
+Mentions légales,<br>
+CGU <span class="accent">& Confidentialité.</span>
+</h1>
+<p class="legal-hero-lead">
+L'ensemble des informations légales relatives à l'utilisation du site indpns.com et de ses produits. Ces documents sont mis à jour régulièrement et reflètent notre engagement de transparence envers nos utilisateurs.
+</p>
+<div class="legal-hero-updated">Dernière mise à jour : 2025 · 12 · 20</div>
+</div>
+</section>
+
+<!-- ============ LAYOUT LEGAL ============ -->
+<div class="legal-layout">
+
+<!-- SIDEBAR NAV -->
+<aside class="legal-sidebar">
+<div class="legal-sidebar-title">Sommaire</div>
+<nav class="legal-nav">
+<a href="#mentions-legales" class="legal-nav-item active">Mentions légales</a>
+<a href="#cgu" class="legal-nav-item">Conditions Générales d'Utilisation</a>
+<a href="#confidentialite" class="legal-nav-item">Politique de Confidentialité</a>
+</nav>
+</aside>
+
+<!-- CONTENT -->
+<div class="legal-content">
+
+<!-- ============ DOC 1 : MENTIONS LÉGALES ============ -->
+<section class="legal-doc" id="mentions-legales">
+<h2 class="legal-doc-title">Mentions légales</h2>
+<div class="legal-doc-meta">Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance en l'économie numérique (LCEN).</div>
+
+<h2>Éditeur du site</h2>
+<p>
+Le site <strong>indpns.com</strong> est édité par :
+</p>
+<ul>
+<li><strong>Dénomination sociale :</strong> Indpns</li>
+<li><strong>Forme juridique :</strong> [À compléter : SASU / SAS / EURL / Auto-entrepreneur]</li>
+<li><strong>Capital social :</strong> [À compléter : montant en euros]</li>
+<li><strong>Siège social :</strong> [À compléter : adresse complète]</li>
+<li><strong>SIREN / SIRET :</strong> [À compléter]</li>
+<li><strong>RCS :</strong> [À compléter : ville d'immatriculation]</li>
+<li><strong>Numéro de TVA intracommunautaire :</strong> [À compléter]</li>
+<li><strong>Email de contact :</strong> <a href="mailto:contact@indpns.com">contact@indpns.com</a></li>
+<li><strong>Directeur de la publication :</strong> Le fondateur d'Indpns</li>
+</ul>
+
+<h2>Hébergeur</h2>
+<p>
+Le site est hébergé par :
+</p>
+<ul>
+<li><strong>Nom :</strong> Render Services, Inc.</li>
+<li><strong>Adresse :</strong> 525 Brannan Street, Suite 300, San Francisco, CA 94107, États-Unis</li>
+<li><strong>Site web :</strong> <a href="https://render.com" target="_blank" rel="noopener">https://render.com</a></li>
+</ul>
+
+<h2>Propriété intellectuelle</h2>
+<p>
+L'ensemble des éléments accessibles sur le site indpns.com (structure, textes, images, logos, marques, bases de données, code source, charte graphique, etc.) est la propriété exclusive d'Indpns ou fait l'objet d'une licence d'utilisation accordée à Indpns.
+</p>
+<p>
+Toute reproduction, représentation, modification, publication, adaptation, ou exploitation de tout ou partie des éléments du site, par quelque moyen que ce soit, est interdite sans autorisation écrite préalable d'Indpns, sauf exceptions prévues par la loi.
+</p>
+<p>
+Les marques et logos figurant sur le site sont des marques déposées ou en cours de dépôt par Indpns. Toute reproduction non autorisée constitue une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.
+</p>
+
+<h2>Responsabilité</h2>
+<p>
+Indpns s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur le site, dont elle se réserve le droit de modifier le contenu à tout moment et sans préavis. Toutefois, Indpns ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition.
+</p>
+<p>
+En conséquence, Indpns décline toute responsabilité pour toute imprécision, inexactitude ou omission portant sur des informations disponibles sur le site, ainsi que pour tous dommages résultant d'une intrusion frauduleuse d'un tiers ayant entraîné une modification des informations mises à disposition.
+</p>
+
+<h2>Liens hypertextes</h2>
+<p>
+Le site indpns.com peut contenir des liens hypertextes vers d'autres sites internet. Indpns n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu, leurs pratiques, ou leur politique de confidentialité.
+</p>
+
+<h2>Droit applicable</h2>
+<p>
+Les présentes mentions légales sont régies par le droit français. En cas de litige, et à défaut de résolution amiable, les tribunaux français seront seuls compétents.
+</p>
+
+</section>
+
+<!-- ============ DOC 2 : CGU ============ -->
+<section class="legal-doc" id="cgu">
+<h2 class="legal-doc-title">Conditions Générales d'Utilisation</h2>
+<div class="legal-doc-meta">Version 1.0 · En vigueur au 20 décembre 2025</div>
+
+<h2>Article 1 — Objet</h2>
+<p>
+Les présentes Conditions Générales d'Utilisation (ci-après « CGU ») ont pour objet de définir les modalités d'accès et d'utilisation du site indpns.com ainsi que de l'ensemble des produits et services proposés par Indpns, notamment la plateforme Mindus Forge (ci-après « les Services »).
+</p>
+<p>
+L'utilisation des Services implique l'acceptation pleine et entière des présentes CGU. L'utilisateur qui n'accepte pas ces conditions doit renoncer à utiliser les Services.
+</p>
+
+<h2>Article 2 — Accès aux Services</h2>
+<h3>2.1 Conditions d'accès</h3>
+<p>
+L'accès aux Services est ouvert à toute personne physique majeure disposant de la pleine capacité juridique, ou à toute personne morale régulièrement constituée.
+</p>
+<h3>2.2 Création de compte</h3>
+<p>
+L'accès à certaines fonctionnalités des Services nécessite la création d'un compte utilisateur. L'utilisateur s'engage à fournir des informations exactes, complètes et à jour lors de son inscription, et à les maintenir à jour.
+</p>
+<p>
+L'utilisateur est seul responsable de la confidentialité de ses identifiants de connexion. Toute utilisation des Services effectuée avec ses identifiants est présumée effectuée par lui-même.
+</p>
+
+<h2>Article 3 — Utilisation des Services</h2>
+<h3>3.1 Utilisation conforme</h3>
+<p>
+L'utilisateur s'engage à utiliser les Services conformément à leur destination, à la réglementation en vigueur, et aux présentes CGU.
+</p>
+<h3>3.2 Utilisations interdites</h3>
+<p>
+Il est notamment interdit de :
+</p>
+<ul>
+<li>Utiliser les Services à des fins illicites, frauduleuses, ou contraires à l'ordre public ;</li>
+<li>Porter atteinte aux droits de tiers, notamment aux droits de propriété intellectuelle ;</li>
+<li>Tenter d'accéder à des zones non autorisées des Services, ou de contourner les mesures de sécurité ;</li>
+<li>Utiliser les Services pour générer, stocker, ou diffuser du contenu illicite, diffamatoire, ou offensant ;</li>
+<li>Utiliser les Services pour diffuser des logiciels malveillants, ou pour mener des attaques informatiques ;</li>
+<li>Revendre, sous-licencier, ou exploiter commercialement les Services sans autorisation écrite ;</li>
+<li>Utiliser des moyens automatisés pour extraire massivement les données des Services (scraping).</li>
+</ul>
+
+<h2>Article 4 — Contenu utilisateur</h2>
+<p>
+L'utilisateur reste propriétaire de l'ensemble des contenus qu'il télécharge ou crée via les Services (ci-après « Contenu Utilisateur »).
+</p>
+<p>
+En utilisant les Services, l'utilisateur accorde à Indpns une licence mondiale, non exclusive, et gratuite pour utiliser, reproduire, stocker, et traiter le Contenu Utilisateur dans le strict but de fournir les Services demandés. Cette licence prend fin lorsque l'utilisateur supprime son Contenu Utilisateur ou son compte, sous réserve des obligations légales de conservation.
+</p>
+<p>
+L'utilisateur garantit qu'il dispose de tous les droits nécessaires sur le Contenu Utilisateur et qu'il ne porte pas atteinte aux droits de tiers en utilisant les Services.
+</p>
+
+<h2>Article 5 — Propriété intellectuelle</h2>
+<p>
+Indpns est titulaire de l'ensemble des droits de propriété intellectuelle relatifs aux Services, à leur code source, à leur design, et à leurs marques. Aucune disposition des présentes CGU ne saurait être interprétée comme conférant à l'utilisateur un droit de propriété sur les Services.
+</p>
+<p>
+L'utilisateur s'engage à ne pas porter atteinte aux droits de propriété intellectuelle d'Indpns.
+</p>
+
+<h2>Article 6 — Responsabilité</h2>
+<h3>6.1 Obligation de moyens</h3>
+<p>
+Indpns met en œuvre tous les moyens raisonnables pour assurer la disponibilité et la qualité des Services. Toutefois, Indpns est soumise à une obligation de moyens et non de résultat.
+</p>
+<h3>6.2 Limitation de responsabilité</h3>
+<p>
+Indpns ne saurait être tenue responsable des dommages indirects, des pertes de données, des pertes de chiffre d'affaires, ou des préjudices immatériels résultant de l'utilisation ou de l'impossibilité d'utiliser les Services.
+</p>
+<p>
+En tout état de cause, la responsabilité d'Indpns est limitée au montant total des sommes versées par l'utilisateur au cours des douze (12) derniers mois.
+</p>
+<h3>6.3 Contenu généré par IA</h3>
+<p>
+Les Services incluent des fonctionnalités de génération de contenu par intelligence artificielle. Ces contenus sont fournis à titre indicatif et ne sauraient engager la responsabilité d'Indpns. L'utilisateur est seul responsable de l'utilisation, de la vérification, et de la validation des contenus générés.
+</p>
+
+<h2>Article 7 — Tarifs et paiements</h2>
+<h3>7.1 Tarifs</h3>
+<p>
+Les tarifs des Services payants sont indiqués sur le site indpns.com et sur la plateforme Mindus Forge. Les prix sont exprimés en euros toutes taxes comprises (TTC).
+</p>
+<h3>7.2 Modalités de paiement</h3>
+<p>
+Les paiements sont effectués via les prestataires de paiement sécurisés Stripe et AppSumo. Indpns ne stocke jamais les données bancaires des utilisateurs.
+</p>
+<h3>7.3 Droit de rétractation</h3>
+<p>
+Conformément à l'article L.221-28 du Code de la consommation, le droit de rétractation ne s'applique pas aux services numériques dont l'exécution a commencé après accord préalable exprès du consommateur.
+</p>
+
+<h2>Article 8 — Résiliation</h2>
+<p>
+L'utilisateur peut à tout moment résilier son compte en accédant aux paramètres de son profil, ou en écrivant à <a href="mailto:contact@indpns.com">contact@indpns.com</a>.
+</p>
+<p>
+Indpns se réserve le droit de suspendre ou résilier l'accès aux Services de tout utilisateur qui violerait les présentes CGU, sans préavis ni indemnité.
+</p>
+
+<h2>Article 9 — Modification des CGU</h2>
+<p>
+Indpns se réserve le droit de modifier les présentes CGU à tout moment. Les utilisateurs seront informés des modifications par email ou par notification sur la plateforme, au moins 30 jours avant leur entrée en vigueur.
+</p>
+<p>
+En cas de désaccord avec les nouvelles CGU, l'utilisateur peut résilier son compte. À défaut, il est réputé les accepter.
+</p>
+
+<h2>Article 10 — Droit applicable et juridiction</h2>
+<p>
+Les présentes CGU sont régies par le droit français. En cas de litige, et à défaut de résolution amiable, les tribunaux français seront seuls compétents.
+</p>
+
+</section>
+
+<!-- ============ DOC 3 : POLITIQUE DE CONFIDENTIALITÉ ============ -->
+<section class="legal-doc" id="confidentialite">
+<h2 class="legal-doc-title">Politique de Confidentialité</h2>
+<div class="legal-doc-meta">Version 1.0 · Conforme au RGPD · En vigueur au 20 décembre 2025</div>
+
+<div class="callout">
+<p><strong>En résumé :</strong> Nous collectons le minimum de données nécessaires au fonctionnement des Services. Nous ne vendons jamais vos données à des tiers. Vous disposez de droits complets sur vos données, que vous pouvez exercer à tout moment à l'adresse <a href="mailto:privacy@indpns.com">privacy@indpns.com</a>.</p>
+</div>
+
+<h2>1. Responsable du traitement</h2>
+<p>
+Le responsable du traitement des données personnelles collectées via le site indpns.com et la plateforme Mindus Forge est :
+</p>
+<ul>
+<li><strong>Indpns</strong></li>
+<li><strong>Adresse :</strong> [À compléter]</li>
+<li><strong>Email DPO :</strong> <a href="mailto:privacy@indpns.com">privacy@indpns.com</a></li>
+</ul>
+
+<h2>2. Données collectées</h2>
+<p>
+Nous collectons les catégories de données suivantes :
+</p>
+<table>
+<thead>
+<tr>
+<th>Catégorie</th>
+<th>Données</th>
+<th>Finalité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identification</td>
+<td>Nom, prénom, email, photo de profil</td>
+<td>Création du compte, authentification</td>
+</tr>
+<tr>
+<td>Connexion</td>
+<td>Adresse IP, user-agent, logs de connexion</td>
+<td>Sécurité, prévention des fraudes</td>
+</tr>
+<tr>
+<td>Utilisation</td>
+<td>Historique de générations, crédits, préférences</td>
+<td>Fonctionnement des Services</td>
+</tr>
+<tr>
+<td>Paiement</td>
+<td>Identifiant Stripe, historique d'achat</td>
+<td>Facturation, comptabilité</td>
+</tr>
+<tr>
+<td>Contenu</td>
+<td>Fichiers uploadés, code généré, prompts</td>
+<td>Fourniture du service</td>
+</tr>
+</tbody>
+</table>
+
+<h2>3. Base légale du traitement</h2>
+<p>
+Conformément à l'article 6 du RGPD, nos traitements reposent sur :
+</p>
+<ul>
+<li><strong>L'exécution du contrat :</strong> pour la fourniture des Services souscrits ;</li>
+<li><strong>Notre intérêt légitime :</strong> pour la sécurité, la prévention des fraudes, et l'amélioration des Services ;</li>
+<li><strong>Votre consentement :</strong> pour les communications marketing et les cookies non essentiels ;</li>
+<li><strong>Notre obligation légale :</strong> pour la conservation des factures et documents comptables.</li>
+</ul>
+
+<h2>4. Durée de conservation</h2>
+<p>
+Vos données sont conservées selon les durées suivantes :
+</p>
+<ul>
+<li><strong>Données de compte :</strong> jusqu'à la suppression du compte + 3 mois (délai de récupération) ;</li>
+<li><strong>Logs de connexion :</strong> 12 mois maximum ;</li>
+<li><strong>Données de facturation :</strong> 10 ans (obligation comptable française) ;</li>
+<li><strong>Contenu utilisateur :</strong> jusqu'à suppression par l'utilisateur, puis 30 jours de rétention technique.</li>
+</ul>
+
+<h2>5. Partage des données</h2>
+<p>
+Vos données ne sont <strong>jamais vendues</strong> à des tiers. Elles peuvent être partagées avec :
+</p>
+<ul>
+<li><strong>Stripe</strong> : prestataire de paiement, pour le traitement des transactions ;</li>
+<li><strong>Render</strong> : hébergeur, pour le stockage des données ;</li>
+<li><strong>AppSumo</strong> : plateforme de distribution, lors d'un achat via leur service ;</li>
+<li><strong>Autorités légales</strong> : sur réquisition judiciaire, conformément à la loi.</li>
+</ul>
+<p>
+Ces prestataires sont sélectionnés pour leur conformité au RGPD et leurs engagements en matière de sécurité des données.
+</p>
+
+<h2>6. Vos droits</h2>
+<p>
+Conformément au RGPD, vous disposez des droits suivants :
+</p>
+<ul>
+<li><strong>Droit d'accès :</strong> obtenir une copie de vos données ;</li>
+<li><strong>Droit de rectification :</strong> corriger vos données inexactes ;</li>
+<li><strong>Droit à l'effacement :</strong> demander la suppression de vos données ;</li>
+<li><strong>Droit à la portabilité :</strong> recevoir vos données dans un format structuré ;</li>
+<li><strong>Droit d'opposition :</strong> vous opposer à certains traitements ;</li>
+<li><strong>Droit de limitation :</strong> restreindre l'utilisation de vos données ;</li>
+<li><strong>Droit de retirer votre consentement</strong> à tout moment.</li>
+</ul>
+<p>
+Pour exercer ces droits, écrivez-nous à <a href="mailto:privacy@indpns.com">privacy@indpns.com</a>. Nous vous répondrons dans un délai maximum de 30 jours.
+</p>
+<p>
+Vous pouvez également introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.
+</p>
+
+<h2>7. Cookies et traceurs</h2>
+<p>
+Nous utilisons les cookies suivants :
+</p>
+<ul>
+<li><strong>Cookies essentiels :</strong> nécessaires au fonctionnement du site (session, authentification) ;</li>
+<li><strong>Cookies analytiques :</strong> pour comprendre comment nos utilisateurs utilisent nos services (anonymisés) ;</li>
+<li><strong>Cookies de préférence :</strong> pour mémoriser vos choix (langue, thème).</li>
+</ul>
+<p>
+Vous pouvez gérer vos préférences de cookies à tout moment dans les paramètres de votre navigateur.
+</p>
+
+<h2>8. Sécurité des données</h2>
+<p>
+Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, toute modification, tout divulgation, ou toute destruction :
+</p>
+<ul>
+<li>Chiffrement TLS 1.3 pour toutes les communications ;</li>
+<li>Chiffrement AES-256 au repos pour les données sensibles ;</li>
+<li>Authentification à deux facteurs pour nos administrateurs ;</li>
+<li>Audits de sécurité réguliers ;</li>
+<li>Journalisation complète des accès.</li>
+</ul>
+
+<h2>9. Transferts internationaux</h2>
+<p>
+Certains de nos prestataires (notamment Render, basé aux États-Unis) peuvent traiter vos données en dehors de l'Union européenne. Dans ce cas, nous nous assurons que ces transferts bénéficient de garanties appropriées (clauses contractuelles types de la Commission européenne, adhésion au Privacy Shield, ou décision d'adéquation).
+</p>
+
+<h2>10. Mineurs</h2>
+<p>
+Nos Services ne sont pas destinés aux personnes de moins de 16 ans. Nous ne collectons pas sciemment de données concernant des mineurs de moins de 16 ans. Si vous pensez qu'un mineur nous a fourni des données, contactez-nous pour que nous les supprimions.
+</p>
+
+<h2>11. Modifications de la politique</h2>
+<p>
+Nous pouvons modifier cette politique de confidentialité à tout moment. En cas de modification substantielle, nous vous en informerons par email ou par notification sur la plateforme, au moins 30 jours avant l'entrée en vigueur.
+</p>
+
+<h2>12. Contact</h2>
+<p>
+Pour toute question concernant cette politique de confidentialité ou vos données personnelles, contactez-nous à :
+</p>
+<ul>
+<li><strong>Email DPO :</strong> <a href="mailto:privacy@indpns.com">privacy@indpns.com</a></li>
+<li><strong>Email général :</strong> <a href="mailto:contact@indpns.com">contact@indpns.com</a></li>
+</ul>
+
+</section>
+
+</div>
+</div>
+
+<!-- ============ CTA ============ -->
+<section class="legal-cta">
+<div class="container">
+<span class="section-kicker">Une question ?</span>
+<h2 class="legal-cta-title">Notre équipe est là pour vous répondre.</h2>
+<p class="legal-cta-lead">Pour toute question légale, demande RGPD, ou précision concernant nos conditions d'utilisation, contactez-nous directement.</p>
+<div class="legal-cta-actions">
+<a href="mailto:contact@indpns.com" class="btn btn-invert">Nous contacter <span class="btn-arrow">→</span></a>
+<a href="mailto:privacy@indpns.com" class="btn btn-ghost">Question RGPD</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<span class="footer-brand-name">INDPNS</span>
+<span class="footer-brand-tag">Technology</span>
+<p class="footer-desc">Indpns conçoit des plateformes technologiques avancées qui transforment la manière dont les individus interagissent avec l'intelligence artificielle.</p>
+</div>
+<div class="footer-col">
+<h4>Produits</h4>
+<ul>
+<li><a href="https://mindus.indpns.com" target="_blank" rel="noopener">Mindus Forge</a></li>
+<li><a href="/#products">Tous les produits</a></li>
+<li><a href="/#vision">Roadmap</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Entreprise</h4>
+<ul>
+<li><a href="/about">À propos</a></li>
+<li><a href="/insights">Insights</a></li>
+<li><a href="/press">Press</a></li>
+<li><a href="/careers">Careers</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Légal</h4>
+<ul>
+<li><a href="/legal#mentions-legales">Mentions légales</a></li>
+<li><a href="/legal#cgu">CGU</a></li>
+<li><a href="/legal#confidentialite">Confidentialité</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Indpns. Tous droits réservés.</p>
+<nav>
+<a href="/legal#mentions-legales">Mentions légales</a>
+<a href="/legal#cgu">CGU</a>
+<a href="/legal#confidentialite">Confidentialité</a>
+</nav>
+</div>
+</div>
+</footer>
+
+<script>
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.getElementById('siteHeader');
+  if (window.scrollY > 10) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// Mobile nav toggle
+function toggleMobileNav() {
+  const nav = document.querySelector('.main-nav');
+  if (nav.style.display === 'flex') {
+    nav.style.cssText = '';
+  } else {
+    nav.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:24px;gap:20px;border-bottom:1px solid #eaeaea;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:99;margin-left:0;align-items:flex-start';
+  }
+}
+document.querySelectorAll('.main-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const nav = document.querySelector('.main-nav');
+    if (window.innerWidth < 960) nav.style.cssText = '';
+  });
+});
+
+// Active sidebar link based on scroll
+const legalSections = document.querySelectorAll('.legal-doc');
+const legalNavItems = document.querySelectorAll('.legal-nav-item');
+
+function updateActiveLegalNav() {
+  let current = '';
+  const scrollPos = window.scrollY + 150;
+  legalSections.forEach(section => {
+    if (section.offsetTop <= scrollPos) current = section.id;
+  });
+  legalNavItems.forEach(item => {
+    item.classList.remove('active');
+    if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+  });
+}
+window.addEventListener('scroll', updateActiveLegalNav);
+
+// Update "last updated" date dynamically on page load
+// (optionnel : à activer quand tu voudras)
+</script>
+
+</body>
+</html>
