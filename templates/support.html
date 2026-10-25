@@ -1,0 +1,37 @@
+{% extends "app_base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Support · Indpns Auth{% endblock %}
+{% block meta_description %}Aide et questions fréquentes sur votre compte Indpns.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}?v={{ config.get('ASSET_VERSION', '3') }}">{% endblock %}
+
+{% block content %}
+<div class="doc">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Support</h1>
+        <p class="account-main-subtitle">Des réponses rapides, et comment nous joindre.</p>
+    </div>
+
+    <div class="cards">
+        <a class="card-link" href="/security">{{ icon('shield') }}<b>Sécuriser mon compte</b><span>Mot de passe, appareils connectés.</span></a>
+        <a class="card-link" href="/sessions">{{ icon('smartphone') }}<b>Mes sessions</b><span>Voir et fermer les appareils actifs.</span></a>
+        <a class="card-link" href="/docs">{{ icon('book') }}<b>Documentation</b><span>Intégrer « Se connecter avec Indpns ».</span></a>
+    </div>
+
+    <h2>{{ icon('life-buoy') }} Questions fréquentes</h2>
+    <div class="faq">
+        <details><summary>J’ai oublié mon mot de passe</summary><div><p>Utilisez <a href="/forgot-password">Mot de passe oublié</a> : un lien de réinitialisation valable 1 heure vous est envoyé par email. Pensez à vérifier vos courriers indésirables.</p></div></details>
+        <details><summary>Je n’ai pas reçu l’email de vérification</summary><div><p>Le lien est valable 24 heures. Vérifiez l’adresse saisie et vos spams ; si le problème persiste, contactez-nous avec l’adresse concernée.</p></div></details>
+        <details><summary>Mon compte est verrouillé</summary><div><p>Après plusieurs échecs de connexion, le compte est verrouillé temporairement par sécurité. Patientez quelques minutes avant de réessayer, ou réinitialisez votre mot de passe.</p></div></details>
+        <details><summary>Comment retirer l’accès d’une application ?</summary><div><p>Ouvrez <a href="/applications">Applications autorisées</a> et révoquez l’application concernée. Ses tokens cessent de fonctionner immédiatement.</p></div></details>
+        <details><summary>Quelqu’un d’autre utilise mon compte</summary><div><p>Allez dans <a href="/sessions">Sessions</a>, fermez toutes les sessions, puis changez votre mot de passe dans <a href="/security">Sécurité</a>.</p></div></details>
+        <details><summary>Comment créer une application OAuth ?</summary><div><p>Depuis <a href="/oauth-clients/new">Mes applications</a>. Le guide complet est dans la <a href="/docs">documentation</a>.</p></div></details>
+    </div>
+
+    <h2>{{ icon('mail') }} Nous contacter</h2>
+    {% if config.get('SUPPORT_EMAIL') %}
+        <p>Écrivez-nous à <a href="mailto:{{ config.get('SUPPORT_EMAIL') }}">{{ config.get('SUPPORT_EMAIL') }}</a> en précisant l’adresse email de votre compte et ce que vous avez constaté. <strong>Ne nous envoyez jamais votre mot de passe.</strong></p>
+    {% else %}
+        <p>Contactez l’équipe qui administre ce service en précisant l’adresse email de votre compte et ce que vous avez constaté. <strong>N’envoyez jamais votre mot de passe.</strong></p>
+    {% endif %}
+</div>
+{% endblock %}

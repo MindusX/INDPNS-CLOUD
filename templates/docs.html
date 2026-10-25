@@ -1,0 +1,130 @@
+{# Documentation développeur — publique (fonctionne connecté ou non) #}
+{% extends "app_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Documentation · Indpns Auth{% endblock %}
+{% block meta_description %}Intégrez « Se connecter avec Indpns » : OAuth 2.0, OpenID Connect et PKCE.{% endblock %}
+
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}?v={{ config.get('ASSET_VERSION', '3') }}">{% endblock %}
+
+{% block content %}
+{% set B = (base_url or request.host_url).rstrip('/') %}
+<div class="doc">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Documentation</h1>
+        <p class="account-main-subtitle">Ajoutez « Se connecter avec Indpns » à votre application grâce à OAuth 2.0, OpenID Connect et PKCE.</p>
+    </div>
+
+    <nav class="doc-toc" aria-label="Sommaire">
+        <a href="#demarrage">Démarrage</a><a href="#flux">Flux d’autorisation</a><a href="#endpoints">Endpoints</a>
+        <a href="#scopes">Scopes</a><a href="#exemples">Exemples</a><a href="#tokens">Tokens API</a><a href="#erreurs">Erreurs</a>
+    </nav>
+
+    <h2 id="demarrage">{{ icon('zap') }} Démarrage rapide</h2>
+    <ol class="steps">
+        <li><strong>Créez une application</strong> dans <a href="/oauth-clients/new">Mes applications</a> : nom, redirect_uris (HTTPS) et scopes.</li>
+        <li><strong>Conservez le client_secret</strong> : il n’est affiché qu’une fois (inutile pour un client public avec PKCE).</li>
+        <li><strong>Redirigez l’utilisateur</strong> vers <code>/oauth/authorize</code>, puis échangez le <code>code</code> reçu contre des tokens.</li>
+    </ol>
+    <div class="callout">{{ icon('book') }}<p>Découverte automatique : <a href="{{ B }}/.well-known/openid-configuration"><code>{{ B }}/.well-known/openid-configuration</code></a> — la plupart des bibliothèques OIDC n’ont besoin que de cette URL.</p></div>
+
+    <h2 id="flux">{{ icon('link') }} Flux d’autorisation (code + PKCE)</h2>
+    <ol class="steps">
+        <li>Générez un <code>code_verifier</code> aléatoire, puis <code>code_challenge = BASE64URL(SHA256(code_verifier))</code> (méthode <code>S256</code>).</li>
+        <li>Envoyez l’utilisateur sur <code>/oauth/authorize</code> avec <code>response_type=code</code>, <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code>, <code>state</code> et <code>code_challenge</code>.</li>
+        <li>L’utilisateur se connecte (si besoin) et accepte l’écran de consentement.</li>
+        <li>Il revient sur votre <code>redirect_uri</code> avec <code>?code=…&amp;state=…</code> — vérifiez que <code>state</code> est identique.</li>
+        <li>Appelez <code>POST /oauth/token</code> avec le <code>code</code> et le <code>code_verifier</code> pour obtenir l’<code>access_token</code>.</li>
+        <li>Appelez <code>/oauth/userinfo</code> avec <code>Authorization: Bearer …</code> pour lire le profil.</li>
+    </ol>
+
+    <h2 id="endpoints">{{ icon('server') }} Endpoints</h2>
+    <div class="ep"><span class="verb">GET</span><span class="path">/oauth/authorize</span><span class="desc">Démarre l’autorisation. Paramètres : <code>client_id</code>, <code>redirect_uri</code>, <code>response_type=code</code>, <code>scope</code>, <code>state</code>, <code>code_challenge</code>, <code>code_challenge_method=S256</code>.</span></div>
+    <div class="ep"><span class="verb post">POST</span><span class="path">/oauth/token</span><span class="desc">Échange un code (<code>grant_type=authorization_code</code>) ou renouvelle un token (<code>grant_type=refresh_token</code>). Identifiants du client en HTTP Basic ou dans le corps.</span></div>
+    <div class="ep"><span class="verb">GET</span><span class="path">/oauth/userinfo</span><span class="desc">Retourne les claims de l’utilisateur selon les scopes accordés. En-tête <code>Authorization: Bearer &lt;access_token&gt;</code>.</span></div>
+    <div class="ep"><span class="verb post">POST</span><span class="path">/oauth/revoke</span><span class="desc">Révoque un access ou refresh token (RFC 7009). Paramètre : <code>token</code>.</span></div>
+    <div class="ep"><span class="verb post">POST</span><span class="path">/oauth/introspect</span><span class="desc">Vérifie l’état d’un token (RFC 7662). Authentification du client requise.</span></div>
+    <div class="ep"><span class="verb">GET</span><span class="path">/.well-known/openid-configuration</span><span class="desc">Métadonnées OpenID Connect.</span></div>
+    <div class="ep"><span class="verb">GET</span><span class="path">/.well-known/jwks.json</span><span class="desc">Clés publiques (RS256) pour vérifier la signature des tokens.</span></div>
+
+    <h2 id="scopes">{{ icon('shield') }} Scopes</h2>
+    <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Scope</th><th>Donne accès à</th></tr></thead>
+        <tbody>
+        {% if scopes %}
+            {% for key, meta in scopes.items() %}<tr><td><code>{{ key }}</code></td><td>{{ meta.description }}{% if meta.required %} <em>(toujours inclus)</em>{% endif %}</td></tr>{% endfor %}
+        {% else %}
+            <tr><td><code>openid</code></td><td>Vérifier l’identité Indpns (toujours inclus)</td></tr>
+            <tr><td><code>profile</code></td><td>Nom, avatar et nom d’utilisateur</td></tr>
+            <tr><td><code>email</code></td><td>Adresse email</td></tr>
+        {% endif %}
+        </tbody>
+    </table></div>
+
+    <h2 id="exemples">{{ icon('terminal') }} Exemples</h2>
+    <h3>1. Rediriger l’utilisateur</h3>
+    <div class="code"><div class="code-head"><span>URL</span><button class="code-copy" type="button">Copier</button></div><pre>{{ B }}/oauth/authorize
+  ?response_type=code
+  &amp;client_id=VOTRE_CLIENT_ID
+  &amp;redirect_uri=https%3A%2F%2Fmonapp.com%2Fcallback
+  &amp;scope=openid%20profile%20email
+  &amp;state=VALEUR_ALEATOIRE
+  &amp;code_challenge=CODE_CHALLENGE
+  &amp;code_challenge_method=S256</pre></div>
+
+    <h3>2. Échanger le code (curl)</h3>
+    <div class="code"><div class="code-head"><span>bash</span><button class="code-copy" type="button">Copier</button></div><pre>curl -X POST {{ B }}/oauth/token \
+  -u "VOTRE_CLIENT_ID:VOTRE_CLIENT_SECRET" \
+  -d grant_type=authorization_code \
+  -d code=CODE_RECU \
+  -d redirect_uri=https://monapp.com/callback \
+  -d code_verifier=CODE_VERIFIER</pre></div>
+
+    <h3>3. Lire le profil (JavaScript)</h3>
+    <div class="code"><div class="code-head"><span>javascript</span><button class="code-copy" type="button">Copier</button></div><pre>const res = await fetch("{{ B }}/oauth/userinfo", {
+  headers: { Authorization: `Bearer ${accessToken}` },
+});
+const profile = await res.json();   // { sub, name, email, ... }</pre></div>
+
+    <h3>4. Générer le challenge PKCE (Python)</h3>
+    <div class="code"><div class="code-head"><span>python</span><button class="code-copy" type="button">Copier</button></div><pre>import base64, hashlib, secrets
+
+verifier  = secrets.token_urlsafe(64)
+challenge = base64.urlsafe_b64encode(
+    hashlib.sha256(verifier.encode()).digest()
+).rstrip(b"=").decode()</pre></div>
+
+    <h2 id="tokens">{{ icon('key') }} Tokens API personnels</h2>
+    <p>Pour automatiser sans passer par OAuth, créez un token personnel dans <a href="/api-keys">Tokens API</a>. Choisissez les scopes strictement nécessaires et une date d’expiration. Un token n’est affiché qu’une seule fois.</p>
+    <div class="callout warn">{{ icon('alert-triangle') }}<p>Ne placez jamais un <code>client_secret</code> ou un token API dans du code exécuté côté navigateur ou dans un dépôt public. Révoquez immédiatement tout secret exposé.</p></div>
+
+    <h2 id="erreurs">{{ icon('alert') }} Erreurs courantes</h2>
+    <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Erreur</th><th>Cause probable</th></tr></thead>
+        <tbody>
+            <tr><td><code>invalid_client</code></td><td>client_id ou client_secret incorrect, ou application désactivée.</td></tr>
+            <tr><td><code>invalid_request</code></td><td>Paramètre manquant (<code>redirect_uri</code>, <code>code_challenge</code>…).</td></tr>
+            <tr><td><code>invalid_grant</code></td><td>Code expiré, déjà utilisé, ou <code>code_verifier</code> qui ne correspond pas.</td></tr>
+            <tr><td><code>invalid_scope</code></td><td>Scope non autorisé pour cette application.</td></tr>
+            <tr><td><code>access_denied</code></td><td>L’utilisateur a refusé l’accès sur l’écran de consentement.</td></tr>
+            <tr><td><code>invalid_token</code></td><td>Access token expiré, révoqué ou mal formé (HTTP 401).</td></tr>
+            <tr><td><code>temporarily_unavailable</code></td><td>Limite de requêtes atteinte — respectez l’en-tête <code>Retry-After</code>.</td></tr>
+        </tbody>
+    </table></div>
+    <p>Un souci que cette page ne résout pas ? Rendez-vous sur le <a href="/support">support</a>.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.code-copy');
+    if (!b) return;
+    var pre = b.closest('.code').querySelector('pre');
+    var text = pre.innerText;
+    var ok = function () { b.textContent = 'Copié ✓'; setTimeout(function () { b.textContent = 'Copier'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok); }
+    else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (err) {} }
+});
+</script>
+{% endblock %}

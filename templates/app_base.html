@@ -1,0 +1,190 @@
+{# =============================================================================
+   app_base.html — LAYOUT UNIQUE des pages accessibles après connexion
+   (et des pages publiques d'aide : docs, support, conditions, confidentialité)
+
+   ➜ UNE seule barre du haut + UNE seule barre latérale pour tout le site.
+   ➜ Pour modifier un lien du menu, c'est ICI (section NAVIGATION) et nulle part
+     ailleurs.
+
+   Blocs disponibles pour les pages enfants :
+     title · meta_description · head · main_class · flashes · content · scripts · body_end
+   ============================================================================= #}
+{% from "_icons.html" import icon %}
+{%- set _u = user if (user is defined and user) else (current_user if (current_user is defined and current_user) else none) -%}
+{%- set _admin = (is_admin is defined and is_admin) -%}
+{%- set _super = (is_super_admin is defined and is_super_admin) -%}
+{%- set _initial = ((_u.display_name or _u.primary_email or '?')[0] | upper) if _u else '?' -%}
+
+{# --- Un élément du menu (l'état actif est calculé depuis l'URL courante) --- #}
+{% macro nav_item(href, label, ico, prefix=none, exact=false, badge=none, badge_new=false, danger=false, nopre=false) -%}
+    {%- set p = prefix or href -%}
+    {%- set cur = request.path.rstrip('/') or '/' -%}
+    {%- set on = (cur == href) if exact else (cur == p or cur.startswith(p ~ '/')) -%}
+    <a href="{{ href }}" class="account-nav-item{% if on %} active{% endif %}{% if danger %} danger{% endif %}"{% if on %} aria-current="page"{% endif %}{% if nopre %} data-no-prefetch{% endif %}>
+        {{ icon(ico) }}
+        <span>{{ label }}</span>
+        {% if badge %}<span class="account-nav-badge{% if badge_new %} new{% endif %}">{{ badge }}</span>{% endif %}
+    </a>
+{%- endmacro %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
+    <title>{% block title %}Indpns Auth{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Indpns Auth — un seul compte pour tous vos produits Indpns.{% endblock %}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+    {# CSS + JS partagés (cache-busting via ASSET_VERSION) #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ config.get('ASSET_VERSION', '3') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}?v={{ config.get('ASSET_VERSION', '3') }}" defer></script>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+
+{# Voile sombre derrière le menu mobile #}
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ============================================================ -->
+<!-- BARRE DU HAUT                                                 -->
+<!--   [menu] [logo]  ......  [avatar] [</>] [bouclier] [sortie]   -->
+<!-- ============================================================ -->
+<header class="top-bar">
+
+    <div class="top-bar-left">
+        <button type="button" class="top-bar-menu-btn" onclick="toggleSidebar()"
+                aria-label="Ouvrir ou fermer le menu" aria-controls="account-sidebar" aria-expanded="false" title="Menu">
+            {{ icon('menu') }}
+        </button>
+
+        <a href="/" class="top-bar-brand" aria-label="Indpns — Accueil" title="Accueil">
+            <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
+        </a>
+    </div>
+
+    <div class="top-bar-actions">
+        {% if _u %}
+            <a href="/profile" class="top-bar-user" aria-label="Mon profil" title="{{ _u.display_name or _u.primary_email }}">
+                <span class="top-bar-user-avatar">
+                    {% if _u.avatar_url %}<img src="{{ _u.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ _initial }}{% endif %}
+                </span>
+            </a>
+
+            <a href="/developer" class="top-bar-btn dev" aria-label="Console développeur" title="Console développeur">
+                {{ icon('code') }}<span>Console Dev</span>
+            </a>
+
+            {% if _admin %}
+                <a href="/admin" class="top-bar-btn admin" aria-label="Administration" title="Administration">
+                    {{ icon('shield') }}<span>Admin</span>
+                </a>
+            {% endif %}
+
+            <a href="/logout" class="top-bar-btn logout" aria-label="Déconnexion" title="Déconnexion" data-no-prefetch>
+                {{ icon('log-out') }}<span>Déconnexion</span>
+            </a>
+        {% else %}
+            <a href="/signin?next={{ request.path | urlencode }}" class="top-bar-btn text" title="Connexion"><span>Connexion</span></a>
+            <a href="/signup" class="top-bar-btn primary" title="Créer un compte"><span>Créer un compte</span></a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="account-layout">
+
+    <!-- ========================================================== -->
+    <!-- BARRE LATÉRALE (identique sur toutes les pages)            -->
+    <!-- ========================================================== -->
+    <aside class="account-sidebar" id="account-sidebar" aria-label="Menu principal">
+
+        {% if _u %}
+        <a href="/profile" class="account-sidebar-header" title="Mon profil">
+            <div class="account-sidebar-avatar">
+                {% if _u.avatar_url %}<img src="{{ _u.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ _initial }}{% endif %}
+            </div>
+            <div class="account-sidebar-user">
+                <div class="account-sidebar-name">{{ _u.display_name or _u.primary_email }}</div>
+                <div class="account-sidebar-email">{{ _u.primary_email }}</div>
+            </div>
+        </a>
+        {% endif %}
+
+        <nav class="account-nav" aria-label="Navigation">
+
+            {% if _u %}
+                <div class="account-nav-section-label">Compte</div>
+                {{ nav_item('/profile',      'Profil',                  'user') }}
+                {{ nav_item('/security',     'Sécurité',                'shield') }}
+                {{ nav_item('/sessions',     'Sessions',                'smartphone') }}
+                {{ nav_item('/applications', 'Applications autorisées', 'app-window') }}
+
+                <div class="account-nav-section-label">Développeur</div>
+                {{ nav_item('/developer',     'Console Dev',      'code', badge='Nouveau', badge_new=true) }}
+                {{ nav_item('/oauth-clients', 'Mes applications', 'monitor') }}
+                {{ nav_item('/api-keys',      'Tokens API',       'key') }}
+                {{ nav_item('/docs',          'Documentation',    'book') }}
+
+                {% if _admin %}
+                    <div class="account-nav-section-label">Administration</div>
+                    {{ nav_item('/admin',         'Dashboard Admin', 'dashboard', exact=true, badge='Admin') }}
+                    {{ nav_item('/admin/users',   'Utilisateurs',    'users') }}
+                    {{ nav_item('/admin/clients', 'Clients OAuth',   'monitor') }}
+                    {{ nav_item('/admin/audit',   'Journal d’audit', 'file-text') }}
+                    {{ nav_item('/admin/stats',   'Statistiques',    'bar-chart') }}
+                    {% if _super %}
+                        {{ nav_item('/admin/admins',   'Administrateurs', 'shield-check') }}
+                        {{ nav_item('/admin/settings', 'Paramètres',      'settings') }}
+                    {% endif %}
+                {% endif %}
+
+                <div class="account-nav-section-label">Aide</div>
+                {{ nav_item('/support', 'Support',                  'life-buoy') }}
+                {{ nav_item('/terms',   'Conditions d’utilisation', 'file-text') }}
+                {{ nav_item('/privacy', 'Confidentialité',          'lock') }}
+
+                <div class="account-nav-divider"></div>
+                {{ nav_item('/', 'Accueil', 'home', exact=true) }}
+                {{ nav_item('/logout', 'Déconnexion', 'log-out', danger=true, nopre=true) }}
+
+            {% else %}
+                <div class="account-nav-section-label">Développeur</div>
+                {{ nav_item('/docs', 'Documentation', 'book') }}
+
+                <div class="account-nav-section-label">Aide</div>
+                {{ nav_item('/support', 'Support',                  'life-buoy') }}
+                {{ nav_item('/terms',   'Conditions d’utilisation', 'file-text') }}
+                {{ nav_item('/privacy', 'Confidentialité',          'lock') }}
+
+                <div class="account-nav-divider"></div>
+                {{ nav_item('/', 'Accueil', 'home', exact=true) }}
+                {{ nav_item('/signin', 'Connexion', 'log-in') }}
+                {{ nav_item('/signup', 'Créer un compte', 'user') }}
+            {% endif %}
+        </nav>
+    </aside>
+
+    <!-- ========================================================== -->
+    <!-- CONTENU                                                    -->
+    <!-- ========================================================== -->
+    <main class="account-main {% block main_class %}{% endblock %}" id="main-content">
+        {% block flashes %}{% endblock %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+{% block body_end %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

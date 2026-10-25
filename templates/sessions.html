@@ -1,0 +1,632 @@
+{# Page convertie vers le layout commun app_base.html (barre du haut + barre latérale partagées) #}
+{% extends "app_base.html" %}
+
+{% block title %}Sessions actives · Indpns Auth{% endblock %}
+{% block meta_description %}Gérez vos sessions actives sur tous vos appareils.{% endblock %}
+
+{% block head %}
+    <style>
+html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+.account-main-header {
+            margin-bottom: 32px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+.sessions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+.session-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: all 0.15s ease;
+        }
+
+.session-item:hover {
+            border-color: var(--border-hover);
+        }
+
+.session-item.current {
+            background: rgba(138, 180, 248, 0.05);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.08);
+        }
+
+.session-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--text-muted);
+        }
+
+.session-item.current .session-icon {
+            background: var(--bg);
+            color: var(--blue);
+            border-color: var(--blue);
+        }
+
+.session-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+.session-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+.session-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+
+.session-device {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+.session-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 9999px;
+            background: var(--blue);
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+.session-badge svg {
+            width: 10px;
+            height: 10px;
+        }
+
+.session-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+.session-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+.session-meta-item svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+.session-ip {
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+        }
+
+.session-actions {
+            flex-shrink: 0;
+        }
+
+.btn-revoke {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+.btn-revoke:hover {
+            color: var(--error);
+            border-color: rgba(242, 139, 130, 0.5);
+            background: var(--error-bg);
+        }
+
+.btn-revoke.confirming {
+            background: var(--error);
+            color: #000000;
+            border-color: var(--error);
+        }
+
+.btn-revoke.confirming:hover {
+            background: #E57373;
+            border-color: #E57373;
+            color: #000000;
+        }
+
+.btn-revoke svg {
+            width: 14px;
+            height: 14px;
+        }
+
+.btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+.btn-secondary {
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+.btn-secondary:hover:not(:disabled) {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+.btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+.empty-state {
+            background: var(--bg);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+.empty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+.empty-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+.empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+.empty-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+.info-box {
+            background: rgba(138, 180, 248, 0.08);
+            border: 1px solid rgba(138, 180, 248, 0.25);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 13px;
+            color: var(--blue);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+.info-box svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+.info-box a {
+            color: inherit;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+.flash-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+.flash-message.success {
+            background: var(--success-bg);
+            border: 1px solid rgba(129, 201, 149, 0.3);
+            color: var(--success);
+        }
+
+.flash-message.error {
+            background: var(--error-bg);
+            border: 1px solid rgba(242, 139, 130, 0.3);
+            color: var(--error);
+        }
+
+.flash-message svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+@media (max-width: 900px) {
+    .account-main {
+                padding: 80px 16px 40px;
+            }
+}
+
+@media (max-width: 640px) {
+    .session-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+    .session-icon {
+                align-self: flex-start;
+            }
+    .session-actions {
+                border-top: 1px solid var(--border);
+                padding-top: 14px;
+                margin-top: 4px;
+            }
+    .btn-revoke {
+                width: 100%;
+                justify-content: center;
+            }
+    .account-main-title {
+                font-size: 22px;
+            }
+}
+    </style>
+{% endblock %}
+
+{% block content %}
+        <!-- Header -->
+        <div class="account-main-header">
+            <div>
+                <h1 class="account-main-title">Sessions actives</h1>
+                <p class="account-main-subtitle">
+                    Vous êtes connecté sur {{ sessions | length }} appareil{{ 's' if sessions | length > 1 else '' }}.
+                </p>
+            </div>
+
+            {% if sessions | length > 1 %}
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="confirmRevokeAll()"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" x2="9" y1="12" y2="12"/>
+                    </svg>
+                    <span>Révoquer toutes les autres</span>
+                </button>
+            {% endif %}
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category if category in ['success', 'error'] else 'success' }}">
+                        {% if category == 'success' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        {% else %}
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" x2="12" y1="8" y2="12"/>
+                                <line x1="12" x2="12.01" y1="16" y2="16"/>
+                            </svg>
+                        {% endif %}
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- LISTE DES SESSIONS -->
+        {% if sessions %}
+            <div class="sessions-list">
+                {% for session in sessions %}
+                    {% set is_current = (session.id == current_session_id) %}
+                    {% set ua = session.user_agent or '' %}
+
+                    <div class="session-item {% if is_current %}current{% endif %}">
+
+                        <!-- Icône device -->
+                        <div class="session-icon">
+                            {% if 'Mobile' in ua or 'Android' in ua or 'iPhone' in ua %}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                                    <path d="M12 18h.01"/>
+                                </svg>
+                            {% elif 'Tablet' in ua or 'iPad' in ua %}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
+                                    <line x1="12" x2="12.01" y1="18" y2="18"/>
+                                </svg>
+                            {% else %}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="14" x="2" y="3" rx="2"/>
+                                    <line x1="8" x2="16" y1="21" y2="21"/>
+                                    <line x1="12" x2="12" y1="17" y2="21"/>
+                                </svg>
+                            {% endif %}
+                        </div>
+
+                        <!-- Contenu -->
+                        <div class="session-content">
+                            <div class="session-header">
+                                <span class="session-device">
+                                    {% set browser = 'Navigateur inconnu' %}
+                                    {% set os = 'OS inconnu' %}
+
+                                    {% if 'Chrome' in ua and 'Edg' not in ua %}
+                                        {% set browser = 'Chrome' %}
+                                    {% elif 'Firefox' in ua %}
+                                        {% set browser = 'Firefox' %}
+                                    {% elif 'Safari' in ua and 'Chrome' not in ua %}
+                                        {% set browser = 'Safari' %}
+                                    {% elif 'Edg' in ua %}
+                                        {% set browser = 'Edge' %}
+                                    {% endif %}
+
+                                    {% if 'Windows' in ua %}
+                                        {% set os = 'Windows' %}
+                                    {% elif 'Mac OS' in ua or 'Macintosh' in ua %}
+                                        {% set os = 'macOS' %}
+                                    {% elif 'Linux' in ua and 'Android' not in ua %}
+                                        {% set os = 'Linux' %}
+                                    {% elif 'Android' in ua %}
+                                        {% set os = 'Android' %}
+                                    {% elif 'iPhone' in ua or 'iPad' in ua %}
+                                        {% set os = 'iOS' %}
+                                    {% endif %}
+
+                                    {{ browser }} sur {{ os }}
+                                </span>
+
+                                {% if is_current %}
+                                    <span class="session-badge">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                        <span>Session actuelle</span>
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Meta -->
+                            <div class="session-meta">
+                                {% if session.ip_address %}
+                                    <span class="session-meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                        <span class="session-ip">{{ session.ip_address }}</span>
+                                    </span>
+                                {% endif %}
+
+                                {% if session.last_activity_at %}
+                                    <span class="session-meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>
+                                            {% set delta = ((now - session.last_activity_at).total_seconds()) | int %}
+                                            {% if delta < 60 %}
+                                                À l'instant
+                                            {% elif delta < 3600 %}
+                                                Il y a {{ (delta // 60) }} min
+                                            {% elif delta < 86400 %}
+                                                Il y a {{ (delta // 3600) }} h
+                                            {% else %}
+                                                Il y a {{ (delta // 86400) }} j
+                                            {% endif %}
+                                        </span>
+                                    </span>
+                                {% endif %}
+
+                                {% if session.created_at %}
+                                    <span class="session-meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                                            <line x1="16" x2="16" y1="2" y2="6"/>
+                                            <line x1="8" x2="8" y1="2" y2="6"/>
+                                            <line x1="3" x2="21" y1="10" y2="10"/>
+                                        </svg>
+                                        <span>Créée le {{ session.created_at.strftime('%d/%m/%Y') }}</span>
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        {% if not is_current %}
+                            <div class="session-actions">
+                                <button
+                                    type="button"
+                                    class="btn-revoke"
+                                    data-session-id="{{ session.id }}"
+                                    onclick="confirmRevoke(this, {{ session.id }})"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 6 6 18"/>
+                                        <path d="m6 6 12 12"/>
+                                    </svg>
+                                    <span>Révoquer</span>
+                                </button>
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- Empty state -->
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                        <path d="M12 18h.01"/>
+                    </svg>
+                </div>
+                <div class="empty-title">Aucune session active</div>
+                <div class="empty-desc">
+                    Vos sessions apparaîtront ici après votre connexion.
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- INFO BOX -->
+        <div class="info-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                <path d="M12 8v4"/>
+                <path d="M12 16h.01"/>
+            </svg>
+            <span>
+                Si vous voyez une session que vous ne reconnaissez pas,
+                <strong>révoquez-la immédiatement</strong> et
+                <a href="/security">changez votre mot de passe</a>.
+            </span>
+        </div>
+
+    
+
+<!-- FORMULAIRES CACHÉS -->
+<form method="POST" id="revoke-form" style="display: none;"></form>
+<form method="POST" action="/sessions/all" id="revoke-all-form" style="display: none;"></form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // ============================================================
+    // INIT LUCIDE
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    // ============================================================
+    // TOGGLE SIDEBAR MOBILE
+    // ============================================================
+    function toggleAccountSidebar() {
+        const sidebar = document.getElementById('account-sidebar');
+        if (sidebar) sidebar.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+        const sidebar = document.getElementById('account-sidebar');
+        const toggle = document.querySelector('.account-sidebar-toggle');
+        if (!sidebar || !sidebar.classList.contains('open')) return;
+        if (sidebar.contains(e.target)) return;
+        if (toggle && toggle.contains(e.target)) return;
+        sidebar.classList.remove('open');
+    });
+
+    // ============================================================
+    // RÉVOCATION 2-CLICS
+    // ============================================================
+    function confirmRevoke(button, sessionId) {
+        if (button.classList.contains('confirming')) {
+            const form = document.getElementById('revoke-form');
+            form.action = `/sessions/${sessionId}`;
+            form.method = 'POST';
+            form.submit();
+            return;
+        }
+
+        const originalHTML = button.innerHTML;
+
+        button.classList.add('confirming');
+        button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Confirmer ?</span>';
+
+        setTimeout(() => {
+            button.classList.remove('confirming');
+            button.innerHTML = originalHTML;
+        }, 3000);
+    }
+
+    // ============================================================
+    // RÉVOCATION GLOBALE
+    // ============================================================
+    function confirmRevokeAll() {
+        const confirmed = confirm(
+            'Voulez-vous vraiment révoquer TOUTES les autres sessions ?\n\n' +
+            'Vous serez déconnecté de tous les autres appareils, ' +
+            'mais vous resterez connecté sur celui-ci.'
+        );
+
+        if (confirmed) {
+            document.getElementById('revoke-all-form').submit();
+        }
+    }
+</script>
+{% endblock %}

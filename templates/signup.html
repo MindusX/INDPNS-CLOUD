@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
+    <title>Créer un compte · Indpns Auth</title>
+    <meta name="description" content="Créez votre compte Indpns en quelques secondes. Un seul compte pour tous les produits Mindus.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        /* ============================================================
+           VARIABLES — THÈME NOIR
+        ============================================================ */
+        :root {
+            --bg: #000000;
+            --bg-card: #000000;
+            --surface: #0A0A0A;
+            --border: #3C3C3C;
+            --border-focus: #8AB4F8;
+            --border-hover: #5F6368;
+            --text: #E8EAED;
+            --text-secondary: #9AA0A6;
+            --text-muted: #5F6368;
+            --blue: #8AB4F8;
+            --blue-hover: #A5C7FA;
+            --blue-dark: #669DF6;
+            --error: #F28B82;
+            --error-bg: rgba(242, 139, 130, 0.1);
+            --warning: #FDD663;
+            --success: #81C995;
+            --radius: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           CONTENEUR PRINCIPAL
+        ============================================================ */
+        .signup-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* Logo + Marque */
+        .signup-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .signup-brand img {
+            height: 40px;
+            width: auto;
+        }
+
+        .signup-brand-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .signup-brand-text .brand {
+            color: var(--blue);
+            font-weight: 400;
+        }
+
+        /* ============================================================
+           EN-TÊTE DYNAMIQUE
+        ============================================================ */
+        .signup-title {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+
+        .signup-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .signup-subtitle strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           FORMULAIRE
+        ============================================================ */
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Champ style Material */
+        .field {
+            position: relative;
+            width: 100%;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 16px 14px;
+            font-size: 16px;
+            font-family: inherit;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .field input:hover:not(:focus) {
+            border-color: var(--border-hover);
+        }
+
+        .field input:focus {
+            border-color: var(--blue);
+            border-width: 2px;
+            padding: 15px 13px;
+        }
+
+        .field input::placeholder {
+            color: transparent;
+        }
+
+        .field label {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: all 0.15s ease;
+            background: var(--bg);
+            padding: 0 4px;
+        }
+
+        .field input:focus + label,
+        .field input:not(:placeholder-shown) + label {
+            top: 0;
+            font-size: 12px;
+            color: var(--blue);
+            transform: translateY(-50%);
+        }
+
+        .field input:not(:focus):not(:placeholder-shown) + label {
+            color: var(--text-secondary);
+        }
+
+        /* Champ password avec bouton oeil */
+        .field-password {
+            position: relative;
+        }
+
+        .field-password input {
+            padding-right: 52px;
+        }
+
+        .field-password input:focus {
+            padding-right: 51px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .password-toggle:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Row pour Prénom + Nom côte à côte sur desktop */
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+           BOUTON "SUIVANT" (bas droite, comme Google)
+        ============================================================ */
+        .actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .btn-back {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--blue);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px 0;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.15s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--blue-hover);
+        }
+
+        .btn-next {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            background: var(--blue);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            min-width: 90px;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: var(--blue-hover);
+            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+        }
+
+        .btn-next:active:not(:disabled) {
+            background: var(--blue-dark);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ============================================================
+           INDICATEUR DE FORCE DU MOT DE PASSE
+        ============================================================ */
+        .password-strength {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .password-strength.visible {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .strength-bar {
+            display: flex;
+            gap: 4px;
+            height: 3px;
+            margin-bottom: 8px;
+        }
+
+        .strength-segment {
+            flex: 1;
+            height: 100%;
+            background-color: var(--border);
+            border-radius: 2px;
+            transition: background-color 0.2s ease;
+        }
+
+        .strength-bar[data-strength="weak"] .strength-segment:nth-child(-n+1) {
+            background-color: var(--error);
+        }
+
+        .strength-bar[data-strength="medium"] .strength-segment:nth-child(-n+3) {
+            background-color: var(--warning);
+        }
+
+        .strength-bar[data-strength="strong"] .strength-segment {
+            background-color: var(--success);
+        }
+
+        .strength-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .strength-bar[data-strength="weak"] ~ .strength-text {
+            color: var(--error);
+        }
+
+        .strength-bar[data-strength="medium"] ~ .strength-text {
+            color: var(--warning);
+        }
+
+        .strength-bar[data-strength="strong"] ~ .strength-text {
+            color: var(--success);
+        }
+
+        /* Exigences */
+        .password-requirements {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: color 0.15s ease;
+        }
+
+        .requirement.met {
+            color: var(--success);
+        }
+
+        .requirement svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        /* Erreur de correspondance */
+        .match-error {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--error);
+        }
+
+        .match-error svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           CHECKBOX CGU
+        ============================================================ */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--blue);
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================================
+           MESSAGE D'ERREUR
+        ============================================================ */
+        .error-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--error-bg);
+            border: 1px solid rgba(242, 139, 130, 0.3);
+            border-radius: var(--radius);
+            color: var(--error);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .error-message svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ============================================================
+           PROGRESS BAR (indicateur d'étape)
+        ============================================================ */
+        .progress-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 32px;
+        }
+
+        .progress-segment {
+            flex: 1;
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            transition: background 0.3s ease;
+        }
+
+        .progress-segment.active {
+            background: var(--blue);
+        }
+
+        .progress-segment.completed {
+            background: var(--blue-dark);
+        }
+
+        /* ============================================================
+           ÉTAPES (wizard)
+        ============================================================ */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: slideDown 0.25s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+           LIEN "DÉJÀ UN COMPTE ?"
+        ============================================================ */
+        .signin-link {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .signin-link a {
+            color: var(--blue);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .signin-link a:hover {
+            color: var(--blue-hover);
+            text-decoration: underline;
+        }
+
+        /* ============================================================
+           LOADING SPINNER
+        ============================================================ */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(0, 0, 0, 0.3);
+            border-top-color: #000000;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px;
+                justify-content: flex-start;
+                padding-top: 32px;
+            }
+
+            .signup-brand {
+                margin-bottom: 28px;
+            }
+
+            .signup-brand img {
+                height: 34px;
+            }
+
+            .signup-brand-text {
+                font-size: 19px;
+            }
+
+            .signup-title {
+                font-size: 20px;
+            }
+
+            .signup-subtitle {
+                font-size: 13px;
+                margin-bottom: 24px;
+            }
+
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <!-- ============================================================ -->
+    <!-- LOGO + MARQUE                                                -->
+    <!-- ============================================================ -->
+    <div class="signup-brand">
+        <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
+        <span class="signup-brand-text">
+            Indpns <span class="brand">Auth</span>
+        </span>
+    </div>
+
+    <!-- Barre de progression (3 étapes) -->
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-segment active" data-step="1"></div>
+        <div class="progress-segment" data-step="2"></div>
+        <div class="progress-segment" data-step="3"></div>
+    </div>
+
+    <!-- Titre dynamique -->
+    <h1 class="signup-title" id="stepTitle">Créer un compte</h1>
+    <p class="signup-subtitle" id="stepSubtitle">Saisissez votre nom</p>
+
+    <!-- ============================================================ -->
+    <!-- MESSAGE D'ERREUR (FLASH MESSAGES SERVEUR)                    -->
+    <!-- ============================================================ -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="error-message" role="alert">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" x2="12" y1="8" y2="12"/>
+                        <line x1="12" x2="12.01" y1="16" y2="16"/>
+                    </svg>
+                    <span>{{ message }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if error %}
+        <div class="error-message" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" x2="12" y1="8" y2="12"/>
+                <line x1="12" x2="12.01" y1="16" y2="16"/>
+            </svg>
+            <span>
+                {% if error == 'rate_limited' %}
+                    Trop de tentatives. Réessayez dans quelques minutes.
+                {% elif error == 'signup_failed' %}
+                    Une erreur est survenue lors de la création du compte.
+                {% elif error == 'email_already_exists' %}
+                    Un compte existe déjà avec cette adresse email.
+                {% elif error == 'weak_password' %}
+                    Le mot de passe ne respecte pas les critères de sécurité.
+                {% elif error == 'invalid_email' %}
+                    L'adresse email est invalide.
+                {% else %}
+                    Une erreur est survenue. Veuillez réessayer.
+                {% endif %}
+            </span>
+        </div>
+    {% endif %}
+
+    <!-- ============================================================ -->
+    <!-- FORMULAIRE (Wizard 3 étapes)                                  -->
+    <!-- POST CLASSIQUE HTML — Méthode Mindus Forge                    -->
+    <!-- ============================================================ -->
+    <form method="POST" action="/signup" class="signup-form" novalidate id="signupForm">
+
+        {% if next_url %}
+            <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+
+        <!-- ====================================================== -->
+        <!-- ÉTAPE 1 : PRÉNOM + NOM                                 -->
+        <!-- ====================================================== -->
+        <div class="step active" id="step1">
+
+            <div class="field-row">
+                <div class="field">
+                    <input
+                        type="text"
+                        id="firstName"
+                        name="first_name"
+                        placeholder=" "
+                        autocomplete="given-name"
+                        required
+                        autofocus
+                    >
+                    <label for="firstName">Prénom</label>
+                </div>
+
+                <div class="field">
+                    <input
+                        type="text"
+                        id="lastName"
+                        name="last_name"
+                        placeholder=" "
+                        autocomplete="family-name"
+                    >
+                    <label for="lastName">Nom (facultatif)</label>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <span></span><!-- spacer -->
+                <button type="button" class="btn-next" id="btnNext1">
+                    Suivant
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- ÉTAPE 2 : EMAIL + DATE DE NAISSANCE                    -->
+        <!-- ====================================================== -->
+        <div class="step" id="step2">
+
+            <div class="field">
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder=" "
+                    autocomplete="email"
+                    required
+                >
+                <label for="email">Adresse e-mail</label>
+            </div>
+
+            <div class="field" style="margin-top: 4px;">
+                <input
+                    type="date"
+                    id="birthDate"
+                    name="birth_date"
+                    placeholder=" "
+                    autocomplete="bday"
+                >
+                <label for="birthDate" style="background: var(--bg);">Date de naissance (facultatif)</label>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" class="btn-back" id="btnBack2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    Retour
+                </button>
+                <button type="button" class="btn-next" id="btnNext2">
+                    Suivant
+                </button>
+            </div>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- ÉTAPE 3 : MOT DE PASSE                                 -->
+        <!-- ====================================================== -->
+        <div class="step" id="step3">
+
+            <div class="field field-password">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder=" "
+                    autocomplete="new-password"
+                    required
+                    minlength="8"
+                >
+                <label for="password">Mot de passe</label>
+                <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePassword('password')"
+                    aria-label="Afficher/masquer le mot de passe"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="password-eye">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Indicateur de force -->
+            <div class="password-strength" id="passwordStrength">
+                <div class="strength-bar" id="strengthBar" data-strength="weak">
+                    <div class="strength-segment"></div>
+                    <div class="strength-segment"></div>
+                    <div class="strength-segment"></div>
+                    <div class="strength-segment"></div>
+                </div>
+                <div class="strength-text" id="strengthText">Force du mot de passe</div>
+            </div>
+
+            <!-- Exigences -->
+            <div class="password-requirements" id="passwordRequirements">
+                <div class="requirement" data-req="length">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+                    <span>Au moins 8 caractères</span>
+                </div>
+                <div class="requirement" data-req="uppercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+                    <span>Une majuscule</span>
+                </div>
+                <div class="requirement" data-req="lowercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+                    <span>Une minuscule</span>
+                </div>
+                <div class="requirement" data-req="digit">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+                    <span>Un chiffre</span>
+                </div>
+            </div>
+
+            <!-- Confirmation -->
+            <div class="field field-password" style="margin-top: 20px;">
+                <input
+                    type="password"
+                    id="password_confirm"
+                    name="password_confirm"
+                    placeholder=" "
+                    autocomplete="new-password"
+                    required
+                >
+                <label for="password_confirm">Confirmer le mot de passe</label>
+                <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePassword('password_confirm')"
+                    aria-label="Afficher/masquer le mot de passe"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="password_confirm-eye">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Erreur de correspondance -->
+            <div class="match-error" id="passwordMatchError" style="display: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" x2="12" y1="8" y2="12"/>
+                    <line x1="12" x2="12.01" y1="16" y2="16"/>
+                </svg>
+                <span>Les mots de passe ne correspondent pas.</span>
+            </div>
+
+            <!-- Checkbox CGU -->
+            <div class="checkbox-group" style="margin-top: 20px;">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                    J'accepte les
+                    <a href="/terms" target="_blank">conditions d'utilisation</a>
+                    et la
+                    <a href="/privacy" target="_blank">politique de confidentialité</a>
+                    d'Indpns.
+                </label>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" class="btn-back" id="btnBack3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    Retour
+                </button>
+                <button type="submit" class="btn-next" id="btnSubmit">
+                    Créer
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- ============================================================ -->
+    <!-- LIEN "DÉJÀ UN COMPTE ?"                                       -->
+    <!-- ============================================================ -->
+    <div class="signin-link">
+        Vous avez déjà un compte ?
+        <a href="/signin{% if next_url %}?next={{ next_url }}{% endif %}">
+            Se connecter
+        </a>
+    </div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT                                                    -->
+<!-- ============================================================ -->
+<script>
+    // ============================================================
+    // INIT LUCIDE
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    // ============================================================
+    // GESTION DES ÉTAPES (WIZARD)
+    // ============================================================
+    let currentStep = 1;
+
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const stepTitle = document.getElementById('stepTitle');
+    const stepSubtitle = document.getElementById('stepSubtitle');
+    const progressSegments = document.querySelectorAll('.progress-segment');
+
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    const emailInput = document.getElementById('email');
+    const birthDateInput = document.getElementById('birthDate');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('password_confirm');
+
+    const btnNext1 = document.getElementById('btnNext1');
+    const btnNext2 = document.getElementById('btnNext2');
+    const btnBack2 = document.getElementById('btnBack2');
+    const btnBack3 = document.getElementById('btnBack3');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    // Met à jour l'affichage
+    function goToStep(step) {
+        step1.classList.remove('active');
+        step2.classList.remove('active');
+        step3.classList.remove('active');
+
+        if (step === 1) {
+            step1.classList.add('active');
+            stepTitle.textContent = 'Créer un compte';
+            stepSubtitle.textContent = 'Saisissez votre nom';
+            setTimeout(() => firstNameInput.focus(), 100);
+        } else if (step === 2) {
+            step2.classList.add('active');
+            stepTitle.textContent = 'Vos informations';
+            stepSubtitle.textContent = 'Comment pouvons-nous vous contacter ?';
+            setTimeout(() => emailInput.focus(), 100);
+        } else if (step === 3) {
+            step3.classList.add('active');
+            stepTitle.textContent = 'Sécurisez votre compte';
+            stepSubtitle.textContent = 'Choisissez un mot de passe fort';
+            setTimeout(() => passwordInput.focus(), 100);
+        }
+
+        progressSegments.forEach((seg, index) => {
+            const segStep = index + 1;
+            if (segStep < step) {
+                seg.classList.add('completed');
+                seg.classList.remove('active');
+            } else if (segStep === step) {
+                seg.classList.add('active');
+                seg.classList.remove('completed');
+            } else {
+                seg.classList.remove('active', 'completed');
+            }
+        });
+
+        currentStep = step;
+    }
+
+    // ============================================================
+    // VALIDATION ÉTAPE 1 → 2
+    // ============================================================
+    btnNext1.addEventListener('click', function() {
+        const firstName = firstNameInput.value.trim();
+
+        if (!firstName || firstName.length < 2) {
+            firstNameInput.style.borderColor = '#F28B82';
+            firstNameInput.focus();
+            setTimeout(() => { firstNameInput.style.borderColor = ''; }, 2000);
+            return;
+        }
+
+        firstNameInput.style.borderColor = '';
+        goToStep(2);
+    });
+
+    // Enter sur le champ nom → passer à l'étape suivante
+    [firstNameInput, lastNameInput].forEach(input => {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                btnNext1.click();
+            }
+        });
+    });
+
+    // ============================================================
+    // VALIDATION ÉTAPE 2 → 3
+    // ============================================================
+    btnNext2.addEventListener('click', function() {
+        const email = emailInput.value.trim();
+
+        if (!email || !email.includes('@') || !email.includes('.')) {
+            emailInput.style.borderColor = '#F28B82';
+            emailInput.focus();
+            setTimeout(() => { emailInput.style.borderColor = ''; }, 2000);
+            return;
+        }
+
+        emailInput.style.borderColor = '';
+        goToStep(3);
+    });
+
+    [emailInput, birthDateInput].forEach(input => {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                btnNext2.click();
+            }
+        });
+    });
+
+    // ============================================================
+    // NAVIGATION RETOUR
+    // ============================================================
+    btnBack2.addEventListener('click', function() {
+        goToStep(1);
+    });
+
+    btnBack3.addEventListener('click', function() {
+        goToStep(2);
+    });
+
+    // ============================================================
+    // TOGGLE PASSWORD VISIBILITY
+    // ============================================================
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const eye = document.getElementById(fieldId + '-eye');
+
+        if (!field) return;
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            if (eye) {
+                eye.innerHTML = '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>';
+            }
+        } else {
+            field.type = 'password';
+            if (eye) {
+                eye.innerHTML = '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+            }
+        }
+    }
+
+    // ============================================================
+    // INDICATEUR DE FORCE DU MOT DE PASSE
+    // ============================================================
+    const strengthContainer = document.getElementById('passwordStrength');
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+    const matchError = document.getElementById('passwordMatchError');
+
+    function checkRequirements(password) {
+        return {
+            length: password.length >= 8,
+            uppercase: /[A-Z]/.test(password),
+            lowercase: /[a-z]/.test(password),
+            digit: /\d/.test(password),
+        };
+    }
+
+    function calculateStrength(password) {
+        if (!password) return 0;
+        const reqs = checkRequirements(password);
+        return Object.values(reqs).filter(Boolean).length;
+    }
+
+    function updateStrengthUI(password) {
+        if (!password) {
+            strengthContainer.classList.remove('visible');
+            return;
+        }
+
+        strengthContainer.classList.add('visible');
+
+        const strength = calculateStrength(password);
+        let level, text;
+
+        if (strength <= 1) {
+            level = 'weak';
+            text = 'Mot de passe faible';
+        } else if (strength <= 3) {
+            level = 'medium';
+            text = 'Mot de passe moyen';
+        } else {
+            level = 'strong';
+            text = 'Mot de passe fort';
+        }
+
+        strengthBar.setAttribute('data-strength', level);
+        strengthText.textContent = text;
+    }
+
+    function updateRequirementsUI(password) {
+        const reqs = checkRequirements(password);
+
+        document.querySelectorAll('.requirement').forEach(el => {
+            const req = el.getAttribute('data-req');
+            const svg = el.querySelector('svg');
+
+            if (reqs[req]) {
+                el.classList.add('met');
+                if (svg) {
+                    svg.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+                }
+            } else {
+                el.classList.remove('met');
+                if (svg) {
+                    svg.innerHTML = '<circle cx="12" cy="12" r="10"/>';
+                }
+            }
+        });
+    }
+
+    if (passwordInput) {
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            updateStrengthUI(password);
+            updateRequirementsUI(password);
+
+            if (confirmInput && confirmInput.value) {
+                checkMatch();
+            }
+        });
+    }
+
+    function checkMatch() {
+        if (!confirmInput || !passwordInput) return;
+
+        if (confirmInput.value && confirmInput.value !== passwordInput.value) {
+            matchError.style.display = 'flex';
+            confirmInput.style.borderColor = '#F28B82';
+        } else {
+            matchError.style.display = 'none';
+            confirmInput.style.borderColor = '';
+        }
+    }
+
+    if (confirmInput) {
+        confirmInput.addEventListener('input', checkMatch);
+    }
+
+    // ============================================================
+    // VALIDATION SUBMIT FINAL
+    // ⚠️ MÉTHODE MINDUS FORGE : PAS de fetch, PAS de localStorage
+    // Le formulaire se soumet normalement (submit HTML classique)
+    // ============================================================
+    const form = document.getElementById('signupForm');
+
+    form.addEventListener('submit', function(e) {
+        const firstName = firstNameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const confirm = confirmInput.value;
+        const terms = document.getElementById('terms');
+
+        // Validations côté client
+        if (!firstName || firstName.length < 2) {
+            e.preventDefault();
+            goToStep(1);
+            firstNameInput.focus();
+            return false;
+        }
+
+        if (!email || !email.includes('@')) {
+            e.preventDefault();
+            goToStep(2);
+            emailInput.focus();
+            return false;
+        }
+
+        if (!password || password.length < 8) {
+            e.preventDefault();
+            passwordInput.style.borderColor = '#F28B82';
+            passwordInput.focus();
+            return false;
+        }
+
+        if (password !== confirm) {
+            e.preventDefault();
+            confirmInput.style.borderColor = '#F28B82';
+            confirmInput.focus();
+            return false;
+        }
+
+        if (!terms.checked) {
+            e.preventDefault();
+            terms.focus();
+            alert('Veuillez accepter les conditions d\'utilisation.');
+            return false;
+        }
+
+        // ⭐ Affiche le spinner et LAISSE le formulaire se soumettre
+        // ⚠️ PAS de e.preventDefault() ici → submit HTML classique
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<span class="spinner"></span>';
+        return true;  // ← IMPORTANT : laisse le submit se faire
+    });
+
+    // ============================================================
+    // SI ERREUR SERVEUR — revenir à l'étape appropriée
+    // ============================================================
+    {% if error %}
+        {% if form_data %}
+            {% if form_data.first_name %}
+                firstNameInput.value = "{{ form_data.first_name }}";
+            {% endif %}
+            {% if form_data.last_name %}
+                lastNameInput.value = "{{ form_data.last_name }}";
+            {% endif %}
+            {% if form_data.email %}
+                emailInput.value = "{{ form_data.email }}";
+            {% endif %}
+        {% endif %}
+
+        {% if form_data and form_data.email %}
+            goToStep(3);
+        {% elif form_data and form_data.first_name %}
+            goToStep(2);
+        {% endif %}
+    {% endif %}
+</script>
+
+</body>
+</html>
