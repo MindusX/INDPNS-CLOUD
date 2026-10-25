@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+
+{# ================================================================ #}
+{# META                                                              #}
+{# ================================================================ #}
+{% block title %}
+{% if error_code == 404 %}Page introuvable{% elif error_code == 403 %}Accès interdit{% elif error_code == 429 %}Trop de requêtes{% elif error_code == 500 %}Erreur interne{% elif error_code == 503 %}Service indisponible{% else %}Erreur{% endif %} — Indpns Auth
+{% endblock %}
+
+{% block meta_description %}Une erreur est survenue.{% endblock %}
+
+{% block meta_robots %}noindex, nofollow{% endblock %}
+
+{# ================================================================ #}
+{# CSS SPÉCIFIQUE                                                    #}
+{# ================================================================ #}
+{% block head %}
+<style>
+    .error-card {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        padding: 2.5rem 2rem;
+        text-align: center;
+    }
+
+    /* ========================================================== */
+    /* CODE D'ERREUR GÉANT                                        #}
+    /* ========================================================== */
+    .error-code {
+        font-size: clamp(4rem, 10vw, 6rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .error-code.error {
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .error-code.warning {
+        background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* ========================================================== */
+    /* ICÔNE CENTRALE                                             #}
+    /* ========================================================== */
+    .error-icon {
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+
+    .error-icon.info {
+        background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+        color: var(--color-info);
+    }
+
+    .error-icon.warning {
+        background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+        color: var(--color-warning);
+    }
+
+    .error-icon.error {
+        background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        color: var(--color-error);
+    }
+
+    .error-icon svg {
+        width: 2rem;
+        height: 2rem;
+        stroke-width: 2.25;
+    }
+
+    /* ========================================================== */
+    /* TITRE & DESCRIPTION                                        #}
+    /* ========================================================== */
+    .error-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.01em;
+    }
+
+    .error-description {
+        font-size: 0.9375rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+    }
+
+    .error-description strong {
+        color: var(--color-text);
+        font-weight: 600;
+    }
+
+    /* ========================================================== */
+    /* ACTIONS                                                    #}
+    /* ========================================================== */
+    .error-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .error-actions-row {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .error-actions-row .btn {
+        flex: 1;
+    }
+
+    /* ========================================================== */
+    /* INFO BOX (contact support)                                 #}
+    /* ========================================================== */
+    .error-info {
+        background-color: #F9FAFB;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 0.875rem 1rem;
+        font-size: 0.8125rem;
+        color: var(--color-text-muted);
+        text-align: left;
+        display: flex;
+        gap: 0.625rem;
+        align-items: flex-start;
+        line-height: 1.5;
+    }
+
+    .error-info svg {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+        color: var(--color-text-muted);
+    }
+
+    .error-info a {
+        color: var(--color-primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .error-info a:hover {
+        text-decoration: underline;
+    }
+
+    /* ========================================================== */
+    /* DÉTAILS TECHNIQUES (dev uniquement)                        #}
+    /* ========================================================== */
+    .error-debug {
+        background-color: #1A1A1A;
+        color: #A7F3D0;
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        font-family: 'Courier New', monospace;
+        font-size: 0.75rem;
+        text-align: left;
+        margin-top: 1.5rem;
+        overflow-x: auto;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .error-debug-header {
+        color: #FCD34D;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .error-debug pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        line-height: 1.5;
+    }
+
+    /* ========================================================== */
+    /* SECONDARY LINK                                             #}
+    /* ========================================================== */
+    .error-secondary-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+        padding: 0.5rem;
+    }
+
+    .error-secondary-link:hover {
+        color: var(--color-primary);
+    }
+
+    .error-secondary-link svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        .error-card {
+            padding: 2rem 1.5rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .error-title {
+            font-size: 1.25rem;
+        }
+
+        .error-actions-row {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{# ================================================================ #}
+{# HEADER SIMPLIFIÉ                                                  #}
+{# ================================================================ #}
+{% block header %}
+<header class="site-header">
+    <div class="site-header-inner">
+        <a href="/" class="site-logo" aria-label="Indpns Auth — Accueil">
+            <span class="site-logo-mark" aria-hidden="true">In</span>
+            <span>Indpns <span class="text-primary">Auth</span></span>
+        </a>
+    </div>
+</header>
+{% endblock %}
+
+{# ================================================================ #}
+{# CONTENU PRINCIPAL                                                 #}
+{# ================================================================ #}
+
+{% block content %}
+
+{# ================================================================ #}
+{# VARIABLES DE CONFIGURATION PAR CODE                              #}
+{# ================================================================ #}
+
+{% set error_config = {
+    400: {
+        'type': 'warning',
+        'icon': 'alert-triangle',
+        'title': 'Requête invalide',
+        'description': error_description or "Les paramètres de la requête sont incorrects ou manquants."
+    },
+    401: {
+        'type': 'warning',
+        'icon': 'lock',
+        'title': 'Non authentifié',
+        'description': error_description or "Vous devez être connecté pour accéder à cette ressource."
+    },
+    403: {
+        'type': 'warning',
+        'icon': 'shield-off',
+        'title': 'Accès interdit',
+        'description': error_description or "Vous n'avez pas la permission d'accéder à cette ressource."
+    },
+    404: {
+        'type': 'info',
+        'icon': 'search-x',
+        'title': 'Page introuvable',
+        'description': error_description or "La page ou la ressource demandée n'existe pas."
+    },
+    405: {
+        'type': 'warning',
+        'icon': 'ban',
+        'title': 'Méthode non autorisée',
+        'description': error_description or "Cette méthode HTTP n'est pas autorisée sur cette URL."
+    },
+    429: {
+        'type': 'warning',
+        'icon': 'clock',
+        'title': 'Trop de requêtes',
+        'description': error_description or "Vous avez effectué trop de requêtes. Réessayez dans quelques minutes."
+    },
+    500: {
+        'type': 'error',
+        'icon': 'alert-triangle',
+        'title': 'Erreur interne',
+        'description': error_description or "Une erreur inattendue est survenue. Nos équipes ont été notifiées."
+    },
+    503: {
+        'type': 'error',
+        'icon': 'server-off',
+        'title': 'Service indisponible',
+        'description': error_description or "Le service est temporairement indisponible. Réessayez dans quelques instants."
+    }
+} %}
+
+{% set cfg = error_config.get(error_code, {
+    'type': 'error',
+    'icon': 'alert-circle',
+    'title': 'Erreur',
+    'description': error_description or "Une erreur est survenue."
+}) %}
+
+<div class="auth-layout">
+    <div class="error-card animate-slide-up">
+
+        <!-- Code d'erreur -->
+        <div class="error-code {{ cfg.type }}" aria-hidden="true">
+            {{ error_code or 500 }}
+        </div>
+
+        <!-- Icône -->
+        <div class="error-icon {{ cfg.type }}" aria-hidden="true">
+            <i data-lucide="{{ cfg.icon }}"></i>
+        </div>
+
+        <!-- Titre -->
+        <h1 class="error-title">{{ error_message or cfg.title }}</h1>
+
+        <!-- Description -->
+        <p class="error-description">
+            {{ cfg.description }}
+        </p>
+
+        <!-- ========================================================= -->
+        <!-- ACTIONS                                                    -->
+        <!-- ========================================================= -->
+        {% if error_code == 429 or error_code == 503 %}
+            {# Erreurs temporaires → bouton Réessayer #}
+            <div class="error-actions">
+                <button onclick="window.location.reload()" class="btn btn-primary btn-full btn-lg">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    <span>Réessayer</span>
+                </button>
+                <div class="error-actions-row">
+                    <a href="/" class="btn btn-secondary">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>Accueil</span>
+                    </a>
+                    {% if not user %}
+                        <a href="/signin" class="btn btn-secondary">
+                            <i data-lucide="log-in" class="w-4 h-4"></i>
+                            <span>Connexion</span>
+                        </a>
+                    {% else %}
+                        <a href="/profile" class="btn btn-secondary">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            <span>Profil</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+        {% elif error_code == 401 %}
+            {# Non authentifié → bouton Se connecter #}
+            <div class="error-actions">
+                <a href="/signin" class="btn btn-primary btn-full btn-lg">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Se connecter</span>
+                </a>
+                <a href="/" class="error-secondary-link">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Retour à l'accueil</span>
+                </a>
+            </div>
+
+        {% else %}
+            {# Erreurs génériques (404, 403, 500, etc.) #}
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary btn-full btn-lg">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>Retour à l'accueil</span>
+                </a>
+
+                <div class="error-actions-row">
+                    {% if user %}
+                        <a href="/profile" class="btn btn-secondary">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            <span>Mon profil</span>
+                        </a>
+                    {% else %}
+                        <a href="/signin" class="btn btn-secondary">
+                            <i data-lucide="log-in" class="w-4 h-4"></i>
+                            <span>Se connecter</span>
+                        </a>
+                        <a href="/signup" class="btn btn-secondary">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>Créer un compte</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- ========================================================= -->
+        <!-- INFO BOX — CONTACT SUPPORT (pour 500/503)                  -->
+        <!-- ========================================================= -->
+        {% if error_code == 500 or error_code == 503 %}
+            <div class="error-info">
+                <i data-lucide="mail"></i>
+                <span>
+                    Si le problème persiste, contactez le support à
+                    <a href="mailto:support@indpns.com">support@indpns.com</a>
+                    en précisant le code d'erreur <strong>{{ error_code }}</strong>.
+                </span>
+            </div>
+
+        {% elif error_code == 403 %}
+            <div class="error-info">
+                <i data-lucide="info"></i>
+                <span>
+                    Si vous pensez qu'il s'agit d'une erreur, contactez
+                    votre administrateur ou le support à
+                    <a href="mailto:support@indpns.com">support@indpns.com</a>.
+                </span>
+            </div>
+
+        {% elif error_code == 404 %}
+            <div class="error-info">
+                <i data-lucide="lightbulb"></i>
+                <span>
+                    Vérifiez l'URL ou utilisez la navigation ci-dessus pour
+                    trouver ce que vous cherchez.
+                </span>
+            </div>
+        {% endif %}
+
+        <!-- ========================================================= -->
+        <!-- DÉTAILS TECHNIQUES (uniquement en development)             -->
+        <!-- ========================================================= -->
+        {% if environment == 'development' and debug_info %}
+            <div class="error-debug">
+                <div class="error-debug-header">
+                    🔧 Détails techniques (dev uniquement)
+                </div>
+                <pre>{{ debug_info }}</pre>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
+
+{# ================================================================ #}
+{# SCRIPTS SPÉCIFIQUES                                               #}
+{# ================================================================ #}
+{% block scripts %}
+<script>
+    // ==========================================================
+    // INITIALISATION LUCIDE ICONS
+    // ==========================================================
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+
+    // ==========================================================
+    // LOG DE L'ERREUR EN CONSOLE (dev uniquement)
+    // ==========================================================
+    {% if environment == 'development' %}
+    console.error('Indpns Auth — Erreur {{ error_code }} :', '{{ error_message | e }}', '{{ error_description | e }}');
+    {% endif %}
+</script>
+{% endblock %}

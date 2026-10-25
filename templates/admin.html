@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
+    <title>Administration · Indpns Auth</title>
+    <meta name="description" content="Interface d'administration d'Indpns Auth.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+    <meta name="csrf-token" content="{{ csrf_token() if csrf_token is defined else '' }}">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* ============================================================
+           VARIABLES — THÈME NOIR INDPNS
+        ============================================================ */
+        :root {
+            --bg: #000000;
+            --bg-card: #000000;
+            --surface: #0A0A0A;
+            --surface-hover: #141414;
+            --border: #3C3C3C;
+            --border-focus: #8AB4F8;
+            --border-hover: #5F6368;
+            --text: #E8EAED;
+            --text-secondary: #9AA0A6;
+            --text-muted: #5F6368;
+            --blue: #8AB4F8;
+            --blue-hover: #A5C7FA;
+            --blue-dark: #669DF6;
+            --error: #F28B82;
+            --error-bg: rgba(242, 139, 130, 0.1);
+            --warning: #FDD663;
+            --success: #81C995;
+            --success-bg: rgba(129, 201, 149, 0.1);
+            --radius: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           TOP BAR
+        ============================================================ */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .top-bar-brand img {
+            height: 32px;
+            width: auto;
+        }
+
+        .top-bar-brand-text {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .top-bar-brand-text .brand {
+            color: var(--blue);
+            font-weight: 400;
+        }
+
+        .top-bar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            background: rgba(242, 139, 130, 0.15);
+            color: var(--error);
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 8px;
+        }
+
+        .top-bar-badge svg {
+            width: 10px;
+            height: 10px;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-bar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .top-bar-user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .top-bar-user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .top-bar-user-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .top-bar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .top-bar-btn:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .top-bar-btn.logout:hover {
+            color: var(--error);
+            border-color: rgba(242, 139, 130, 0.5);
+        }
+
+        /* ============================================================
+           LAYOUT
+        ============================================================ */
+        .admin-layout {
+            display: flex;
+            min-height: calc(100vh - 65px);
+        }
+
+        /* SIDEBAR ADMIN */
+        .admin-sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--bg);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            transition: transform 0.25s ease;
+            position: relative;
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        .admin-sidebar-header {
+            padding: 8px 8px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .admin-sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .admin-sidebar-brand-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--error) 0%, #E57373 100%);
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .admin-sidebar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            background: rgba(138, 180, 248, 0.15);
+            color: var(--blue);
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .admin-sidebar-badge svg {
+            width: 10px;
+            height: 10px;
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .admin-nav-item:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .admin-nav-item.active {
+            background: rgba(138, 180, 248, 0.1);
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .admin-nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .admin-nav-item .badge-count {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .admin-nav-item.active .badge-count {
+            background: rgba(138, 180, 248, 0.2);
+            color: var(--blue);
+        }
+
+        .admin-nav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 0;
+        }
+
+        /* CONTENU PRINCIPAL */
+        .admin-main {
+            flex: 1;
+            padding: 32px 40px 60px;
+            min-width: 0;
+            max-width: 1200px;
+        }
+
+        .admin-main-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .admin-main-title {
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .admin-main-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* TABS */
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* STATS CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            transition: all 0.15s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            background: rgba(138, 180, 248, 0.1);
+            color: var(--blue);
+        }
+
+        .stat-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .stat-icon.success { background: var(--success-bg); color: var(--success); }
+        .stat-icon.warning { background: rgba(253, 214, 99, 0.1); color: var(--warning); }
+        .stat-icon.error { background: var(--error-bg); color: var(--error); }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* SECTIONS */
+        .admin-section {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .admin-section-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .admin-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-section-title svg {
+            width: 18px;
+            height: 18px;
+            color: var(--blue);
+        }
+
+        .admin-section-body {
+            padding: 24px;
+        }
+
+        /* TABLES */
+        .admin-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        .admin-table tr:hover td {
+            background: var(--surface);
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cell-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        /* BADGES */
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .admin-badge.success { background: var(--success-bg); color: var(--success); }
+        .admin-badge.error { background: var(--error-bg); color: var(--error); }
+        .admin-badge.warning { background: rgba(253, 214, 99, 0.1); color: var(--warning); }
+        .admin-badge.info { background: rgba(138, 180, 248, 0.1); color: var(--blue); }
+        .admin-badge.gray { background: rgba(154, 160, 166, 0.1); color: var(--text-muted); }
+
+        /* FILTRES */
+        .admin-filters {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .admin-search {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .admin-search input {
+            width: 100%;
+            padding: 10px 14px 10px 40px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.15s ease;
+            background: transparent;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .admin-search input:focus {
+            border-color: var(--blue);
+            border-width: 2px;
+            padding: 9px 13px 9px 39px;
+        }
+
+        .admin-search svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .admin-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: transparent;
+            transition: all 0.15s ease;
+        }
+
+        .admin-checkbox:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .admin-checkbox input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--blue);
+            cursor: pointer;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pagination-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            color: var(--text);
+        }
+
+        .pagination-btn.active {
+            background: var(--blue);
+            color: #000000;
+            border-color: var(--blue);
+            font-weight: 600;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* BOUTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            color: #000000;
+            background: var(--blue);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--blue-hover);
+            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+        }
+
+        .btn-secondary {
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .btn-ghost {
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 8px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border);
+        }
+
+        .btn-danger {
+            color: var(--error);
+            background: transparent;
+            border: 1px solid rgba(242, 139, 130, 0.5);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            color: #000000;
+            background: var(--error);
+            border-color: var(--error);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        /* MODAL */
+        .admin-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .admin-modal-overlay.active {
+            display: flex;
+        }
+
+        .admin-modal {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.2s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .admin-modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .admin-modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-modal-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--blue);
+        }
+
+        .admin-modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .admin-modal-close:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .admin-modal-body {
+            padding: 24px;
+        }
+
+        .admin-modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* SECRET MODAL */
+        .secret-display {
+            background: rgba(253, 214, 99, 0.08);
+            border: 2px dashed rgba(253, 214, 99, 0.5);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        .secret-warning {
+            color: var(--warning);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .secret-value {
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 13px;
+            background: var(--surface);
+            border: 1px solid rgba(253, 214, 99, 0.3);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            word-break: break-all;
+            color: var(--text);
+            user-select: all;
+        }
+
+        .secret-copy-btn {
+            margin-top: 12px;
+        }
+
+        /* CHART */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 16px;
+        }
+
+        /* FORM HELPERS */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .input:hover:not(:focus) {
+            border-color: var(--border-hover);
+        }
+
+        .input:focus {
+            border-color: var(--blue);
+            border-width: 2px;
+            padding: 11px 13px;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .required {
+            color: var(--error);
+        }
+
+        /* MOBILE */
+        .admin-sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 16px;
+            z-index: 50;
+            background: var(--blue);
+            color: #000000;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-sidebar-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .admin-layout {
+                position: relative;
+            }
+
+            .admin-sidebar {
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                transform: translateX(-100%);
+                box-shadow: 4px 0 12px rgba(0, 0, 0, 0.5);
+                width: 280px;
+                background: var(--surface);
+            }
+
+            .admin-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .admin-sidebar-toggle {
+                display: flex;
+            }
+
+            .admin-main {
+                padding: 80px 16px 40px;
+            }
+
+            .top-bar {
+                padding: 12px 16px;
+            }
+
+            .top-bar-user-name {
+                display: none;
+            }
+
+            .admin-main-title {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .admin-section-body {
+                padding: 16px;
+            }
+
+            .admin-table th,
+            .admin-table td {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ============================================================ -->
+<!-- TOP BAR                                                       -->
+<!-- ============================================================ -->
+<header class="top-bar">
+    <a href="/" class="top-bar-brand">
+        <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
+        <span class="top-bar-brand-text">
+            Indpns <span class="brand">Auth</span>
+        </span>
+        <span class="top-bar-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            </svg>
+            Admin
+        </span>
+    </a>
+
+    <div class="top-bar-actions">
+        <div class="top-bar-user">
+            <div class="top-bar-user-avatar">
+                {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" alt="{{ user.display_name }}">
+                {% else %}
+                    {{ (user.display_name or user.primary_email)[0] | upper }}
+                {% endif %}
+            </div>
+            <span class="top-bar-user-name">{{ user.display_name or user.primary_email }}</span>
+        </div>
+
+        <a href="/logout" class="top-bar-btn logout" aria-label="Déconnexion">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- LAYOUT                                                        -->
+<!-- ============================================================ -->
+<div class="admin-layout">
+
+    <!-- SIDEBAR ADMIN -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-sidebar-header">
+            <div class="admin-sidebar-brand">
+                <span class="admin-sidebar-brand-mark">In</span>
+                <span>Admin Panel</span>
+            </div>
+            <span class="admin-sidebar-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                </svg>
+                <span>{{ admin_role or 'admin' }}</span>
+            </span>
+        </div>
+
+        <nav class="admin-nav" aria-label="Navigation admin">
+            <button type="button" class="admin-nav-item active" data-tab="dashboard" onclick="switchAdminTab('dashboard')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="7" height="9" x="3" y="3" rx="1"/>
+                    <rect width="7" height="5" x="14" y="3" rx="1"/>
+                    <rect width="7" height="9" x="14" y="12" rx="1"/>
+                    <rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="admin-nav-item" data-tab="users" onclick="switchAdminTab('users')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Utilisateurs</span>
+                <span class="badge-count">{{ total_users or 0 }}</span>
+            </button>
+
+            <button type="button" class="admin-nav-item" data-tab="clients" onclick="switchAdminTab('clients')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="14" x="2" y="3" rx="2"/>
+                    <line x1="8" x2="16" y1="21" y2="21"/>
+                    <line x1="12" x2="12" y1="17" y2="21"/>
+                </svg>
+                <span>Clients OAuth</span>
+                <span class="badge-count">{{ total_clients or 0 }}</span>
+            </button>
+
+            <button type="button" class="admin-nav-item" data-tab="audit" onclick="switchAdminTab('audit')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" x2="8" y1="13" y2="13"/>
+                    <line x1="16" x2="8" y1="17" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <span>Audit</span>
+            </button>
+
+            <button type="button" class="admin-nav-item" data-tab="stats" onclick="switchAdminTab('stats')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" x2="12" y1="20" y2="10"/>
+                    <line x1="18" x2="18" y1="20" y2="4"/>
+                    <line x1="6" x2="6" y1="20" y2="16"/>
+                </svg>
+                <span>Statistiques</span>
+            </button>
+
+            <div class="admin-nav-divider"></div>
+
+            {% if is_super_admin %}
+                <button type="button" class="admin-nav-item" data-tab="admins" onclick="switchAdminTab('admins')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        <line x1="19" x2="19" y1="8" y2="14"/>
+                        <line x1="22" x2="16" y1="11" y2="11"/>
+                    </svg>
+                    <span>Administrateurs</span>
+                </button>
+
+                <button type="button" class="admin-nav-item" data-tab="settings" onclick="switchAdminTab('settings')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span>Configuration</span>
+                </button>
+            {% endif %}
+
+            <div class="admin-nav-divider"></div>
+
+            <a href="/profile" class="admin-nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Mon profil</span>
+            </a>
+            <a href="/" class="admin-nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Retour au site</span>
+            </a>
+        </nav>
+    </aside>
+
+    <button class="admin-sidebar-toggle" onclick="toggleAdminSidebar()" aria-label="Ouvrir le menu admin" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+    </button>
+
+    <main class="admin-main">
+
+        <!-- ONGLET 1 : DASHBOARD -->
+        <section id="tab-dashboard" class="admin-tab-content active">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Dashboard</h1>
+                    <p class="admin-main-subtitle">
+                        Vue d'ensemble de l'écosystème Indpns (30 derniers jours).
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">{{ global_stats.users.total or 0 }}</div>
+                    <div class="stat-label">Utilisateurs totaux</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">{{ global_stats.users.active or 0 }}</div>
+                    <div class="stat-label">Utilisateurs actifs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="3" rx="2"/>
+                            <line x1="8" x2="16" y1="21" y2="21"/>
+                            <line x1="12" x2="12" y1="17" y2="21"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">{{ global_stats.clients.total or 0 }}</div>
+                    <div class="stat-label">Clients OAuth</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="7.5" cy="15.5" r="5.5"/>
+                            <path d="m21 2-9.6 9.6"/>
+                            <circle cx="15.5" cy="7.5" r="5.5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">{{ global_stats.tokens.active or 0 }}</div>
+                    <div class="stat-label">Tokens actifs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                            <path d="M12 18h.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">{{ global_stats.sessions.active or 0 }}</div>
+                    <div class="stat-label">Sessions actives</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon error">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" x2="12" y1="8" y2="12"/>
+                            <line x1="12" x2="12.01" y1="16" y2="16"/>
+                        </svg>
+                    </div>
+                    <div class="stat-value">{{ global_stats.audit.failed_events or 0 }}</div>
+                    <div class="stat-label">Échecs (30j)</div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        <span>Activité (7 derniers jours)</span>
+                    </div>
+                </div>
+                <div class="admin-section-body">
+                    <div class="chart-container">
+                        <canvas id="chart-activity"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Derniers événements -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Derniers événements</span>
+                    </div>
+                </div>
+                <div class="admin-section-body" style="padding: 0;">
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Utilisateur</th>
+                                    <th>IP</th>
+                                    <th>Statut</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if recent_logs %}
+                                    {% for log in recent_logs %}
+                                        <tr>
+                                            <td><code style="font-size: 12px; color: var(--blue);">{{ log.event_type }}</code></td>
+                                            <td>{{ log.user_id or '—' }}</td>
+                                            <td style="font-family: 'SF Mono', monospace; font-size: 12px;">{{ log.ip_address or '—' }}</td>
+                                            <td>
+                                                {% if log.success %}
+                                                    <span class="admin-badge success">OK</span>
+                                                {% else %}
+                                                    <span class="admin-badge error">Échec</span>
+                                                {% endif %}
+                                            </td>
+                                            <td style="font-size: 12px; color: var(--text-muted);">{{ log.created_at }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                            Aucun événement récent
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 2 : USERS -->
+        <section id="tab-users" class="admin-tab-content">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Utilisateurs</h1>
+                    <p class="admin-main-subtitle">Gérez tous les comptes de l'écosystème Indpns.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="loadUsers()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                        <path d="M8 16H3v5"/>
+                    </svg>
+                    <span>Actualiser</span>
+                </button>
+            </div>
+
+            <div class="admin-filters">
+                <div class="admin-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="users-search" placeholder="Rechercher par email, nom ou username..." oninput="debounceSearchUsers()">
+                </div>
+                <label class="admin-checkbox">
+                    <input type="checkbox" id="users-active-only" onchange="loadUsers()">
+                    <span>Actifs uniquement</span>
+                </label>
+                <label class="admin-checkbox">
+                    <input type="checkbox" id="users-verified-only" onchange="loadUsers()">
+                    <span>Vérifiés uniquement</span>
+                </label>
+            </div>
+
+            <div class="admin-section">
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Nom</th>
+                                <th>Vérifié</th>
+                                <th>Actif</th>
+                                <th>Créé le</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                    Cliquez sur "Actualiser" pour charger les utilisateurs
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="users-pagination" style="display: none;">
+                    <div id="users-pagination-info"></div>
+                    <div class="pagination-controls" id="users-pagination-controls"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 3 : CLIENTS OAUTH -->
+        <section id="tab-clients" class="admin-tab-content">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Clients OAuth</h1>
+                    <p class="admin-main-subtitle">Produits Indpns autorisés à utiliser ce service d'authentification.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('modal-client-create')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" x2="12" y1="5" y2="19"/>
+                        <line x1="5" x2="19" y1="12" y2="12"/>
+                    </svg>
+                    <span>Nouveau client</span>
+                </button>
+            </div>
+
+            <div class="admin-filters">
+                <div class="admin-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="clients-search" placeholder="Rechercher par nom ou client_id..." oninput="debounceSearchClients()">
+                </div>
+                <label class="admin-checkbox">
+                    <input type="checkbox" id="clients-active-only" onchange="loadClients()">
+                    <span>Actifs uniquement</span>
+                </label>
+            </div>
+
+            <div class="admin-section">
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Client ID</th>
+                                <th>Type</th>
+                                <th>Scopes</th>
+                                <th>Statut</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                    Cliquez sur "Actualiser" pour charger les clients
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="clients-pagination" style="display: none;">
+                    <div id="clients-pagination-info"></div>
+                    <div class="pagination-controls" id="clients-pagination-controls"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 4 : AUDIT -->
+        <section id="tab-audit" class="admin-tab-content">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Journal d'audit</h1>
+                    <p class="admin-main-subtitle">Historique complet de tous les événements de sécurité.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="loadAudit()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                        <path d="M8 16H3v5"/>
+                    </svg>
+                    <span>Actualiser</span>
+                </button>
+            </div>
+
+            <div class="admin-filters">
+                <div class="admin-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="audit-search" placeholder="Rechercher par type d'événement..." oninput="debounceSearchAudit()">
+                </div>
+                <label class="admin-checkbox">
+                    <input type="checkbox" id="audit-success-only" onchange="loadAudit()">
+                    <span>Succès uniquement</span>
+                </label>
+                <label class="admin-checkbox">
+                    <input type="checkbox" id="audit-failures-only" onchange="loadAudit()">
+                    <span>Échecs uniquement</span>
+                </label>
+            </div>
+
+            <div class="admin-section">
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>User</th>
+                                <th>Client</th>
+                                <th>IP</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-table-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                    Cliquez sur "Actualiser" pour charger les logs
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="audit-pagination" style="display: none;">
+                    <div id="audit-pagination-info"></div>
+                    <div class="pagination-controls" id="audit-pagination-controls"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 5 : STATS -->
+        <section id="tab-stats" class="admin-tab-content">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Statistiques</h1>
+                    <p class="admin-main-subtitle">Analyse détaillée de l'activité de la plateforme.</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" x2="12" y1="20" y2="10"/>
+                            <line x1="18" x2="18" y1="20" y2="4"/>
+                            <line x1="6" x2="6" y1="20" y2="16"/>
+                        </svg>
+                        <span>Événements par jour</span>
+                    </div>
+                </div>
+                <div class="admin-section-body">
+                    <div class="chart-container">
+                        <canvas id="chart-events-daily"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 6 : ADMINS (super_admin) -->
+        {% if is_super_admin %}
+        <section id="tab-admins" class="admin-tab-content">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Administrateurs</h1>
+                    <p class="admin-main-subtitle">Gérez les utilisateurs ayant accès au panneau d'administration.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModal('modal-grant-admin')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" x2="19" y1="8" y2="14"/>
+                        <line x1="22" x2="16" y1="11" y2="11"/>
+                    </svg>
+                    <span>Accorder l'accès admin</span>
+                </button>
+            </div>
+
+            <div class="admin-section">
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Nom</th>
+                                <th>Rôle</th>
+                                <th>Accordé le</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admins-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                    Chargement...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ONGLET 7 : SETTINGS (super_admin) -->
+        {% if is_super_admin %}
+        <section id="tab-settings" class="admin-tab-content">
+            <div class="admin-main-header">
+                <div>
+                    <h1 class="admin-main-title">Configuration</h1>
+                    <p class="admin-main-subtitle">
+                        Feature flags modifiables à chaud. Les TTL sont configurables via variables d'environnement.
+                    </p>
+                </div>
+            </div>
+
+            <form method="POST" action="/admin/settings">
+                <div class="admin-section">
+                    <div class="admin-section-header">
+                        <div class="admin-section-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 7h-9"/>
+                                <path d="M14 17H5"/>
+                                <circle cx="17" cy="17" r="3"/>
+                                <circle cx="7" cy="7" r="3"/>
+                            </svg>
+                            <span>Feature flags</span>
+                        </div>
+                    </div>
+                    <div class="admin-section-body">
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="signup_enabled" value="1" {% if feature_flags.signup_enabled %}checked{% endif %}>
+                                <span>Activer les inscriptions publiques</span>
+                            </label>
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="require_email_verification" value="1" {% if feature_flags.require_email_verification %}checked{% endif %}>
+                                <span>Exiger la vérification email avant connexion</span>
+                            </label>
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="two_factor_enabled" value="1" {% if feature_flags.two_factor_enabled %}checked{% endif %}>
+                                <span>Activer 2FA / TOTP (V1)</span>
+                            </label>
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="webhooks_enabled" value="1" {% if feature_flags.webhooks_enabled %}checked{% endif %}>
+                                <span>Activer les webhooks (V1)</span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);">
+                            <button type="submit" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                    <polyline points="17 21 17 13 7 13 7 21"/>
+                                    <polyline points="7 3 7 8 15 8"/>
+                                </svg>
+                                <span>Enregistrer</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+        {% endif %}
+
+    </main>
+</div>
+
+<!-- MODALS -->
+<div class="admin-modal-overlay" id="modal-client-create">
+    <div class="admin-modal">
+        <div class="admin-modal-header">
+            <div class="admin-modal-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" x2="12" y1="8" y2="16"/>
+                    <line x1="8" x2="16" y1="12" y2="12"/>
+                </svg>
+                <span>Nouveau client OAuth</span>
+            </div>
+            <button type="button" class="admin-modal-close" onclick="closeModal('modal-client-create')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <form method="POST" action="/admin/clients">
+            <div class="admin-modal-body">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="input-group">
+                        <label class="input-label">Nom du client <span class="required">*</span></label>
+                        <input type="text" name="name" class="input" placeholder="Mindus Data" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Description</label>
+                        <input type="text" name="description" class="input" placeholder="Plateforme d'analyse de données">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Redirect URIs <span class="required">*</span></label>
+                        <textarea name="redirect_uris" class="input" rows="3" placeholder="https://data.indpns.com/auth/callback" required></textarea>
+                        <div class="input-hint">Une URI par ligne.</div>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Scopes autorisés <span class="required">*</span></label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            {% for scope, info in supported_scopes.items() %}
+                                <label class="admin-checkbox">
+                                    <input type="checkbox" name="scopes" value="{{ scope }}" {% if scope == 'openid' or scope == 'profile' or scope == 'email' %}checked{% endif %}>
+                                    <span>{{ scope }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Type de client</label>
+                        <select name="is_confidential" class="input">
+                            <option value="1" selected>Confidentiel (server-side)</option>
+                            <option value="0">Public (SPA / mobile)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-client-create')">Annuler</button>
+                <button type="submit" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" x2="12" y1="5" y2="19"/>
+                        <line x1="5" x2="19" y1="12" y2="12"/>
+                    </svg>
+                    <span>Créer le client</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal secret -->
+<div class="admin-modal-overlay" id="modal-secret-display">
+    <div class="admin-modal">
+        <div class="admin-modal-header">
+            <div class="admin-modal-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--warning);">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                </svg>
+                <span>Client secret — À copier MAINTENANT</span>
+            </div>
+            <button type="button" class="admin-modal-close" onclick="closeModal('modal-secret-display')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="admin-modal-body">
+            <div class="secret-display">
+                <div class="secret-warning">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+                        <path d="M12 9v4"/>
+                        <path d="M12 17h.01"/>
+                    </svg>
+                    <span>Ce secret ne sera PLUS affiché après fermeture</span>
+                </div>
+                <div class="secret-value" id="secret-value-display">—</div>
+                <button type="button" class="btn btn-primary secret-copy-btn" onclick="copySecret()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                    </svg>
+                    <span>Copier le secret</span>
+                </button>
+            </div>
+        </div>
+        <div class="admin-modal-footer">
+            <button type="button" class="btn btn-primary" onclick="closeModal('modal-secret-display')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>J'ai copié le secret</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal grant admin -->
+{% if is_super_admin %}
+<div class="admin-modal-overlay" id="modal-grant-admin">
+    <div class="admin-modal">
+        <div class="admin-modal-header">
+            <div class="admin-modal-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <line x1="19" x2="19" y1="8" y2="14"/>
+                    <line x1="22" x2="16" y1="11" y2="11"/>
+                </svg>
+                <span>Accorder l'accès administrateur</span>
+            </div>
+            <button type="button" class="admin-modal-close" onclick="closeModal('modal-grant-admin')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <form method="POST" action="/admin/admins/grant">
+            <div class="admin-modal-body">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="input-group">
+                        <label class="input-label">Email de l'utilisateur <span class="required">*</span></label>
+                        <input type="email" name="email" class="input" placeholder="user@indpns.com" required>
+                        <div class="input-hint">L'utilisateur doit déjà avoir un compte Indpns.</div>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Rôle</label>
+                        <select name="role" class="input">
+                            <option value="admin">Admin (accès limité)</option>
+                            <option value="super_admin">Super Admin (accès total)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-grant-admin')">Annuler</button>
+                <button type="submit" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Accorder</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<!-- Forms cachés -->
+<form method="POST" id="action-form" style="display: none;"></form>
+
+<script>
+    // ============================================================
+    // ÉTAT GLOBAL
+    // ============================================================
+    const ADMIN_STATE = {
+        currentTab: 'dashboard',
+        users: { page: 1, per_page: 25, total: 0, pages: 0 },
+        clients: { page: 1, per_page: 25, total: 0, pages: 0 },
+        audit: { page: 1, per_page: 50, total: 0, pages: 0 },
+        charts: {},
+        pendingSecret: null,
+    };
+
+    // INIT LUCIDE
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        initDashboardChart();
+    });
+
+    // ============================================================
+    // TOGGLE SIDEBAR
+    // ============================================================
+    function toggleAdminSidebar() {
+        const sidebar = document.getElementById('admin-sidebar');
+        if (sidebar) sidebar.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+        const sidebar = document.getElementById('admin-sidebar');
+        const toggle = document.querySelector('.admin-sidebar-toggle');
+        if (!sidebar || !sidebar.classList.contains('open')) return;
+        if (sidebar.contains(e.target)) return;
+        if (toggle && toggle.contains(e.target)) return;
+        sidebar.classList.remove('open');
+    });
+
+    // ============================================================
+    // SWITCH TAB
+    // ============================================================
+    function switchAdminTab(tabName) {
+        document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.admin-nav-item').forEach(el => el.classList.remove('active'));
+
+        const target = document.getElementById('tab-' + tabName);
+        if (target) target.classList.add('active');
+
+        const btn = document.querySelector(`.admin-nav-item[data-tab="${tabName}"]`);
+        if (btn) btn.classList.add('active');
+
+        ADMIN_STATE.currentTab = tabName;
+        localStorage.setItem('admin_active_tab', tabName);
+
+        const sidebar = document.getElementById('admin-sidebar');
+        if (sidebar && sidebar.classList.contains('open')) sidebar.classList.remove('open');
+
+        if (tabName === 'users' && ADMIN_STATE.users.total === 0) loadUsers();
+        if (tabName === 'clients' && ADMIN_STATE.clients.total === 0) loadClients();
+        if (tabName === 'audit' && ADMIN_STATE.audit.total === 0) loadAudit();
+        if (tabName === 'admins') loadAdmins();
+    }
+
+    // Restaure l'onglet actif
+    document.addEventListener('DOMContentLoaded', function() {
+        const saved = localStorage.getItem('admin_active_tab');
+        if (saved && saved !== 'dashboard') switchAdminTab(saved);
+    });
+
+    // ============================================================
+    // MODALS
+    // ============================================================
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.remove('active');
+    }
+
+    document.querySelectorAll('.admin-modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) overlay.classList.remove('active');
+        });
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.admin-modal-overlay.active').forEach(m => m.classList.remove('active'));
+        }
+    });
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+    function getCsrfToken() {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        return meta ? meta.getAttribute('content') : '';
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function formatDate(isoString) {
+        if (!isoString) return '—';
+        try {
+            const d = new Date(isoString);
+            return d.toLocaleDateString('fr-FR', {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit',
+            });
+        } catch (e) {
+            return isoString;
+        }
+    }
+
+    function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function showToast(message, type = 'info') {
+        const colors = {
+            success: { bg: 'rgba(129, 201, 149, 0.15)', border: 'rgba(129, 201, 149, 0.4)', text: '#81C995' },
+            error: { bg: 'rgba(242, 139, 130, 0.15)', border: 'rgba(242, 139, 130, 0.4)', text: '#F28B82' },
+            warning: { bg: 'rgba(253, 214, 99, 0.15)', border: 'rgba(253, 214, 99, 0.4)', text: '#FDD663' },
+            info: { bg: 'rgba(138, 180, 248, 0.15)', border: 'rgba(138, 180, 248, 0.4)', text: '#8AB4F8' },
+        };
+        const c = colors[type] || colors.info;
+
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            position: fixed; top: 16px; right: 16px; z-index: 9999;
+            max-width: 400px; padding: 14px 16px;
+            background: ${c.bg}; border: 1px solid ${c.border}; color: ${c.text};
+            border-radius: 8px; box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+            font-size: 14px; font-family: inherit;
+            animation: slideUp 0.3s ease-out;
+        `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.3s';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    // ============================================================
+    // LOAD USERS
+    // ============================================================
+    function loadUsers(page = 1) {
+        const search = document.getElementById('users-search').value.trim();
+        const activeOnly = document.getElementById('users-active-only').checked ? 1 : 0;
+        const verifiedOnly = document.getElementById('users-verified-only').checked ? 1 : 0;
+
+        ADMIN_STATE.users.page = page;
+
+        const params = new URLSearchParams({
+            page: page,
+            per_page: ADMIN_STATE.users.per_page,
+            search: search,
+            active_only: activeOnly,
+            verified_only: verifiedOnly,
+        });
+
+        fetch('/admin/users?' + params.toString(), {
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(r => r.json())
+        .then(data => {
+            renderUsersTable(data.items || []);
+            renderPagination('users', data);
+        })
+        .catch(err => {
+            console.error('Erreur loadUsers:', err);
+            showToast('Erreur lors du chargement', 'error');
+        });
+    }
+
+    function renderUsersTable(users) {
+        const tbody = document.getElementById('users-table-body');
+
+        if (!users || users.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 32px; color: var(--text-muted);">Aucun utilisateur trouvé</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = users.map(user => `
+            <tr>
+                <td><code style="font-size: 12px; color: var(--blue);">#${user.id}</code></td>
+                <td>
+                    <div style="font-weight: 500;">${escapeHtml(user.primary_email)}</div>
+                    ${user.username ? `<div style="font-size: 12px; color: var(--text-muted);">@${escapeHtml(user.username)}</div>` : ''}
+                </td>
+                <td>${escapeHtml(user.display_name || '—')}</td>
+                <td>${user.email_verified ? '<span class="admin-badge success">Vérifié</span>' : '<span class="admin-badge warning">Non vérifié</span>'}</td>
+                <td>${user.is_active ? '<span class="admin-badge success">Actif</span>' : '<span class="admin-badge error">Inactif</span>'}</td>
+                <td style="font-size: 12px; color: var(--text-muted);">${formatDate(user.created_at)}</td>
+                <td>
+                    <div class="cell-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="viewUser(${user.id})" title="Détails">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="deleteUser(${user.id})" title="Supprimer" style="color: var(--error);">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                <path d="M3 6h18"/>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // ============================================================
+    // LOAD CLIENTS
+    // ============================================================
+    function loadClients(page = 1) {
+        const search = document.getElementById('clients-search').value.trim();
+        const activeOnly = document.getElementById('clients-active-only').checked ? 1 : 0;
+
+        ADMIN_STATE.clients.page = page;
+
+        const params = new URLSearchParams({
+            page: page,
+            per_page: ADMIN_STATE.clients.per_page,
+            search: search,
+            active_only: activeOnly,
+        });
+
+        fetch('/admin/clients?' + params.toString(), {
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(r => r.json())
+        .then(data => {
+            renderClientsTable(data.items || []);
+            renderPagination('clients', data);
+        })
+        .catch(err => {
+            console.error('Erreur loadClients:', err);
+            showToast('Erreur lors du chargement', 'error');
+        });
+    }
+
+    function renderClientsTable(clients) {
+        const tbody = document.getElementById('clients-table-body');
+
+        if (!clients || clients.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);">Aucun client OAuth</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = clients.map(client => `
+            <tr>
+                <td>
+                    <div style="font-weight: 500;">${escapeHtml(client.name)}</div>
+                    ${client.description ? `<div style="font-size: 12px; color: var(--text-muted);">${escapeHtml(client.description.substring(0, 50))}</div>` : ''}
+                </td>
+                <td><code style="font-size: 12px; color: var(--blue);">${escapeHtml(client.client_id)}</code></td>
+                <td>${client.is_confidential ? '<span class="admin-badge info">Confidentiel</span>' : '<span class="admin-badge gray">Public</span>'}</td>
+                <td style="font-size: 12px;">${(client.allowed_scopes || []).length} scopes</td>
+                <td>${client.is_active ? '<span class="admin-badge success">Actif</span>' : '<span class="admin-badge error">Inactif</span>'}</td>
+                <td>
+                    <div class="cell-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="rotateClientSecret(${client.id})" title="Régénérer le secret" style="color: var(--warning);">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                <circle cx="7.5" cy="15.5" r="5.5"/>
+                                <path d="m21 2-9.6 9.6"/>
+                                <circle cx="15.5" cy="7.5" r="5.5"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="deleteClient(${client.id})" title="Supprimer" style="color: var(--error);">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                <path d="M3 6h18"/>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // ============================================================
+    // LOAD AUDIT
+    // ============================================================
+    function loadAudit(page = 1) {
+        const search = document.getElementById('audit-search').value.trim();
+        const successOnly = document.getElementById('audit-success-only').checked ? 1 : 0;
+        const failuresOnly = document.getElementById('audit-failures-only').checked ? 1 : 0;
+
+        ADMIN_STATE.audit.page = page;
+
+        const params = new URLSearchParams({
+            page: page,
+            per_page: ADMIN_STATE.audit.per_page,
+            search: search,
+            success_only: successOnly,
+            failures_only: failuresOnly,
+        });
+
+        fetch('/admin/audit?' + params.toString(), {
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(r => r.json())
+        .then(data => {
+            renderAuditTable(data.items || []);
+            renderPagination('audit', data);
+        })
+        .catch(err => {
+            console.error('Erreur loadAudit:', err);
+            showToast('Erreur lors du chargement', 'error');
+        });
+    }
+
+    function renderAuditTable(logs) {
+        const tbody = document.getElementById('audit-table-body');
+
+        if (!logs || logs.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);">Aucun log d'audit</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = logs.map(log => `
+            <tr>
+                <td><code style="font-size: 12px; color: var(--blue);">${escapeHtml(log.event_type)}</code></td>
+                <td>${log.user_id || '—'}</td>
+                <td>${log.client_id || '—'}</td>
+                <td style="font-family: 'SF Mono', monospace; font-size: 12px;">${escapeHtml(log.ip_address || '—')}</td>
+                <td>${log.success ? '<span class="admin-badge success">OK</span>' : '<span class="admin-badge error">Échec</span>'}</td>
+                <td style="font-size: 12px; color: var(--text-muted);">${formatDate(log.created_at)}</td>
+            </tr>
+        `).join('');
+    }
+
+    // ============================================================
+    // PAGINATION
+    // ============================================================
+    function renderPagination(type, data) {
+        const container = document.getElementById(type + '-pagination');
+        const info = document.getElementById(type + '-pagination-info');
+        const controls = document.getElementById(type + '-pagination-controls');
+
+        if (!container || !data || data.pages <= 1) {
+            if (container) container.style.display = 'none';
+            return;
+        }
+
+        container.style.display = 'flex';
+
+        const start = (data.page - 1) * data.per_page + 1;
+        const end = Math.min(data.page * data.per_page, data.total);
+        info.textContent = `${start}–${end} sur ${data.total}`;
+
+        let html = '';
+        html += `<button type="button" class="pagination-btn" ${!data.has_prev ? 'disabled' : ''} onclick="load${capitalize(type)}(${data.page - 1})">‹</button>`;
+
+        const startPage = Math.max(1, data.page - 2);
+        const endPage = Math.min(data.pages, data.page + 2);
+
+        if (startPage > 1) {
+            html += `<button type="button" class="pagination-btn" onclick="load${capitalize(type)}(1)">1</button>`;
+            if (startPage > 2) html += `<span style="padding: 0 4px; color: var(--text-muted);">…</span>`;
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+            html += `<button type="button" class="pagination-btn ${i === data.page ? 'active' : ''}" onclick="load${capitalize(type)}(${i})">${i}</button>`;
+        }
+
+        if (endPage < data.pages) {
+            if (endPage < data.pages - 1) html += `<span style="padding: 0 4px; color: var(--text-muted);">…</span>`;
+            html += `<button type="button" class="pagination-btn" onclick="load${capitalize(type)}(${data.pages})">${data.pages}</button>`;
+        }
+
+        html += `<button type="button" class="pagination-btn" ${!data.has_next ? 'disabled' : ''} onclick="load${capitalize(type)}(${data.page + 1})">›</button>`;
+
+        controls.innerHTML = html;
+    }
+
+    // ============================================================
+    // ACTIONS
+    // ============================================================
+    function viewUser(userId) {
+        showToast('Détails utilisateur — à venir', 'info');
+    }
+
+    function deleteUser(userId) {
+        if (!confirm('⚠️ SUPPRIMER DÉFINITIVEMENT cet utilisateur ?')) return;
+        const form = document.getElementById('action-form');
+        form.action = `/admin/users/${userId}/delete`;
+        form.method = 'POST';
+        form.submit();
+    }
+
+    function rotateClientSecret(clientId) {
+        if (!confirm('⚠️ Régénérer le client_secret ? L\'ancien secret ne fonctionnera plus.')) return;
+
+        fetch(`/admin/clients/${clientId}/rotate`, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.secret) showSecretModal(data.secret);
+            else if (data.error) showToast(data.error, 'error');
+        })
+        .catch(err => {
+            console.error(err);
+            showToast('Erreur lors de la rotation', 'error');
+        });
+    }
+
+    function deleteClient(clientId) {
+        if (!confirm('⚠️ SUPPRIMER DÉFINITIVEMENT ce client OAuth ?')) return;
+        const form = document.getElementById('action-form');
+        form.action = `/admin/clients/${clientId}/delete`;
+        form.method = 'POST';
+        form.submit();
+    }
+
+    function showSecretModal(secret) {
+        ADMIN_STATE.pendingSecret = secret;
+        document.getElementById('secret-value-display').textContent = secret;
+        openModal('modal-secret-display');
+    }
+
+    function copySecret() {
+        const secret = ADMIN_STATE.pendingSecret;
+        if (!secret) return;
+        navigator.clipboard.writeText(secret).then(() => {
+            showToast('Secret copié', 'success');
+        }).catch(() => {
+            showToast('Impossible de copier', 'error');
+        });
+    }
+
+    function loadAdmins() {
+        const admins = {{ admins | tojson if admins else '[]' }};
+        renderAdminsTable(admins);
+    }
+
+    function renderAdminsTable(admins) {
+        const tbody = document.getElementById('admins-table-body');
+        if (!tbody) return;
+
+        if (!admins || admins.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 32px; color: var(--text-muted);">Aucun administrateur</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = admins.map(admin => `
+            <tr>
+                <td>${escapeHtml(admin.email || '—')}</td>
+                <td>${escapeHtml(admin.display_name || '—')}</td>
+                <td><span class="admin-badge ${admin.role === 'super_admin' ? 'error' : 'info'}">${admin.role}</span></td>
+                <td style="font-size: 12px; color: var(--text-muted);">${formatDate(admin.granted_at)}</td>
+                <td>
+                    <div class="cell-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="revokeAdmin(${admin.user_id})" title="Révoquer" style="color: var(--error);">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                <path d="M18 6 6 18"/>
+                                <path d="m6 6 12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function revokeAdmin(userId) {
+        if (!confirm('Révoquer le rôle admin de cet utilisateur ?')) return;
+        const form = document.getElementById('action-form');
+        form.action = '/admin/admins/revoke';
+        form.method = 'POST';
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'user_id';
+        input.value = userId;
+        form.appendChild(input);
+        form.submit();
+    }
+
+    // ============================================================
+    // CHARTS
+    // ============================================================
+    function initDashboardChart() {
+        const ctx = document.getElementById('chart-activity');
+        if (!ctx) return;
+
+        const auditStats = {{ audit_stats | tojson if audit_stats else '{}' }};
+        const daily = auditStats.by_day || [];
+
+        const labels = daily.map(d => d.date).reverse();
+        const counts = daily.map(d => d.count).reverse();
+
+        if (ADMIN_STATE.charts.activity) ADMIN_STATE.charts.activity.destroy();
+
+        ADMIN_STATE.charts.activity = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Événements',
+                    data: counts,
+                    borderColor: '#8AB4F8',
+                    backgroundColor: 'rgba(138, 180, 248, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#8AB4F8',
+                    pointBorderColor: '#000',
+                    pointRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0, color: '#9AA0A6' },
+                        grid: { color: 'rgba(60, 60, 60, 0.5)' },
+                    },
+                    x: {
+                        ticks: { color: '#9AA0A6' },
+                        grid: { color: 'rgba(60, 60, 60, 0.3)' },
+                    }
+                }
+            }
+        });
+    }
+
+    // ============================================================
+    // DEBOUNCE
+    // ============================================================
+    let searchTimeout;
+    function debounceSearchUsers() { clearTimeout(searchTimeout); searchTimeout = setTimeout(() => loadUsers(1), 400); }
+    function debounceSearchClients() { clearTimeout(searchTimeout); searchTimeout = setTimeout(() => loadClients(1), 400); }
+    function debounceSearchAudit() { clearTimeout(searchTimeout); searchTimeout = setTimeout(() => loadAudit(1), 400); }
+</script>
+
+</body>
+</html>

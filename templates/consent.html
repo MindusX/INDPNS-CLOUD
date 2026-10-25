@@ -1,0 +1,551 @@
+{% extends "base.html" %}
+
+{# ================================================================ #}
+{# META                                                              #}
+{# ================================================================ #}
+{% block title %}{{ client.name }} souhaite accéder à votre compte — Indpns Auth{% endblock %}
+
+{% block meta_description %}Autorisez {{ client.name }} à accéder à votre compte Indpns.{% endblock %}
+
+{% block meta_robots %}noindex, nofollow{% endblock %}
+
+{# ================================================================ #}
+{# CSS SPÉCIFIQUE                                                    #}
+{# ================================================================ #}
+{% block head %}
+<style>
+    .consent-card {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+        background-color: var(--color-surface);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        padding: 2.5rem 2rem;
+    }
+
+    /* ========================================================== */
+    /* LOGO DOUBLE (Indpns + Client)                              */
+    /* ========================================================== */
+    .consent-logos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .consent-logo {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.25rem;
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0;
+    }
+
+    .consent-logo.indpns {
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+        color: white;
+    }
+
+    .consent-logo.client {
+        background-color: var(--color-surface);
+        border: 2px solid var(--color-border);
+        color: var(--color-text);
+        overflow: hidden;
+    }
+
+    .consent-logo.client img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .consent-arrow {
+        color: var(--color-text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .consent-arrow svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    /* ========================================================== */
+    /* TITRE & DESCRIPTION                                        #}
+    /* ========================================================== */
+    .consent-title {
+        font-size: 1.375rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+    }
+
+    .consent-title .client-name {
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    .consent-subtitle {
+        font-size: 0.9375rem;
+        color: var(--color-text-muted);
+        text-align: center;
+        margin-bottom: 1.75rem;
+        line-height: 1.5;
+    }
+
+    /* ========================================================== */
+    /* USER INFO BOX                                              #}
+    /* ========================================================== */
+    .consent-user-box {
+        background-color: #F9FAFB;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 0.875rem 1rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .consent-user-avatar {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .consent-user-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .consent-user-name {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: var(--color-text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .consent-user-email {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .consent-change-account {
+        font-size: 0.75rem;
+        color: var(--color-primary);
+        text-decoration: none;
+        font-weight: 500;
+        white-space: nowrap;
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-sm);
+        transition: background-color var(--transition-fast);
+    }
+
+    .consent-change-account:hover {
+        background-color: #DBEAFE;
+        text-decoration: underline;
+    }
+
+    /* ========================================================== */
+    /* SCOPES SECTION                                             #}
+    /* ========================================================== */
+    .consent-section-title {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.875rem;
+    }
+
+    .scopes-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .scope-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.875rem;
+        padding: 0.875rem;
+        background-color: #F9FAFB;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        transition: border-color var(--transition-fast);
+    }
+
+    .scope-item:hover {
+        border-color: var(--color-border-dark);
+    }
+
+    .scope-icon {
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+        color: var(--color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .scope-icon svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .scope-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .scope-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-text);
+        margin-bottom: 0.125rem;
+    }
+
+    .scope-desc {
+        font-size: 0.8125rem;
+        color: var(--color-text-muted);
+        line-height: 1.5;
+    }
+
+    /* ========================================================== */
+    /* LEGAL NOTICE                                               #}
+    /* ========================================================== */
+    .consent-legal {
+        background-color: #EFF6FF;
+        border: 1px solid #DBEAFE;
+        border-radius: var(--radius-md);
+        padding: 0.75rem 0.875rem;
+        font-size: 0.75rem;
+        color: #1E40AF;
+        line-height: 1.5;
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+
+    .consent-legal svg {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+    }
+
+    /* ========================================================== */
+    /* ACTIONS                                                    #}
+    /* ========================================================== */
+    .consent-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .consent-actions .btn {
+        flex: 1;
+    }
+
+    @media (max-width: 480px) {
+        .consent-card {
+            padding: 2rem 1.25rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .consent-logos {
+            gap: 0.75rem;
+        }
+
+        .consent-logo {
+            width: 3rem;
+            height: 3rem;
+            font-size: 1rem;
+        }
+
+        .consent-title {
+            font-size: 1.125rem;
+        }
+
+        .consent-actions {
+            flex-direction: column-reverse;
+        }
+    }
+</style>
+{% endblock %}
+
+{# ================================================================ #}
+{# HEADER — simplifié (pas de nav)                                   #}
+{# ================================================================ #}
+{% block header %}
+<header class="site-header">
+    <div class="site-header-inner">
+        <a href="/" class="site-logo" aria-label="Indpns Auth — Accueil">
+            <span class="site-logo-mark" aria-hidden="true">In</span>
+            <span>Indpns <span class="text-primary">Auth</span></span>
+        </a>
+    </div>
+</header>
+{% endblock %}
+
+{# ================================================================ #}
+{# CONTENU PRINCIPAL                                                 #}
+{# ================================================================ #}
+{% block content %}
+
+<div class="auth-layout">
+    <div class="consent-card animate-slide-up">
+
+        <!-- ========================================================= -->
+        <!-- LOGO DOUBLE (Indpns → Client)                              -->
+        <!-- ========================================================= -->
+        <div class="consent-logos">
+            <div class="consent-logo indpns" aria-label="Indpns Auth">
+                In
+            </div>
+
+            <div class="consent-arrow" aria-hidden="true">
+                <i data-lucide="arrow-right"></i>
+            </div>
+
+            <div class="consent-logo client" aria-label="{{ client.name }}">
+                {% if client.logo_url %}
+                    <img src="{{ client.logo_url }}" alt="{{ client.name }}">
+                {% else %}
+                    {{ client.name[0] | upper }}
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TITRE                                                      -->
+        <!-- ========================================================= -->
+        <h1 class="consent-title">
+            <span class="client-name">{{ client.name }}</span><br>
+            souhaite accéder à votre compte
+        </h1>
+
+        {% if client.description %}
+            <p class="consent-subtitle">{{ client.description }}</p>
+        {% else %}
+            <p class="consent-subtitle">
+                Vérifiez les informations ci-dessous avant d'autoriser l'accès.
+            </p>
+        {% endif %}
+
+        <!-- ========================================================= -->
+        <!-- USER INFO + CHANGER DE COMPTE                              -->
+        <!-- ========================================================= -->
+        <div class="consent-user-box">
+            <div class="consent-user-avatar" aria-hidden="true">
+                {{ (user.display_name or user.primary_email)[0] | upper }}
+            </div>
+            <div class="consent-user-details">
+                <div class="consent-user-name">
+                    {{ user.display_name or user.primary_email }}
+                </div>
+                <div class="consent-user-email">{{ user.primary_email }}</div>
+            </div>
+            <a href="/logout?next=/signin" class="consent-change-account">
+                Changer
+            </a>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SCOPES DEMANDÉS                                            -->
+        <!-- ========================================================= -->
+        <div class="consent-section-title">
+            {{ client.name }} pourra :
+        </div>
+
+        <div class="scopes-list">
+            {% for scope in scopes %}
+                <div class="scope-item">
+                    <div class="scope-icon" aria-hidden="true">
+                        {% if scope.scope == 'openid' %}
+                            <i data-lucide="user-check"></i>
+                        {% elif scope.scope == 'profile' %}
+                            <i data-lucide="user"></i>
+                        {% elif scope.scope == 'email' %}
+                            <i data-lucide="mail"></i>
+                        {% elif scope.scope == 'profile.full' %}
+                            <i data-lucide="id-card"></i>
+                        {% elif scope.scope == 'offline_access' %}
+                            <i data-lucide="refresh-cw"></i>
+                        {% else %}
+                            <i data-lucide="key-round"></i>
+                        {% endif %}
+                    </div>
+                    <div class="scope-content">
+                        <div class="scope-name">
+                            {% if scope.scope == 'openid' %}
+                                Vérifier votre identité
+                            {% elif scope.scope == 'profile' %}
+                                Accéder à votre profil
+                            {% elif scope.scope == 'email' %}
+                                Accéder à votre adresse email
+                            {% elif scope.scope == 'profile.full' %}
+                                Accéder à votre profil complet
+                            {% elif scope.scope == 'offline_access' %}
+                                Rester connecté en arrière-plan
+                            {% else %}
+                                {{ scope.scope }}
+                            {% endif %}
+                        </div>
+                        <div class="scope-desc">
+                            {{ scope.description }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MENTION LÉGALE                                             -->
+        <!-- ========================================================= -->
+        <div class="consent-legal">
+            <i data-lucide="shield-check"></i>
+            <span>
+                Vous pourrez révoquer cet accès à tout moment depuis
+                <a href="/applications" class="link" style="text-decoration: underline; color: inherit;">vos applications autorisées</a>.
+            </span>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- FORMULAIRE — ACTIONS                                       -->
+        <!-- ========================================================= -->
+        <form method="POST" action="/consent" class="consent-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token is defined else '' }}">
+            <input type="hidden" name="client_id" value="{{ client.client_id }}">
+            <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+            <input type="hidden" name="scope" value="{{ scopes | map(attribute='scope') | join(' ') }}">
+            <input type="hidden" name="state" value="{{ state or '' }}">
+            <input type="hidden" name="code_challenge" value="{{ code_challenge or '' }}">
+            <input type="hidden" name="code_challenge_method" value="{{ code_challenge_method or 'S256' }}">
+
+            <div class="consent-actions">
+                <button type="submit" name="decision" value="deny" class="btn btn-secondary btn-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span>Refuser</span>
+                </button>
+
+                <button type="submit" name="decision" value="allow" class="btn btn-primary btn-lg">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    <span>Autoriser</span>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{# ================================================================ #}
+{# SCRIPTS SPÉCIFIQUES                                               #}
+{# ================================================================ #}
+{% block scripts %}
+<script>
+    // ==========================================================
+    // INITIALISATION LUCIDE ICONS
+    // ==========================================================
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+
+    // ==========================================================
+    // GESTION DU BOUTON "AUTORISER" (loading)
+    // ==========================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.consent-form');
+        if (!form) return;
+
+        form.addEventListener('submit', function(e) {
+            const submitter = e.submitter || document.activeElement;
+
+            // ⭐ FIX : un bouton désactivé n'est PAS envoyé avec le formulaire.
+            // On copie donc la décision dans un champ caché AVANT toute
+            // désactivation, sinon le serveur ne reçoit pas `decision`
+            // et réaffiche /consent en boucle.
+            if (submitter && submitter.name === 'decision') {
+                let hidden = form.querySelector('input[type="hidden"][name="decision"]');
+                if (!hidden) {
+                    hidden = document.createElement('input');
+                    hidden.type = 'hidden';
+                    hidden.name = 'decision';
+                    form.appendChild(hidden);
+                }
+                hidden.value = submitter.value;
+            }
+
+            if (submitter && submitter.value === 'allow') {
+                // Désactivation différée : le navigateur lit le formulaire
+                // avant l'exécution de ce timeout.
+                const originalHTML = submitter.innerHTML;
+                setTimeout(() => {
+                    submitter.disabled = true;
+                    submitter.innerHTML = '<span class="spinner"></span> <span>Autorisation...</span>';
+                }, 0);
+
+                // Restaure après 10s au cas où
+                setTimeout(() => {
+                    if (submitter.disabled) {
+                        submitter.disabled = false;
+                        submitter.innerHTML = originalHTML;
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    }
+                }, 10000);
+            }
+        });
+    });
+
+    // ==========================================================
+    // RACCOURCIS CLAVIER (accessibilité)
+    // ==========================================================
+    document.addEventListener('keydown', function(e) {
+        // Échap = Refuser
+        if (e.key === 'Escape') {
+            const denyBtn = document.querySelector('button[value="deny"]');
+            if (denyBtn) {
+                denyBtn.click();
+            }
+        }
+        // Entrée = Autoriser (uniquement si pas focus dans un input)
+        if (e.key === 'Enter' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+            const allowBtn = document.querySelector('button[value="allow"]');
+            if (allowBtn && !allowBtn.disabled) {
+                e.preventDefault();
+                allowBtn.click();
+            }
+        }
+    });
+</script>
+{% endblock %}

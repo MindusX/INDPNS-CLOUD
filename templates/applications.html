@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
+    <title>Applications autorisées · Indpns Auth</title>
+    <meta name="description" content="Gérez les applications ayant accès à votre compte Indpns.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        /* ============================================================
+           VARIABLES — THÈME NOIR INDPNS
+        ============================================================ */
+        :root {
+            --bg: #000000;
+            --bg-card: #000000;
+            --surface: #0A0A0A;
+            --surface-hover: #141414;
+            --border: #3C3C3C;
+            --border-focus: #8AB4F8;
+            --border-hover: #5F6368;
+            --text: #E8EAED;
+            --text-secondary: #9AA0A6;
+            --text-muted: #5F6368;
+            --blue: #8AB4F8;
+            --blue-hover: #A5C7FA;
+            --blue-dark: #669DF6;
+            --error: #F28B82;
+            --error-bg: rgba(242, 139, 130, 0.1);
+            --warning: #FDD663;
+            --success: #81C995;
+            --success-bg: rgba(129, 201, 149, 0.1);
+            --radius: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           TOP BAR
+        ============================================================ */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .top-bar-brand img {
+            height: 32px;
+            width: auto;
+        }
+
+        .top-bar-brand-text {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .top-bar-brand-text .brand {
+            color: var(--blue);
+            font-weight: 400;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-bar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .top-bar-user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .top-bar-user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .top-bar-user-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .top-bar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .top-bar-btn:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .top-bar-btn.logout:hover {
+            color: var(--error);
+            border-color: rgba(242, 139, 130, 0.5);
+        }
+
+        /* ============================================================
+           LAYOUT PRINCIPAL
+        ============================================================ */
+        .account-layout {
+            display: flex;
+            min-height: calc(100vh - 65px);
+        }
+
+        /* SIDEBAR */
+        .account-sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--bg);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            transition: transform 0.25s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .account-sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 8px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .account-sidebar-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .account-sidebar-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .account-sidebar-user {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .account-sidebar-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .account-sidebar-email {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .account-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .account-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .account-nav-item:hover {
+            background: var(--surface-hover);
+            color: var(--text);
+        }
+
+        .account-nav-item.active {
+            background: rgba(138, 180, 248, 0.1);
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .account-nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .account-nav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 0;
+        }
+
+        /* CONTENU PRINCIPAL */
+        .account-main {
+            flex: 1;
+            padding: 32px 40px 60px;
+            min-width: 0;
+            max-width: 900px;
+        }
+
+        .account-main-header {
+            margin-bottom: 32px;
+        }
+
+        .account-main-title {
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .account-main-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           APPLICATIONS LIST
+        ============================================================ */
+        .apps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .app-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.15s ease;
+        }
+
+        .app-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .app-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--blue);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .app-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .app-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .app-header {
+            margin-bottom: 12px;
+        }
+
+        .app-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .app-description {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .app-scopes-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .app-scopes-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .app-scope-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: rgba(138, 180, 248, 0.1);
+            border: 1px solid rgba(138, 180, 248, 0.25);
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--blue);
+        }
+
+        .app-scope-chip svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .app-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .app-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .app-meta-item svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
+        .app-actions {
+            flex-shrink: 0;
+        }
+
+        .btn-revoke {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .btn-revoke:hover {
+            color: var(--error);
+            border-color: rgba(242, 139, 130, 0.5);
+            background: var(--error-bg);
+        }
+
+        .btn-revoke.confirming {
+            background: var(--error);
+            color: #000000;
+            border-color: var(--error);
+        }
+
+        .btn-revoke.confirming:hover {
+            background: #E57373;
+            border-color: #E57373;
+            color: #000000;
+        }
+
+        .btn-revoke svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ============================================================
+           EMPTY STATE
+        ============================================================ */
+        .empty-state {
+            background: var(--bg);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .empty-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .empty-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto 24px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            background: var(--blue);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+        }
+
+        /* ============================================================
+           INFO BOX
+        ============================================================ */
+        .info-box {
+            background: rgba(138, 180, 248, 0.08);
+            border: 1px solid rgba(138, 180, 248, 0.25);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 13px;
+            color: var(--blue);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            line-height: 1.5;
+            margin-top: 16px;
+        }
+
+        .info-box svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ============================================================
+           FLASH MESSAGE
+        ============================================================ */
+        .flash-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .flash-message.success {
+            background: var(--success-bg);
+            border: 1px solid rgba(129, 201, 149, 0.3);
+            color: var(--success);
+        }
+
+        .flash-message.error {
+            background: var(--error-bg);
+            border: 1px solid rgba(242, 139, 130, 0.3);
+            color: var(--error);
+        }
+
+        .flash-message svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ============================================================
+           MOBILE
+        ============================================================ */
+        .account-sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 16px;
+            z-index: 50;
+            background: var(--blue);
+            color: #000000;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .account-sidebar-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .account-layout {
+                position: relative;
+            }
+
+            .account-sidebar {
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                transform: translateX(-100%);
+                box-shadow: 4px 0 12px rgba(0, 0, 0, 0.5);
+                width: 280px;
+                background: var(--surface);
+            }
+
+            .account-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .account-sidebar-toggle {
+                display: flex;
+            }
+
+            .account-main {
+                padding: 80px 16px 40px;
+            }
+
+            .top-bar {
+                padding: 12px 16px;
+            }
+
+            .top-bar-user-name {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .app-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+
+            .app-actions {
+                border-top: 1px solid var(--border);
+                padding-top: 14px;
+            }
+
+            .btn-revoke {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .account-main-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ============================================================ -->
+<!-- TOP BAR                                                       -->
+<!-- ============================================================ -->
+<header class="top-bar">
+    <a href="/" class="top-bar-brand">
+        <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
+        <span class="top-bar-brand-text">
+            Indpns <span class="brand">Auth</span>
+        </span>
+    </a>
+
+    <div class="top-bar-actions">
+        <div class="top-bar-user">
+            <div class="top-bar-user-avatar">
+                {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" alt="{{ user.display_name }}">
+                {% else %}
+                    {{ (user.display_name or user.primary_email)[0] | upper }}
+                {% endif %}
+            </div>
+            <span class="top-bar-user-name">{{ user.display_name or user.primary_email }}</span>
+        </div>
+
+        <a href="/logout" class="top-bar-btn logout" aria-label="Déconnexion">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" x2="9" y1="12" y2="12"/>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- LAYOUT                                                        -->
+<!-- ============================================================ -->
+<div class="account-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="account-sidebar" id="account-sidebar">
+        <div class="account-sidebar-header">
+            <div class="account-sidebar-avatar">
+                {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" alt="{{ user.display_name }}">
+                {% else %}
+                    {{ (user.display_name or user.primary_email)[0] | upper }}
+                {% endif %}
+            </div>
+            <div class="account-sidebar-user">
+                <div class="account-sidebar-name">
+                    {{ user.display_name or user.primary_email }}
+                </div>
+                <div class="account-sidebar-email">{{ user.primary_email }}</div>
+            </div>
+        </div>
+
+        <nav class="account-nav" aria-label="Navigation compte">
+            <a href="/profile" class="account-nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profil</span>
+            </a>
+            <a href="/security" class="account-nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                </svg>
+                <span>Sécurité</span>
+            </a>
+            <a href="/sessions" class="account-nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                    <path d="M12 18h.01"/>
+                </svg>
+                <span>Sessions</span>
+            </a>
+            <a href="/applications" class="account-nav-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="7" height="7" x="3" y="3" rx="1"/>
+                    <rect width="7" height="7" x="14" y="3" rx="1"/>
+                    <rect width="7" height="7" x="14" y="14" rx="1"/>
+                    <rect width="7" height="7" x="3" y="14" rx="1"/>
+                </svg>
+                <span>Applications</span>
+            </a>
+
+            <div class="account-nav-divider"></div>
+
+            <a href="/" class="account-nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Accueil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <button
+        class="account-sidebar-toggle"
+        onclick="toggleAccountSidebar()"
+        aria-label="Ouvrir le menu"
+        type="button"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+    </button>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="account-main">
+
+        <!-- Header -->
+        <div class="account-main-header">
+            <h1 class="account-main-title">Applications autorisées</h1>
+            <p class="account-main-subtitle">
+                {% if consents %}
+                    {{ consents | length }} application{{ 's' if consents | length > 1 else '' }}
+                    {{ 'ont' if consents | length > 1 else 'a' }} accès à votre compte Indpns.
+                {% else %}
+                    Gérez les applications qui ont accès à votre compte Indpns.
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category if category in ['success', 'error'] else 'success' }}">
+                        {% if category == 'success' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        {% else %}
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" x2="12" y1="8" y2="12"/>
+                                <line x1="12" x2="12.01" y1="16" y2="16"/>
+                            </svg>
+                        {% endif %}
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- LISTE DES APPLICATIONS -->
+        {% if consents %}
+            <div class="apps-list">
+                {% for consent in consents %}
+                    <div class="app-card">
+
+                        <!-- Logo -->
+                        <div class="app-logo" aria-hidden="true">
+                            {% if consent.client and consent.client.logo_url %}
+                                <img src="{{ consent.client.logo_url }}" alt="{{ consent.client.name }}">
+                            {% else %}
+                                {{ consent.client.name[0] | upper if consent.client else '?' }}
+                            {% endif %}
+                        </div>
+
+                        <!-- Contenu -->
+                        <div class="app-content">
+                            <div class="app-header">
+                                <div class="app-name">
+                                    {{ consent.client.name if consent.client else 'Application inconnue' }}
+                                </div>
+                                {% if consent.client and consent.client.description %}
+                                    <div class="app-description">
+                                        {{ consent.client.description }}
+                                    </div>
+                                {% elif consent.client and consent.client.homepage_url %}
+                                    <div class="app-description">
+                                        {{ consent.client.homepage_url }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Scopes -->
+                            {% if consent.scopes_with_desc %}
+                                <div class="app-scopes-label">Autorisations accordées</div>
+                                <div class="app-scopes-list">
+                                    {% for scope in consent.scopes_with_desc %}
+                                        <span class="app-scope-chip">
+                                            {% if scope.scope == 'openid' %}
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                                <span>Identité</span>
+                                            {% elif scope.scope == 'profile' %}
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.168 18.849A4 4 0 0 1 10 16h4a4 4 0 0 1 3.834 2.855"/></svg>
+                                                <span>Profil</span>
+                                            {% elif scope.scope == 'email' %}
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                                <span>Email</span>
+                                            {% elif scope.scope == 'profile.full' %}
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                                <span>Profil complet</span>
+                                            {% elif scope.scope == 'offline_access' %}
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                                <span>Accès hors ligne</span>
+                                            {% else %}
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><circle cx="15.5" cy="7.5" r="5.5"/></svg>
+                                                <span>{{ scope.scope }}</span>
+                                            {% endif %}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <!-- Meta -->
+                            <div class="app-meta">
+                                {% if consent.granted_at %}
+                                    <span class="app-meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                                            <line x1="16" x2="16" y1="2" y2="6"/>
+                                            <line x1="8" x2="8" y1="2" y2="6"/>
+                                            <line x1="3" x2="21" y1="10" y2="10"/>
+                                        </svg>
+                                        <span>Autorisé le {{ consent.granted_at[:10] }}</span>
+                                    </span>
+                                {% endif %}
+
+                                {% if consent.last_used_at %}
+                                    <span class="app-meta-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>Utilisé le {{ consent.last_used_at[:10] }}</span>
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="app-actions">
+                            <button
+                                type="button"
+                                class="btn-revoke"
+                                onclick="confirmRevoke(this, {{ consent.id }})"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 6 6 18"/>
+                                    <path d="m6 6 12 12"/>
+                                </svg>
+                                <span>Révoquer l'accès</span>
+                            </button>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- Empty state -->
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="7" height="7" x="3" y="3" rx="1"/>
+                        <rect width="7" height="7" x="14" y="3" rx="1"/>
+                        <rect width="7" height="7" x="14" y="14" rx="1"/>
+                        <rect width="7" height="7" x="3" y="14" rx="1"/>
+                    </svg>
+                </div>
+                <div class="empty-title">Aucune application autorisée</div>
+                <div class="empty-desc">
+                    Lorsque vous vous connectez à un produit Mindus avec
+                    votre compte Indpns, il apparaîtra ici.
+                </div>
+                <a href="/" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>Découvrir les produits</span>
+                </a>
+            </div>
+        {% endif %}
+
+        <!-- INFO BOX -->
+        <div class="info-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+            </svg>
+            <span>
+                Révoquer un accès empêche l'application d'accéder à vos données.
+                Vous pourrez le réautoriser à tout moment en vous reconnectant
+                à cette application.
+            </span>
+        </div>
+
+    </main>
+</div>
+
+<!-- FORMULAIRE CACHÉ POUR LA RÉVOCATION -->
+<form method="POST" id="revoke-form" style="display: none;"></form>
+
+<script>
+    // ============================================================
+    // INIT LUCIDE
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    // ============================================================
+    // TOGGLE SIDEBAR MOBILE
+    // ============================================================
+    function toggleAccountSidebar() {
+        const sidebar = document.getElementById('account-sidebar');
+        if (sidebar) sidebar.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+        const sidebar = document.getElementById('account-sidebar');
+        const toggle = document.querySelector('.account-sidebar-toggle');
+        if (!sidebar || !sidebar.classList.contains('open')) return;
+        if (sidebar.contains(e.target)) return;
+        if (toggle && toggle.contains(e.target)) return;
+        sidebar.classList.remove('open');
+    });
+
+    // ============================================================
+    // RÉVOCATION 2-CLICKS
+    // ============================================================
+    function confirmRevoke(button, consentId) {
+        if (button.classList.contains('confirming')) {
+            const form = document.getElementById('revoke-form');
+            form.action = `/applications/${consentId}`;
+            form.method = 'POST';
+            form.submit();
+            return;
+        }
+
+        const originalHTML = button.innerHTML;
+
+        button.classList.add('confirming');
+        button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Confirmer ?</span>';
+
+        setTimeout(() => {
+            button.classList.remove('confirming');
+            button.innerHTML = originalHTML;
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
