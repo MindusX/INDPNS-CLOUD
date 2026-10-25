@@ -1,0 +1,419 @@
+{# =============================================================================
+   profile.html — TABLEAU DE BORD DU COMPTE (style « Mon compte Google »)
+   Les formulaires ne sont PAS affichés : ils s'ouvrent dans une fenêtre quand
+   l'utilisateur clique sur « Modifier le profil » (ou ouvre /profile#edit).
+   Données fournies par routes_account.profile_page().
+   ============================================================================= #}
+{% extends "app_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Mon compte · Indpns Auth{% endblock %}
+{% block meta_description %}Tableau de bord de votre compte Indpns : sécurité, appareils, applications et activité.{% endblock %}
+
+{% block head %}
+<style>
+    /* ---------- Boutons ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; font-family: inherit; font-size: 14px; font-weight: 500; border-radius: var(--radius-md); border: 1px solid var(--border); background: transparent; color: var(--text); text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .1s ease; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #000; font-weight: 600; }
+    .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+
+    /* ---------- Messages flash ---------- */
+    .flash-message { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 14px; margin-bottom: 20px; border: 1px solid var(--border); }
+    .flash-message svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .flash-message.success { background: var(--success-bg); border-color: rgba(129,201,149,.35); color: var(--success); }
+    .flash-message.error { background: var(--error-bg); border-color: rgba(242,139,130,.35); color: var(--error); }
+
+    /* ---------- Carte générique ---------- */
+    .dash-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 20px; overflow: hidden; }
+    .dash-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px 0; }
+    .dash-card-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .dash-card-title svg { width: 18px; height: 18px; color: var(--blue); }
+    .dash-card-link { font-size: 13px; color: var(--blue); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .dash-card-link:hover { text-decoration: underline; }
+    .dash-card-body { padding: 16px 22px 20px; }
+
+    /* ---------- En-tête de bienvenue ---------- */
+    .hero { display: flex; align-items: center; gap: 22px; padding: 26px; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, rgba(138,180,248,.12) 0%, rgba(0,0,0,0) 60%), var(--surface); }
+    .hero-avatar-wrap { position: relative; flex-shrink: 0; }
+    .hero-avatar { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #000; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; overflow: hidden; box-shadow: 0 6px 28px rgba(138,180,248,.25); }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-cam { position: absolute; right: -2px; bottom: -2px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--surface); background: var(--surface-hover); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .15s ease, color .15s ease; padding: 0; }
+    .hero-cam:hover { background: var(--blue); color: #000; }
+    .hero-cam svg { width: 16px; height: 16px; }
+    .hero-body { min-width: 0; flex: 1; }
+    .hero-hello { font-size: 28px; font-weight: 500; letter-spacing: -.4px; line-height: 1.2; overflow-wrap: anywhere; }
+    .hero-email { font-size: 14px; color: var(--text-secondary); margin: 4px 0 12px; overflow-wrap: anywhere; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); color: var(--text-secondary); }
+    .pill svg { width: 13px; height: 13px; }
+    .pill.ok { color: var(--success); background: var(--success-bg); border-color: rgba(129,201,149,.3); }
+    .pill.warn { color: var(--warning); background: rgba(253,214,99,.1); border-color: rgba(253,214,99,.3); }
+    .pill.info { color: var(--blue); background: rgba(138,180,248,.1); border-color: rgba(138,180,248,.3); }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- Bilan de sécurité ---------- */
+    .sec-grid { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
+    .ring { position: relative; width: 140px; height: 140px; margin: 0 auto; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring .track { stroke: var(--surface-hover); }
+    .ring .bar { stroke-linecap: round; transition: stroke-dasharray .8s ease; }
+    .ring.ok .bar { stroke: var(--success); } .ring.warn .bar { stroke: var(--warning); } .ring.bad .bar { stroke: var(--error); }
+    .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-score { font-size: 32px; font-weight: 600; line-height: 1; }
+    .ring-level { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .checks { list-style: none; display: flex; flex-direction: column; }
+    .check { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .check:last-child { border-bottom: none; }
+    .check-ico { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .check-ico svg { width: 16px; height: 16px; }
+    .check.ok .check-ico { background: var(--success-bg); color: var(--success); }
+    .check.bad .check-ico { background: rgba(253,214,99,.12); color: var(--warning); }
+    .check-text { flex: 1; min-width: 0; }
+    .check-title { font-size: 14px; font-weight: 500; }
+    .check-detail { font-size: 12.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .check .btn { padding: 6px 12px; font-size: 13px; }
+
+    /* ---------- Statistiques cliquables ---------- */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-tile { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+    .stat-tile:hover { border-color: var(--blue); background: var(--surface-hover); transform: translateY(-2px); }
+    .stat-tile svg { width: 20px; height: 20px; color: var(--text-muted); }
+    .stat-tile:hover svg { color: var(--blue); }
+    .stat-num { font-size: 30px; font-weight: 600; color: var(--blue); line-height: 1.1; }
+    .stat-name { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+
+    /* ---------- Actions rapides ---------- */
+    .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .quick a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: border-color .15s ease, background .15s ease; }
+    .quick a:hover { border-color: var(--blue); background: var(--surface-hover); }
+    .quick .q-ico { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(138,180,248,.1); color: var(--blue); }
+    .quick .q-ico svg { width: 19px; height: 19px; }
+    .quick a.admin .q-ico { background: rgba(253,214,99,.12); color: var(--warning); }
+
+    /* ---------- Deux colonnes ---------- */
+    .dash-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .dash-2 > .dash-card { margin-bottom: 20px; }
+
+    /* ---------- Listes (activité / applications) ---------- */
+    .rows { list-style: none; }
+    .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row-ico { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-hover); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; font-weight: 700; font-size: 14px; }
+    .row-ico svg { width: 17px; height: 17px; }
+    .row-ico img { width: 100%; height: 100%; object-fit: cover; }
+    .row-ico.bad { background: var(--error-bg); color: var(--error); }
+    .row-text { flex: 1; min-width: 0; }
+    .row-title { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+    .row-sub { font-size: 12.5px; color: var(--text-muted); overflow-wrap: anywhere; }
+    .row-time { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+    .empty { text-align: center; padding: 24px 8px; color: var(--text-secondary); font-size: 14px; }
+    .empty svg { width: 30px; height: 30px; color: var(--text-muted); margin-bottom: 8px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .chip { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-secondary); }
+
+    /* ---------- Compte en bref ---------- */
+    .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px 24px; }
+    .kv-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+    .kv-value { font-size: 14px; overflow-wrap: anywhere; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+
+    /* ---------- Fenêtre de modification ---------- */
+    .modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 520px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; animation: pageIn .22s ease both; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); z-index: 1; }
+    .modal-head h2 { font-size: 18px; font-weight: 600; }
+    .modal-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; }
+    .modal-x:hover { color: var(--text); background: var(--surface-hover); }
+    .modal-body { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px 22px; }
+    .m-avatar-row { display: flex; align-items: center; gap: 16px; }
+    .m-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #000; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; overflow: hidden; flex-shrink: 0; }
+    .m-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .field input, .field select { width: 100%; padding: 11px 14px; font-family: inherit; font-size: 15px; color: var(--text); background: #000; border: 1px solid var(--border); border-radius: var(--radius-md); outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+    .field input:focus, .field select:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(138,180,248,.15); }
+    .field input[disabled] { color: var(--text-muted); background: var(--surface); }
+    .field .hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+    .field .hint code { font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--text-secondary); }
+    .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+        .dash-2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 600px) {
+        .hero { flex-direction: column; align-items: flex-start; padding: 22px; gap: 16px; }
+        .hero-hello { font-size: 24px; }
+        .hero-actions { width: 100%; } .hero-actions .btn { flex: 1; }
+        .sec-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .dash-card-head { padding: 16px 18px 0; } .dash-card-body { padding: 14px 18px 18px; }
+        .check { flex-wrap: wrap; } .check .btn { margin-left: 42px; }
+        .field-row { grid-template-columns: minmax(0, 1fr); }
+        .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .quick a { padding: 14px; }
+        .modal { padding: 0; align-items: flex-end; }
+        .modal-box { max-width: none; border-radius: 20px 20px 0 0; max-height: 92vh; max-height: 92dvh; }
+        .modal-foot .btn { flex: 1; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% set initial = (user.display_name or user.primary_email)[0] | upper %}
+{% set circ = 2 * 3.14159 * 60 %}
+
+{# ---------- Messages ---------- #}
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash-message {{ 'error' if category in ['error', 'warning'] else 'success' }}" role="status">
+            {{ icon('alert' if category in ['error', 'warning'] else 'check-circle') }}<span>{{ message }}</span>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+{# ---------- 1. En-tête de bienvenue ---------- #}
+<section class="hero">
+    <div class="hero-avatar-wrap">
+        <div class="hero-avatar">{% if user.avatar_url %}<img src="{{ user.avatar_url }}" alt="Photo de profil" referrerpolicy="no-referrer">{% else %}{{ initial }}{% endif %}</div>
+        <button type="button" class="hero-cam" data-edit aria-label="Changer la photo de profil" title="Changer la photo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button>
+    </div>
+    <div class="hero-body">
+        <h1 class="hero-hello">Bonjour, {{ first_name or 'bienvenue' }}</h1>
+        <div class="hero-email">{{ user.primary_email }}</div>
+        <div class="hero-badges">
+            {% if user.email_verified %}<span class="pill ok">{{ icon('check-circle') }} Email vérifié</span>{% else %}<span class="pill warn">{{ icon('alert-triangle') }} Email non vérifié</span>{% endif %}
+            {% if is_admin %}<span class="pill warn">{{ icon('shield') }} Administrateur</span>{% endif %}
+            {% for i in identities %}<span class="pill info">{{ icon('link') }} {{ i.provider | capitalize }}</span>{% endfor %}
+        </div>
+        <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-edit>{{ icon('settings') }} Modifier le profil</button>
+            <a href="/security" class="btn">{{ icon('shield') }} Sécurité</a>
+        </div>
+    </div>
+</section>
+
+{# ---------- 2. Bilan de sécurité ---------- #}
+<section class="dash-card" aria-labelledby="sec-title">
+    <div class="dash-card-head">
+        <div class="dash-card-title" id="sec-title">{{ icon('shield-check') }} Bilan de sécurité</div>
+        <a href="/security" class="dash-card-link">Tout voir</a>
+    </div>
+    <div class="dash-card-body">
+        <div class="sec-grid">
+            <div class="ring {{ security.tone }}" role="img" aria-label="Score de sécurité : {{ security.score }} sur 100">
+                <svg viewBox="0 0 140 140"><circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="10"/><circle class="bar" cx="70" cy="70" r="60" fill="none" stroke-width="10" stroke-dasharray="{{ (circ * security.score / 100) | round(1) }} {{ circ | round(1) }}"/></svg>
+                <div class="ring-label"><span class="ring-score">{{ security.score }}%</span><span class="ring-level">{{ security.level }}</span></div>
+            </div>
+            <ul class="checks">
+                {% for c in security.checks %}
+                <li class="check {{ 'ok' if c.ok else 'bad' }}">
+                    <span class="check-ico">{{ icon('check' if c.ok else 'alert-triangle') }}</span>
+                    <div class="check-text"><div class="check-title">{{ c.label }}</div><div class="check-detail">{{ c.detail }}</div></div>
+                    {% if not c.ok and c.href %}<a class="btn" href="{{ c.href }}">{{ c.action }}</a>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+{# ---------- 3. Statistiques cliquables ---------- #}
+{% set ev = stats.events if (stats and stats.events is number) else ((stats.events | length) if (stats and stats.events) else 0) %}
+<div class="stat-grid">
+    <a class="stat-tile" href="/sessions">{{ icon('smartphone') }}<span class="stat-num">{{ session_count or 0 }}</span><span class="stat-name">Sessions actives</span></a>
+    <a class="stat-tile" href="/applications">{{ icon('app-window') }}<span class="stat-num">{{ consent_count or 0 }}</span><span class="stat-name">Applications</span></a>
+    <a class="stat-tile" href="/api-keys">{{ icon('key') }}<span class="stat-num">{{ api_key_count or 0 }}</span><span class="stat-name">Tokens API</span></a>
+    <a class="stat-tile" href="#activity">{{ icon('activity') }}<span class="stat-num">{{ ev }}</span><span class="stat-name">Événements (30 j)</span></a>
+</div>
+
+{# ---------- 4. Actions rapides ---------- #}
+<section class="dash-card">
+    <div class="dash-card-head"><div class="dash-card-title">{{ icon('zap') }} Actions rapides</div></div>
+    <div class="dash-card-body">
+        <div class="quick">
+            <a href="/security"><span class="q-ico">{{ icon('lock') }}</span>Changer le mot de passe</a>
+            <a href="/sessions"><span class="q-ico">{{ icon('smartphone') }}</span>Mes appareils</a>
+            <a href="/oauth-clients/new"><span class="q-ico">{{ icon('plus') }}</span>Créer une application</a>
+            <a href="/developer"><span class="q-ico">{{ icon('code') }}</span>Console développeur</a>
+            <a href="/docs"><span class="q-ico">{{ icon('book') }}</span>Documentation</a>
+            {% if is_admin %}<a href="/admin" class="admin"><span class="q-ico">{{ icon('dashboard') }}</span>Administration</a>{% endif %}
+        </div>
+    </div>
+</section>
+
+{# ---------- 5. Activité récente + applications ---------- #}
+<div class="dash-2">
+    <section class="dash-card" id="activity">
+        <div class="dash-card-head"><div class="dash-card-title">{{ icon('activity') }} Activité récente</div></div>
+        <div class="dash-card-body">
+            {% if activity %}
+            <ul class="rows">
+                {% for a in activity %}
+                <li class="row">
+                    <span class="row-ico {{ '' if a.success else 'bad' }}">{{ icon(a.icon) }}</span>
+                    <div class="row-text"><div class="row-title">{{ a.label }}</div><div class="row-sub">{{ a.device }} · {{ a.ip }}</div></div>
+                    <span class="row-time">{{ a.created_at | time_ago }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty">{{ icon('activity') }}<div>Aucune activité récente.</div></div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="dash-card">
+        <div class="dash-card-head">
+            <div class="dash-card-title">{{ icon('app-window') }} Applications connectées</div>
+            <a href="/applications" class="dash-card-link">Gérer</a>
+        </div>
+        <div class="dash-card-body">
+            {% if recent_consents %}
+            <ul class="rows">
+                {% for c in recent_consents %}
+                <li class="row">
+                    <span class="row-ico">{% if c.client and c.client.logo_url %}<img src="{{ c.client.logo_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ ((c.client.name if c.client else '?')[0]) | upper }}{% endif %}</span>
+                    <div class="row-text">
+                        <div class="row-title">{{ c.client.name if c.client else 'Application supprimée' }}</div>
+                        <div class="chips">{% for sc in (c.scopes or [])[:4] %}<span class="chip">{{ sc }}</span>{% endfor %}</div>
+                    </div>
+                    <span class="row-time">{{ c.granted_at | datetime_format('%d/%m/%Y') }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% if consent_count > 3 %}<div style="padding-top:12px;"><a href="/applications" class="dash-card-link">Voir les {{ consent_count }} applications →</a></div>{% endif %}
+            {% else %}
+            <div class="empty">{{ icon('link') }}<div>Aucune application autorisée pour le moment.</div></div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+{# ---------- 6. Compte en bref ---------- #}
+<section class="dash-card">
+    <div class="dash-card-head">
+        <div class="dash-card-title">{{ icon('user') }} Mon compte en bref</div>
+        <button type="button" class="dash-card-link" data-edit style="background:none;border:none;cursor:pointer;font-family:inherit;">Modifier</button>
+    </div>
+    <div class="dash-card-body">
+        <div class="kv">
+            <div><div class="kv-label">Nom affiché</div><div class="kv-value">{{ user.display_name or '—' }}</div></div>
+            <div><div class="kv-label">Identifiant</div><div class="kv-value mono">#{{ user.id }}{% if user.username %} · {{ user.username }}{% endif %}</div></div>
+            <div><div class="kv-label">Langue</div><div class="kv-value">{{ 'Français' if user.locale == 'fr' else ('English' if user.locale == 'en' else (user.locale or '—')) }}</div></div>
+            <div><div class="kv-label">Fuseau horaire</div><div class="kv-value">{{ user.timezone or '—' }}</div></div>
+            <div><div class="kv-label">Inscription</div><div class="kv-value">{{ user.created_at | datetime_format if user.created_at else '—' }}</div></div>
+            <div><div class="kv-label">Dernière connexion</div><div class="kv-value">{{ user.last_login_at | datetime_format if user.last_login_at else '—' }}{% if user.last_login_ip %}<div class="row-sub mono">{{ user.last_login_ip }}</div>{% endif %}</div></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block body_end %}
+{# ---------- Fenêtre « Modifier le profil » (cachée par défaut) ---------- #}
+<div class="modal" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-title" hidden>
+    <form class="modal-box" method="POST" action="/profile" id="edit-form" novalidate>
+        <div class="modal-head">
+            <h2 id="edit-title">Modifier le profil</h2>
+            <button type="button" class="modal-x" data-close aria-label="Fermer">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="m-avatar-row">
+                <div class="m-avatar" id="m-avatar" data-initial="{{ (user.display_name or user.primary_email)[0] | upper }}">{% if user.avatar_url %}<img src="{{ user.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ (user.display_name or user.primary_email)[0] | upper }}{% endif %}</div>
+                <div class="field" style="flex:1;min-width:0;">
+                    <label for="avatar_url">Photo de profil (URL)</label>
+                    <input type="url" id="avatar_url" name="avatar_url" value="{{ user.avatar_url or '' }}" placeholder="https://github.com/votre-pseudo.png" inputmode="url" autocomplete="off">
+                </div>
+            </div>
+            <div class="field" style="margin-top:-6px;"><div class="hint">Astuce GitHub : <code>https://github.com/votre-pseudo.png</code>. Laissez la valeur actuelle pour la conserver.</div></div>
+
+            <div class="field">
+                <label for="display_name">Nom affiché</label>
+                <input type="text" id="display_name" name="display_name" value="{{ user.display_name or '' }}" maxlength="255" autocomplete="name">
+            </div>
+            <div class="field">
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" value="{{ user.primary_email }}" disabled>
+                <div class="hint">L’adresse email ne peut pas être modifiée ici.</div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="locale">Langue</label>
+                    <select id="locale" name="locale">
+                        <option value="fr" {% if user.locale == 'fr' %}selected{% endif %}>Français</option>
+                        <option value="en" {% if user.locale == 'en' %}selected{% endif %}>English</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="timezone">Fuseau horaire</label>
+                    {% set tzs = [('UTC','UTC'),('Europe/Paris','Europe/Paris (UTC+1)'),('Europe/London','Europe/London (UTC+0)'),('America/New_York','America/New_York (UTC-5)'),('Africa/Casablanca','Africa/Casablanca (UTC+1)'),('Africa/Dakar','Africa/Dakar (UTC+0)')] %}
+                    <select id="timezone" name="timezone">
+                        {% if user.timezone and user.timezone not in (tzs | map(attribute=0) | list) %}<option value="{{ user.timezone }}" selected>{{ user.timezone }}</option>{% endif %}
+                        {% for v, l in tzs %}<option value="{{ v }}" {% if user.timezone == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn" data-close>Annuler</button>
+            <button type="submit" class="btn btn-primary" id="edit-save">{{ icon('check') }} Enregistrer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal = document.getElementById('edit-modal');
+    var form  = document.getElementById('edit-form');
+    var prev  = document.getElementById('m-avatar');
+    var url   = document.getElementById('avatar_url');
+    var save  = document.getElementById('edit-save');
+    var lastFocus = null;
+
+    function openModal() {
+        lastFocus = document.activeElement;
+        modal.hidden = false; modal.classList.add('open');
+        document.body.classList.add('sidebar-locked');
+        setTimeout(function () { var f = document.getElementById('display_name'); f && f.focus(); }, 60);
+    }
+    function closeModal() {
+        modal.classList.remove('open'); modal.hidden = true;
+        document.body.classList.remove('sidebar-locked');
+        if (location.hash === '#edit') history.replaceState(null, '', location.pathname + location.search);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-edit]')) { e.preventDefault(); openModal(); }
+        else if (e.target.closest('[data-close]') || e.target === modal) { closeModal(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+    if (location.hash === '#edit') openModal();
+
+    // Aperçu de la photo en direct
+    function showPreview() {
+        var v = (url.value || '').trim();
+        if (!v) { prev.textContent = prev.getAttribute('data-initial'); return; }
+        var img = new Image();
+        img.alt = ''; img.referrerPolicy = 'no-referrer';
+        img.onload = function () { prev.textContent = ''; prev.appendChild(img); };
+        img.onerror = function () { prev.textContent = '?'; };
+        img.src = v;
+    }
+    var t = null;
+    url.addEventListener('input', function () { clearTimeout(t); t = setTimeout(showPreview, 350); });
+
+    // Envoi : état de chargement
+    form.addEventListener('submit', function () {
+        save.disabled = true; save.textContent = 'Enregistrement…';
+    });
+})();
+</script>
+{% endblock %}
