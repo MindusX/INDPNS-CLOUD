@@ -1,0 +1,173 @@
+# =============================================================================
+# INDPNS AUTH — DOCKER COMPOSE (DÉVELOPPEMENT LOCAL)
+# =============================================================================
+# Fichier : docker-compose.yml
+# Rôle    : Orchestration des services en développement local
+# Version : 1.0
+# Auteur  : MindusX / Indpns
+# =============================================================================
+#
+# LANCEMENT :
+#   docker-compose up -d              # Démarre tous les services
+#   docker-compose up -d --build      # Rebuild l'image app
+#   docker-compose logs -f app        # Logs de l'app
+#   docker-compose down               # Arrête tout
+#   docker-compose down -v            # Arrête + supprime les volumes
+#
+# SERVICES :
+#   - db       : PostgreSQL 15
+#   - redis    : Redis 7 (rate limiting)
+#   - app      : Application Flask (Gunicorn)
+#
+# =============================================================================
+
+version: "3.9"
+
+
+# =============================================================================
+# SERVICES
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 15
+  # ---------------------------------------------------------------------------
+
+  db:
+    image: postgres:15-alpine
+    container_name: indpns_auth_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-indpns_auth}
+      POSTGRES_USER: ${POSTGRES_USER:-indpns}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-indpns} -d ${POSTGRES_DB:-indpns_auth}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - indpns_network
+
+  # ---------------------------------------------------------------------------
+  # Redis 7 (rate limiting + cache)
+  # ---------------------------------------------------------------------------
+
+  redis:
+    image: redis:7-alpine
+    container_name: indpns_auth_redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --appendfsync everysec
+      --maxmemory 128mb
+      --maxmemory-policy allkeys-lru
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - indpns_network
+
+  # ---------------------------------------------------------------------------
+  # Application Flask
+  # ---------------------------------------------------------------------------
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: indpns_auth_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Surcharge les variables pour docker-compose
+      FLASK_ENV: ${FLASK_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-indpns}:${POSTGRES_PASSWORD:-devpassword}@db:5432/${POSTGRES_DB:-indpns_auth}
+      REDIS_URL: redis://redis:6379/0
+      RATELIMIT_STORAGE_URL: redis://redis:6379/0
+      BASE_URL: ${BASE_URL:-http://localhost:5000}
+      ISSUER: ${ISSUER:-http://localhost:5000}
+    ports:
+      - "${APP_PORT:-5000}:5000"
+    volumes:
+      # Montage du code source pour le hot-reload en dev
+      - .:/app
+      # Volume pour les logs (persistant)
+      - app_logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/internal/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - indpns_network
+
+  # ---------------------------------------------------------------------------
+  # Adminer (interface web pour PostgreSQL) — OPTIONNEL
+  # ---------------------------------------------------------------------------
+  # Accessible sur http://localhost:8080
+  # Système : PostgreSQL / Serveur : db / Utilisateur : indpns / Mdp : devpassword
+
+  adminer:
+    image: adminer:latest
+    container_name: indpns_auth_adminer
+    restart: unless-stopped
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - indpns_network
+    profiles:
+      - tools  # Démarrer avec : docker-compose --profile tools up
+
+
+# =============================================================================
+# VOLUMES
+# =============================================================================
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  app_logs:
+    driver: local
+
+
+# =============================================================================
+# RÉSEAUX
+# =============================================================================
+
+networks:
+  indpns_network:
+    driver: bridge
+    name: indpns_auth_network
+
+
+# =============================================================================
+# FIN DU FICHIER
+# =============================================================================
