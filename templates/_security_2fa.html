@@ -1,0 +1,117 @@
+{# =============================================================================
+   _security_2fa.html — Carte « Authentification à deux facteurs »
+   Incluse dans security.html (juste après la section Mot de passe).
+
+   Utilise :
+     - two_factor_status() : fonction de template fournie par routes_2fa.py
+     - user                : utilisateur connecté (déjà fourni par security.html)
+   ============================================================================= #}
+{% set tf = two_factor_status() %}
+
+<style>
+.tfa-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+}
+.tfa-status.on  { color: var(--success); background: var(--success-bg); }
+.tfa-status.off { color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); }
+.tfa-line { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin: 12px 0 18px; }
+.tfa-line strong { color: var(--text); font-weight: 500; }
+.tfa-details { border: 1px solid var(--border); border-radius: var(--radius); margin-top: 12px; }
+.tfa-details > summary {
+    cursor: pointer; list-style: none; padding: 14px 16px;
+    font-size: 14px; font-weight: 500; color: var(--text);
+}
+.tfa-details > summary::-webkit-details-marker { display: none; }
+.tfa-details[open] > summary { border-bottom: 1px solid var(--border); }
+.tfa-details-body { padding: 8px 16px 20px; }
+.tfa-details-body .tfa-hint { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 8px 0 4px; }
+.tfa-inline-form { display: flex; flex-direction: column; gap: 4px; max-width: 360px; }
+.tfa-inline-actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+</style>
+
+<div class="account-section">
+    <div class="account-section-header">
+        <div class="account-section-title">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                <path d="M12 18h.01"/>
+            </svg>
+            <span>Authentification à deux facteurs</span>
+        </div>
+        <div class="account-section-desc">
+            Ajoutez une étape de vérification avec une application d'authentification (TOTP).
+        </div>
+    </div>
+
+    <div class="account-section-body">
+        {% if tf.enabled %}
+
+            <span class="tfa-status on">● Activée</span>
+
+            <p class="tfa-line">
+                Un code à 6 chiffres est demandé à chaque connexion{% if tf.enabled_at %}
+                (activée le <strong>{{ tf.enabled_at.strftime('%d/%m/%Y') }}</strong>){% endif %}.<br>
+                Codes de secours restants : <strong>{{ tf.recovery_remaining }}</strong>
+                {% if tf.recovery_remaining <= 3 %}— pensez à en générer de nouveaux.{% endif %}
+            </p>
+
+            <details class="tfa-details">
+                <summary>Générer de nouveaux codes de secours</summary>
+                <div class="tfa-details-body">
+                    <p class="tfa-hint">Les anciens codes seront annulés. Confirmez avec un code de votre application.</p>
+                    <form method="POST" action="/security/2fa/recovery-codes" class="tfa-inline-form" autocomplete="off">
+                        <div class="field">
+                            <input type="text" id="tfa_regen_code" name="code" placeholder=" "
+                                   inputmode="numeric" autocomplete="one-time-code" maxlength="16" required>
+                            <label for="tfa_regen_code">Code à 6 chiffres</label>
+                        </div>
+                        <div class="tfa-inline-actions">
+                            <button type="submit" class="btn btn-secondary"><span>Générer</span></button>
+                        </div>
+                    </form>
+                </div>
+            </details>
+
+            <details class="tfa-details">
+                <summary>Désactiver l'authentification à deux facteurs</summary>
+                <div class="tfa-details-body">
+                    <p class="tfa-hint">
+                        Votre compte sera moins protégé.
+                        {% if user.has_password() %}Confirmez avec votre mot de passe et un code.{% else %}Confirmez avec un code.{% endif %}
+                    </p>
+                    <form method="POST" action="/security/2fa/disable" class="tfa-inline-form" autocomplete="off">
+                        {% if user.has_password() %}
+                            <div class="field">
+                                <input type="password" id="tfa_off_password" name="password" placeholder=" "
+                                       autocomplete="current-password" required>
+                                <label for="tfa_off_password">Mot de passe actuel</label>
+                            </div>
+                        {% endif %}
+                        <div class="field">
+                            <input type="text" id="tfa_off_code" name="code" placeholder=" "
+                                   inputmode="numeric" autocomplete="one-time-code" maxlength="16" required>
+                            <label for="tfa_off_code">Code à 6 chiffres (ou code de secours)</label>
+                        </div>
+                        <div class="tfa-inline-actions">
+                            <button type="submit" class="btn btn-danger"><span>Désactiver</span></button>
+                        </div>
+                    </form>
+                </div>
+            </details>
+
+        {% else %}
+
+            <span class="tfa-status off">○ Désactivée</span>
+
+            <p class="tfa-line">
+                Même si quelqu'un découvre votre mot de passe, il ne pourra pas se connecter
+                sans le code de votre téléphone.
+            </p>
+
+            <a href="/security/2fa/setup" class="btn btn-primary"><span>Activer</span></a>
+
+        {% endif %}
+    </div>
+</div>

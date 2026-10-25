@@ -1,0 +1,305 @@
+{# =============================================================================
+   two_factor_setup.html — Activation du 2FA (TOTP)
+
+   Variables :
+     step            : "scan"  → QR code + saisie du premier code
+                       "codes" → affichage UNIQUE des codes de secours
+     secret_display  : clé de configuration manuelle (step "scan")
+     otpauth_uri     : lien otpauth:// (step "scan")
+     qr_svg          : QR code SVG inline, ou None (step "scan")
+     recovery_codes  : liste de codes en clair (step "codes")
+     has_password    : True → demande le mot de passe pour confirmer
+   ============================================================================= #}
+{% extends "app_base.html" %}
+
+{% block title %}Authentification à deux facteurs · Indpns Auth{% endblock %}
+
+{% block head %}
+<style>
+.tfa-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+    overflow: hidden;
+    max-width: 640px;
+}
+.tfa-card-head { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.tfa-card-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.tfa-card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.tfa-card-body { padding: 24px; }
+
+.tfa-steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 28px; }
+.tfa-steps > li { counter-increment: s; position: relative; padding-left: 40px; }
+.tfa-steps > li::before {
+    content: counter(s);
+    position: absolute; left: 0; top: 0;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--blue); font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+}
+.tfa-step-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.tfa-step-text { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+.tfa-qr {
+    margin-top: 16px;
+    width: 220px; max-width: 100%;
+    padding: 10px; background: #ffffff; border-radius: var(--radius-md);
+}
+.tfa-qr svg { display: block; width: 100%; height: auto; }
+
+.tfa-key {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px; letter-spacing: 1px; color: var(--text);
+    word-break: break-all; user-select: all;
+}
+.tfa-key-label { font-size: 12px; color: var(--text-muted); margin-top: 14px; }
+
+.tfa-open-app { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--blue); text-decoration: none; }
+.tfa-open-app:hover { text-decoration: underline; }
+
+.tfa-form { display: flex; flex-direction: column; gap: 20px; margin-top: 16px; max-width: 360px; }
+
+.tfa-field { position: relative; width: 100%; }
+.tfa-field input {
+    width: 100%; padding: 16px 14px; font-size: 16px; font-family: inherit;
+    color: var(--text); background: transparent;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    outline: none; transition: border-color .15s ease;
+}
+.tfa-field input.code-input { font-size: 18px; letter-spacing: 3px; }
+.tfa-field input:hover:not(:focus) { border-color: var(--border-hover); }
+.tfa-field input:focus { border-color: var(--blue); border-width: 2px; padding: 15px 13px; }
+.tfa-field input::placeholder { color: transparent; }
+.tfa-field label {
+    position: absolute; top: 50%; left: 14px; transform: translateY(-50%);
+    font-size: 16px; letter-spacing: 0; color: var(--text-muted);
+    pointer-events: none; transition: all .15s ease;
+    background: var(--bg); padding: 0 4px;
+}
+.tfa-field input:focus + label,
+.tfa-field input:not(:placeholder-shown) + label {
+    top: 0; font-size: 12px; color: var(--blue); transform: translateY(-50%);
+}
+
+.tfa-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 24px; font-family: inherit; font-size: 14px; font-weight: 500;
+    border-radius: var(--radius); cursor: pointer; border: none;
+    text-decoration: none; transition: all .15s ease;
+}
+.tfa-btn-primary { color: #000; background: var(--blue); }
+.tfa-btn-primary:hover { background: var(--blue-hover); }
+.tfa-btn-secondary { color: var(--text-secondary); background: transparent; border: 1px solid var(--border); }
+.tfa-btn-secondary:hover { color: var(--text); background: var(--surface-hover); border-color: var(--border-hover); }
+.tfa-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+.tfa-flash { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius); font-size: 13px; line-height: 1.5; margin-bottom: 20px; max-width: 640px; }
+.tfa-flash.error { background: var(--error-bg); border: 1px solid rgba(242,139,130,.3); color: var(--error); }
+.tfa-flash.success { background: var(--success-bg); border: 1px solid rgba(129,201,149,.3); color: var(--success); }
+.tfa-flash.info { background: rgba(138,180,248,.08); border: 1px solid rgba(138,180,248,.3); color: var(--blue); }
+
+.tfa-warning {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px 14px; margin-bottom: 20px;
+    background: rgba(253, 214, 99, .08);
+    border: 1px solid rgba(253, 214, 99, .3);
+    border-radius: var(--radius);
+    color: var(--warning); font-size: 13px; line-height: 1.6;
+}
+
+.tfa-codes {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin: 4px 0 20px;
+}
+.tfa-code {
+    padding: 12px 14px; text-align: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px; letter-spacing: 1px; color: var(--text); user-select: all;
+}
+
+@media (max-width: 520px) {
+    .tfa-card-body { padding: 18px; }
+    .tfa-steps > li { padding-left: 36px; }
+}
+@media print {
+    .account-sidebar, .top-bar, .tfa-actions, .tfa-warning { display: none !important; }
+    .tfa-card { border: none; }
+    .tfa-code { color: #000; border-color: #000; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="account-main-header">
+    <h1 class="account-main-title">Authentification à deux facteurs</h1>
+    <p class="account-main-subtitle">
+        {% if step == 'codes' %}
+            Protection activée. Conservez vos codes de secours.
+        {% else %}
+            Ajoutez une deuxième étape à la connexion avec une application d'authentification.
+        {% endif %}
+    </p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="tfa-flash {{ category if category in ['success', 'error', 'info'] else 'info' }}" role="alert">
+            <span>{{ message }}</span>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+{% if step == 'codes' %}
+{# ====================================================================== #}
+{# ÉTAPE FINALE : CODES DE SECOURS (affichés UNE SEULE FOIS)               #}
+{# ====================================================================== #}
+<div class="tfa-card">
+    <div class="tfa-card-head">
+        <div class="tfa-card-title">Vos codes de secours</div>
+        <div class="tfa-card-desc">
+            À utiliser si vous perdez l'accès à votre application d'authentification.
+        </div>
+    </div>
+    <div class="tfa-card-body">
+
+        <div class="tfa-warning" role="alert">
+            <span>
+                <strong>Enregistrez-les maintenant.</strong> Ils ne seront plus affichés.
+                Chaque code ne fonctionne <strong>qu'une seule fois</strong>. Gardez-les
+                dans un endroit sûr (gestionnaire de mots de passe, papier).
+            </span>
+        </div>
+
+        <div class="tfa-codes" id="recoveryCodes">
+            {% for code in recovery_codes %}
+                <div class="tfa-code">{{ code }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="tfa-actions">
+            <button type="button" class="tfa-btn tfa-btn-secondary" id="btnCopy">Copier</button>
+            <button type="button" class="tfa-btn tfa-btn-secondary" id="btnDownload">Télécharger (.txt)</button>
+            <button type="button" class="tfa-btn tfa-btn-secondary" onclick="window.print()">Imprimer</button>
+            <a href="/security" class="tfa-btn tfa-btn-primary">J'ai enregistré mes codes</a>
+        </div>
+    </div>
+</div>
+
+{% else %}
+{# ====================================================================== #}
+{# ÉTAPE : SCANNER LE QR CODE + CONFIRMER                                  #}
+{# ====================================================================== #}
+<div class="tfa-card">
+    <div class="tfa-card-head">
+        <div class="tfa-card-title">Configurer l'application d'authentification</div>
+        <div class="tfa-card-desc">
+            Compatible avec Google Authenticator, Microsoft Authenticator, Authy, 1Password, Bitwarden, Aegis…
+        </div>
+    </div>
+    <div class="tfa-card-body">
+        <ol class="tfa-steps">
+
+            <li>
+                <div class="tfa-step-title">Installez une application d'authentification</div>
+                <div class="tfa-step-text">
+                    Si vous n'en avez pas, installez-en une depuis le Play Store ou l'App Store.
+                </div>
+            </li>
+
+            <li>
+                <div class="tfa-step-title">Ajoutez votre compte Indpns</div>
+                <div class="tfa-step-text">
+                    {% if qr_svg %}
+                        Scannez ce QR code avec l'application.
+                    {% else %}
+                        Dans l'application, choisissez « Saisir une clé de configuration » et entrez la clé ci-dessous.
+                    {% endif %}
+                </div>
+
+                {% if qr_svg %}
+                    <div class="tfa-qr" role="img" aria-label="QR code de configuration">{{ qr_svg | safe }}</div>
+                    <div class="tfa-key-label">Impossible de scanner ? Saisissez cette clé :</div>
+                {% endif %}
+                <div class="tfa-key" id="secretKey">{{ secret_display }}</div>
+
+                <a href="{{ otpauth_uri }}" class="tfa-open-app">Sur ce téléphone ? Ouvrir directement dans l'application</a>
+            </li>
+
+            <li>
+                <div class="tfa-step-title">Saisissez le code affiché</div>
+                <div class="tfa-step-text">
+                    Entrez le code à 6 chiffres généré par l'application pour confirmer l'activation.
+                </div>
+
+                <form method="POST" action="/security/2fa/enable" class="tfa-form" autocomplete="off">
+                    {% if has_password %}
+                        <div class="tfa-field">
+                            <input type="password" id="password" name="password" placeholder=" "
+                                   autocomplete="current-password" required>
+                            <label for="password">Mot de passe actuel</label>
+                        </div>
+                    {% endif %}
+
+                    <div class="tfa-field">
+                        <input type="text" id="code" name="code" class="code-input" placeholder=" "
+                               inputmode="numeric" autocomplete="one-time-code" maxlength="7"
+                               pattern="[0-9 ]*" required {% if not has_password %}autofocus{% endif %}>
+                        <label for="code">Code à 6 chiffres</label>
+                    </div>
+
+                    <div class="tfa-actions">
+                        <button type="submit" class="tfa-btn tfa-btn-primary">Activer</button>
+                        <a href="/security" class="tfa-btn tfa-btn-secondary">Annuler</a>
+                    </div>
+                </form>
+            </li>
+
+        </ol>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if step == 'codes' %}
+<script>
+    (function () {
+        function codesText() {
+            var nodes = document.querySelectorAll('#recoveryCodes .tfa-code');
+            return Array.prototype.map.call(nodes, function (n) { return n.textContent.trim(); }).join('\n');
+        }
+
+        document.getElementById('btnCopy').addEventListener('click', function () {
+            var btn = this;
+            var text = codesText();
+            function done() { btn.textContent = 'Copié ✓'; setTimeout(function () { btn.textContent = 'Copier'; }, 2000); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copiez vos codes :', text); });
+            } else {
+                window.prompt('Copiez vos codes :', text);
+            }
+        });
+
+        document.getElementById('btnDownload').addEventListener('click', function () {
+            var header = 'Indpns Auth — codes de secours\nChaque code ne fonctionne qu\u2019une seule fois.\n\n';
+            var blob = new Blob([header + codesText() + '\n'], { type: 'text/plain' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'indpns-codes-de-secours.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        });
+    })();
+</script>
+{% endif %}
+{% endblock %}
