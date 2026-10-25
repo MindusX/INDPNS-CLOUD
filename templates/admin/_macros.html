@@ -1,0 +1,104 @@
+{# =============================================================================
+   admin/_macros.html — Petits composants réutilisés par les pages admin
+   Usage : {% from "admin/_macros.html" import stat, pager, avatar, log_table, bars, hbar, empty_state %}
+   ============================================================================= #}
+{% from "_icons.html" import icon %}
+
+{# --- Carte de statistique --- #}
+{% macro stat(label, value, sub='', tone='', ico='') -%}
+<div class="adm-stat">
+    <div class="adm-stat-label">{% if ico %}{{ icon(ico) }}{% endif %}{{ label }}</div>
+    <div class="adm-stat-value {{ tone }}">{{ value }}</div>
+    {% if sub %}<div class="adm-stat-sub">{{ sub }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{# --- Avatar rond (photo ou initiale) --- #}
+{% macro avatar(name, url=none, large=false) -%}
+<div class="adm-avatar{% if large %} lg{% endif %}">{% if url %}<img src="{{ url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ ((name or '?')[0]) | upper }}{% endif %}</div>
+{%- endmacro %}
+
+{# --- Pagination : `base` = URL de base (ex. "/admin/users"), `qs` = filtres déjà encodés (ex. "&search=ab") --- #}
+{% macro pager(p, base, qs='') -%}
+{% if p and p.total is defined %}
+<div class="adm-pager">
+    <span>
+        {% if p.total %}
+            {{ ((p.page - 1) * p.per_page) + 1 }}–{{ [p.page * p.per_page, p.total] | min }} sur {{ p.total }}
+        {% else %}Aucun résultat{% endif %}
+    </span>
+    {% if p.pages and p.pages > 1 %}
+    <div class="adm-pager-nav">
+        {% if p.has_prev %}<a class="btn btn-secondary btn-sm" href="{{ base }}?page={{ p.page - 1 }}&per_page={{ p.per_page }}{{ qs }}">{{ icon('chevron-left') }} Précédent</a>{% endif %}
+        <span>Page {{ p.page }} / {{ p.pages }}</span>
+        {% if p.has_next %}<a class="btn btn-secondary btn-sm" href="{{ base }}?page={{ p.page + 1 }}&per_page={{ p.per_page }}{{ qs }}">Suivant {{ icon('chevron-right') }}</a>{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{# --- État vide --- #}
+{% macro empty_state(title, text='', ico='search') -%}
+<div class="adm-empty">{{ icon(ico) }}<b>{{ title }}</b>{% if text %}<span>{{ text }}</span>{% endif %}</div>
+{%- endmacro %}
+
+{# --- Tableau de logs d'audit (dicts OU objets AuditLog) --- #}
+{% macro log_table(logs, show_user=true) -%}
+{% if logs %}
+<div class="adm-table-wrap">
+    <table class="adm-table">
+        <thead><tr><th>Date</th><th>Événement</th>{% if show_user %}<th>Utilisateur</th>{% endif %}<th>IP</th><th>Résultat</th></tr></thead>
+        <tbody>
+        {% for log in logs %}
+            <tr>
+                <td class="mono" title="{{ log.created_at }}">{{ log.created_at | datetime_format }}</td>
+                <td><span class="chip">{{ log.event_type }}</span>{% if log.error_message %}<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">{{ log.error_message }}</div>{% endif %}</td>
+                {% if show_user %}<td>{% if log.user_id %}<a href="/admin/users/{{ log.user_id }}" style="color:var(--blue);text-decoration:none;">#{{ log.user_id }}</a>{% else %}<span style="color:var(--text-muted)">—</span>{% endif %}</td>{% endif %}
+                <td class="mono">{{ log.ip_address or '—' }}</td>
+                <td>{% if log.success %}<span class="badge ok">Succès</span>{% else %}<span class="badge bad">Échec</span>{% endif %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    {{ empty_state('Aucun événement', 'Rien à afficher pour le moment.', 'file-text') }}
+{% endif %}
+{%- endmacro %}
+
+{# --- Histogramme vertical : items = [{date, count}] (du plus récent au plus ancien) --- #}
+{% macro bars(items) -%}
+{% if items %}
+    {% set ordered = items | reverse | list %}
+    {% set mx = ([ordered | map(attribute='count') | max, 1] | max) %}
+    <div class="adm-bars" role="img" aria-label="Activité par jour">
+        {% for it in ordered %}
+        <div class="adm-bar" title="{{ it.date }} : {{ it.count }} événement(s)">
+            <i style="height: {{ (it.count / mx * 100) | round(1) }}%;"></i>
+            <span>{{ it.date[8:10] }}/{{ it.date[5:7] }}</span>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    {{ empty_state('Pas de données', 'Aucune activité sur la période.', 'activity') }}
+{% endif %}
+{%- endmacro %}
+
+{# --- Barres horizontales : items = [{<label_key>, count}] --- #}
+{% macro hbar(items, label_key='event_type') -%}
+{% if items %}
+    {% set mx = ([items | map(attribute='count') | max, 1] | max) %}
+    <div class="adm-hbar">
+        {% for it in items %}
+        <div class="adm-hbar-row">
+            <span class="label" title="{{ it[label_key] }}">{{ it[label_key] }}</span>
+            <span class="track"><i style="width: {{ (it.count / mx * 100) | round(1) }}%;"></i></span>
+            <span class="count">{{ it.count }}</span>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    {{ empty_state('Pas de données', '', 'bar-chart') }}
+{% endif %}
+{%- endmacro %}

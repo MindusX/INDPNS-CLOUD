@@ -1,0 +1,64 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import avatar, empty_state %}
+
+{% block title %}Administrateurs · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+<div class="adm-head">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Administrateurs</h1>
+        <p class="account-main-subtitle">{{ admins | length }} compte(s) avec des droits d’administration.</p>
+    </div>
+</div>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('plus') }} Accorder un rôle</div></div>
+    <div class="adm-card-body">
+        <form method="POST" action="/admin/admins/grant" class="adm-toolbar" style="padding:0;border:none;background:none;">
+            <input class="adm-input" style="flex:1 1 260px" type="email" name="email" required placeholder="Email d’un utilisateur existant">
+            <select class="adm-select" name="role" aria-label="Rôle">
+                <option value="admin">Admin</option>
+                <option value="super_admin">Super admin</option>
+            </select>
+            <button class="btn btn-primary" type="submit">{{ icon('shield-check') }} Accorder</button>
+        </form>
+        <div class="hint" style="font-size:12px;color:var(--text-muted);margin-top:10px;">Les super-admins peuvent gérer les paramètres, supprimer des clients et gérer les administrateurs.</div>
+    </div>
+</section>
+
+<section class="adm-card">
+    {% if admins %}
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead><tr><th>Administrateur</th><th>Rôle</th><th>Accordé le</th><th>Accordé par</th><th></th></tr></thead>
+            <tbody>
+            {% for a in admins %}
+                <tr>
+                    <td>
+                        <a class="row-link" href="/admin/users/{{ a.user_id }}">
+                            <div class="adm-user-cell">
+                                {{ avatar(a.user.display_name or a.user.primary_email if a.user else '?', a.user.avatar_url if a.user else none) }}
+                                <div class="meta"><span class="strong">{{ (a.user.display_name or '—') if a.user else 'Utilisateur supprimé' }}</span><small>{{ a.user.primary_email if a.user else '' }}</small></div>
+                            </div>
+                        </a>
+                    </td>
+                    <td>{% if a.role == 'super_admin' %}<span class="badge warn">Super admin</span>{% else %}<span class="badge info">Admin</span>{% endif %}</td>
+                    <td>{{ a.granted_at | datetime_format }}</td>
+                    <td>{{ (a.grantor.primary_email if a.grantor else '—') }}</td>
+                    <td class="row-actions">
+                        {% if a.user_id != user.id %}
+                        <form method="POST" action="/admin/admins/revoke" style="display:inline;" data-confirm="Retirer les droits d’administration à {{ a.user.primary_email if a.user else 'cet utilisateur' }} ?" data-confirm-label="Retirer">
+                            <input type="hidden" name="user_id" value="{{ a.user_id }}">
+                            <button class="btn btn-danger btn-sm" type="submit">Retirer</button>
+                        </form>
+                        {% else %}<span class="badge mute">Vous</span>{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}{{ empty_state('Aucun administrateur', '', 'shield-check') }}{% endif %}
+</section>
+{% endblock %}

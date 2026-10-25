@@ -1,0 +1,65 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import avatar, pager, empty_state %}
+
+{% block title %}Utilisateurs · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set qs = ('&search=' ~ (search | urlencode) if search else '') ~ ('&active_only=1' if filters.active_only else '') ~ ('&verified_only=1' if filters.verified_only else '') %}
+
+<div class="adm-head">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Utilisateurs</h1>
+        <p class="account-main-subtitle">{{ pagination.total or 0 }} compte(s) enregistré(s).</p>
+    </div>
+</div>
+
+<section class="adm-card">
+    <form method="GET" action="/admin/users" class="adm-toolbar">
+        <div class="adm-search">
+            {{ icon('search') }}
+            <input type="search" name="search" class="adm-input" placeholder="Rechercher par email, nom…" value="{{ search }}" autocomplete="off">
+        </div>
+        <label class="adm-check"><input type="checkbox" name="active_only" value="1" {% if filters.active_only %}checked{% endif %}> Actifs</label>
+        <label class="adm-check"><input type="checkbox" name="verified_only" value="1" {% if filters.verified_only %}checked{% endif %}> Vérifiés</label>
+        <button type="submit" class="btn btn-primary btn-sm">{{ icon('filter') }} Filtrer</button>
+        {% if search or filters.active_only or filters.verified_only %}<a href="/admin/users" class="btn btn-secondary btn-sm">Réinitialiser</a>{% endif %}
+    </form>
+
+    {% if pagination["items"] %}
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead><tr><th>Utilisateur</th><th>Statut</th><th>Dernière connexion</th><th>Inscription</th><th></th></tr></thead>
+            <tbody>
+            {% for u in pagination["items"] %}
+                <tr>
+                    <td>
+                        <a class="row-link" href="/admin/users/{{ u.id }}">
+                            <div class="adm-user-cell">
+                                {{ avatar(u.display_name or u.primary_email, u.avatar_url) }}
+                                <div class="meta"><span class="strong">{{ u.display_name or '—' }}</span><small>{{ u.primary_email }}</small></div>
+                            </div>
+                        </a>
+                    </td>
+                    <td>
+                        <div class="badges">
+                            {% if u.is_active %}<span class="badge ok">Actif</span>{% else %}<span class="badge bad">Désactivé</span>{% endif %}
+                            {% if u.email_verified %}<span class="badge info">Vérifié</span>{% else %}<span class="badge mute">Non vérifié</span>{% endif %}
+                            {% if u.is_locked %}<span class="badge warn">Verrouillé</span>{% endif %}
+                            {% if u.is_admin %}<span class="badge warn">{{ 'Super admin' if u.admin_role == 'super_admin' else 'Admin' }}</span>{% endif %}
+                        </div>
+                    </td>
+                    <td>{{ u.last_login_at | datetime_format if u.last_login_at else '—' }}</td>
+                    <td>{{ u.created_at | datetime_format('%d/%m/%Y') }}</td>
+                    <td class="row-actions"><a href="/admin/users/{{ u.id }}" class="btn btn-secondary btn-sm">Détails</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        {{ empty_state('Aucun utilisateur', 'Essayez avec d’autres critères de recherche.', 'users') }}
+    {% endif %}
+    {{ pager(pagination, '/admin/users', qs) }}
+</section>
+{% endblock %}

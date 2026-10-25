@@ -1,0 +1,113 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import stat, log_table %}
+
+{% block title %}{{ client.name }} · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set cs = client_stats or {} %}
+{% set uris = client.get_redirect_uris() %}
+{% set scopes = client.get_allowed_scopes() %}
+
+<a href="/admin/clients" class="adm-back">{{ icon('arrow-left') }} Retour aux clients</a>
+
+<div class="adm-head">
+    <div class="adm-user-cell" style="gap:16px;">
+        <div class="adm-avatar lg">{% if client.logo_url %}<img src="{{ client.logo_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ (client.name or '?')[0] | upper }}{% endif %}</div>
+        <div class="meta">
+            <h1 class="account-main-title" style="margin-bottom:4px;">{{ client.name }}</h1>
+            <div class="badges">
+                {% if client.is_active %}<span class="badge ok">Actif</span>{% else %}<span class="badge bad">Désactivé</span>{% endif %}
+                {% if client.is_confidential %}<span class="badge info">Confidentiel</span>{% else %}<span class="badge mute">Public</span>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="adm-head-actions">
+        <form method="POST" action="/admin/clients/{{ client.id }}">
+            <input type="hidden" name="is_active" value="{{ 'false' if client.is_active else 'true' }}">
+            <button class="btn {{ 'btn-warning' if client.is_active else 'btn-secondary' }}" type="submit">
+                {{ icon('lock' if client.is_active else 'unlock') }} {{ 'Désactiver' if client.is_active else 'Activer' }}
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="adm-stats">
+    {{ stat('Consentements actifs', consent_count or 0, ico='link') }}
+    {{ stat('Tokens actifs', cs.active_tokens or 0, ico='key') }}
+    {{ stat('Autorisations', cs.active_consents or 0, ico='users') }}
+</div>
+
+<div class="adm-grid-2">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('monitor') }} Informations</div></div>
+        <div class="adm-card-body">
+            <dl class="adm-kv">
+                <dt>client_id</dt><dd class="mono">{{ client.client_id }}</dd>
+                <dt>Description</dt><dd>{{ client.description or '—' }}</dd>
+                <dt>Site web</dt><dd>{% if client.homepage_url %}<a href="{{ client.homepage_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">{{ client.homepage_url }}</a>{% else %}—{% endif %}</dd>
+                <dt>Propriétaire</dt><dd>{{ client.owner_email or '—' }}</dd>
+                <dt>Créé le</dt><dd>{{ client.created_at | datetime_format }}</dd>
+                <dt>Mis à jour</dt><dd>{{ client.updated_at | datetime_format }}</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('settings') }} Modifier</div></div>
+        <div class="adm-card-body">
+            <form method="POST" action="/admin/clients/{{ client.id }}" class="adm-form">
+                <div class="adm-field"><label for="name">Nom</label><input class="adm-input" id="name" name="name" value="{{ client.name }}" required maxlength="255"></div>
+                <div class="adm-field"><label for="description">Description</label><input class="adm-input" id="description" name="description" value="{{ client.description or '' }}"></div>
+                <div class="adm-field"><label for="homepage_url">Site web</label><input class="adm-input" id="homepage_url" type="url" name="homepage_url" value="{{ client.homepage_url or '' }}"></div>
+                <div class="adm-field"><label for="logo_url">URL du logo</label><input class="adm-input" id="logo_url" type="url" name="logo_url" value="{{ client.logo_url or '' }}"></div>
+                <div class="adm-field">
+                    <label for="redirect_uris">redirect_uris</label>
+                    <textarea class="adm-textarea" id="redirect_uris" name="redirect_uris" required>{{ uris | join('\n') }}</textarea>
+                    <div class="hint">Une URL par ligne.</div>
+                </div>
+                <div class="adm-field">
+                    <label for="scopes">Scopes autorisés</label>
+                    <input class="adm-input mono" id="scopes" name="scopes" value="{{ scopes | join(' ') }}">
+                    <div class="hint">Séparés par des espaces. Disponibles : {{ (supported_scopes or {}).keys() | list | join(', ') }}</div>
+                </div>
+                <div class="adm-actions"><button class="btn btn-primary" type="submit">{{ icon('check') }} Enregistrer</button></div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('link') }} Configuration actuelle</div></div>
+    <div class="adm-card-body">
+        <dl class="adm-kv">
+            <dt>Redirections</dt><dd><div class="chips">{% for u in uris %}<span class="chip">{{ u }}</span>{% else %}—{% endfor %}</div></dd>
+            <dt>Scopes</dt><dd><div class="chips">{% for s in scopes %}<span class="chip">{{ s }}</span>{% else %}—{% endfor %}</div></dd>
+        </dl>
+    </div>
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('file-text') }} Derniers événements</div>
+        <a class="btn btn-secondary btn-sm" href="/admin/audit?client_id={{ client.id }}">Tout voir {{ icon('chevron-right') }}</a></div>
+    {{ log_table(recent_logs) }}
+</section>
+
+<section class="adm-card danger">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('alert-triangle') }} Zone dangereuse</div></div>
+    <div class="adm-card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+            <div><b style="font-weight:500;">Régénérer le secret</b><div class="adm-card-desc">L’ancien secret cessera immédiatement de fonctionner.</div></div>
+            <form method="POST" action="/admin/clients/{{ client.id }}/rotate" data-confirm="Régénérer le secret de « {{ client.name }} » ? L’ancien secret sera invalidé immédiatement." data-confirm-label="Régénérer">
+                <button class="btn btn-warning" type="submit">{{ icon('refresh') }} Régénérer</button>
+            </form>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div><b style="font-weight:500;">Supprimer ce client</b><div class="adm-card-desc">Tous les tokens et consentements associés seront révoqués. Réservé aux super-admins.</div></div>
+            <form method="POST" action="/admin/clients/{{ client.id }}/delete" data-confirm="Supprimer définitivement « {{ client.name }} » ?" data-confirm-label="Supprimer">
+                <button class="btn btn-danger" type="submit">{{ icon('trash') }} Supprimer</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

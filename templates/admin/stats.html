@@ -1,0 +1,78 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import stat, bars, hbar, empty_state %}
+
+{% block title %}Statistiques · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set su = stats.users or {} %}
+{% set sc = stats.clients or {} %}
+{% set st = stats.tokens or {} %}
+{% set ss = stats.sessions or {} %}
+{% set sa = stats.audit or {} %}
+{% set rs = rate_stats or {} %}
+
+<div class="adm-head">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Statistiques</h1>
+        <p class="account-main-subtitle">Période analysée : {{ days }} jours.</p>
+    </div>
+    <div class="adm-head-actions">
+        {% for d in [7, 30, 90] %}
+            <a href="/admin/stats?days={{ d }}" class="btn {{ 'btn-primary' if d == days else 'btn-secondary' }} btn-sm">{{ d }} j</a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="adm-stats">
+    {{ stat('Utilisateurs', su.total or 0, (su.new or 0) ~ ' nouveaux', ico='users') }}
+    {{ stat('Comptes actifs', su.active or 0, ico='check-circle', tone='ok') }}
+    {{ stat('Emails vérifiés', su.verified or 0, ico='mail') }}
+    {{ stat('Clients actifs', sc.active or 0, 'sur ' ~ (sc.total or 0), ico='monitor') }}
+    {{ stat('Tokens actifs', st.active or 0, ico='key') }}
+    {{ stat('Sessions actives', ss.active or 0, ico='smartphone') }}
+</div>
+
+<div class="adm-grid-2">
+    <section class="adm-card">
+        <div class="adm-card-head"><div>
+            <div class="adm-card-title">{{ icon('activity') }} Événements par jour</div>
+            <div class="adm-card-desc">{{ audit_stats.total or 0 }} au total · {{ audit_stats.success_rate or 0 }} % de succès</div></div></div>
+        <div class="adm-card-body">{{ bars((audit_stats.by_day or [])[:30]) }}</div>
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('bar-chart') }} Types d’événements</div></div>
+        <div class="adm-card-body">{{ hbar((audit_stats.by_event_type or [])[:10]) }}</div>
+    </section>
+</div>
+
+<div class="adm-grid-2">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('alert-triangle') }} IP avec le plus d’échecs</div></div>
+        {% if audit_stats.top_failed_ips %}
+        <div class="adm-table-wrap"><table class="adm-table" style="min-width:0;">
+            <thead><tr><th>Adresse IP</th><th class="num">Échecs</th></tr></thead>
+            <tbody>{% for ip in audit_stats.top_failed_ips %}<tr><td class="mono strong">{{ ip.ip_address }}</td><td class="num">{{ ip.count }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% else %}{{ empty_state('Aucun échec enregistré', '', 'shield-check') }}{% endif %}
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('zap') }} Limitation de débit</div></div>
+        <div class="adm-card-body">
+            <dl class="adm-kv">
+                <dt>Compteurs actifs</dt><dd>{{ rs.active or 0 }}</dd>
+                <dt>Expirés</dt><dd>{{ rs.expired or 0 }}</dd>
+                <dt>Total</dt><dd>{{ rs.total or 0 }}</dd>
+            </dl>
+        </div>
+        {% if rs.top_active_buckets %}
+        <div class="adm-table-wrap"><table class="adm-table" style="min-width:0;">
+            <thead><tr><th>Bucket</th><th class="num">Compteur</th></tr></thead>
+            <tbody>{% for b in rs.top_active_buckets %}<tr><td class="mono" style="word-break:break-all;">{{ b.key }}</td><td class="num strong">{{ b.counter }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

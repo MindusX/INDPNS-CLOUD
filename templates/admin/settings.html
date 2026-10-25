@@ -1,0 +1,56 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Paramètres · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set items = [
+    ('signup_enabled',            'Inscriptions ouvertes',          'Autorise la création de nouveaux comptes sur /signup.'),
+    ('require_email_verification','Vérification email obligatoire', 'Bloque la connexion tant que l’adresse email n’est pas vérifiée.'),
+    ('two_factor_enabled',        'Double authentification (2FA)',  'Active les écrans et contrôles 2FA lorsqu’ils sont disponibles.'),
+    ('webhooks_enabled',          'Webhooks',                       'Autorise l’envoi d’évènements aux webhooks configurés.')
+] %}
+
+<div class="adm-head">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Paramètres</h1>
+        <p class="account-main-subtitle">Interrupteurs modifiables à chaud. Réservé aux super-admins.</p>
+    </div>
+</div>
+
+<div class="adm-note" style="margin-bottom:24px;">{{ icon('alert') }}<span>Ces valeurs sont appliquées immédiatement mais ne survivent pas à un redémarrage : pour les rendre permanentes, modifiez aussi les variables d’environnement.</span></div>
+
+<form method="POST" action="/admin/settings">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('settings') }} Fonctionnalités</div></div>
+        {% for key, title, desc in items %}
+        <div class="adm-flag">
+            <div><div class="adm-flag-title">{{ title }}</div><div class="adm-flag-desc">{{ desc }}</div></div>
+            <label class="adm-switch" aria-label="{{ title }}">
+                {# L’ordre compte : la case cochée (1) doit précéder le champ caché (0) #}
+                <input type="checkbox" name="{{ key }}" value="1" {% if flags[key] %}checked{% endif %}>
+                <input type="hidden" name="{{ key }}" value="0">
+                <span></span>
+            </label>
+        </div>
+        {% endfor %}
+    </section>
+    <div class="adm-actions" style="margin-bottom:28px;"><button class="btn btn-primary" type="submit">{{ icon('check') }} Enregistrer</button></div>
+</form>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div><div class="adm-card-title">{{ icon('server') }} Configuration (lecture seule)</div>
+        <div class="adm-card-desc">Définie par les variables d’environnement — un redémarrage est nécessaire pour la modifier.</div></div></div>
+    <div class="adm-card-body">
+        <dl class="adm-kv">
+            <dt>Environnement</dt><dd>{{ config_info.environment or '—' }}</dd>
+            <dt>URL de base</dt><dd class="mono">{{ config_info.base_url or '—' }}</dd>
+            <dt>Issuer</dt><dd class="mono">{{ config_info.issuer or '—' }}</dd>
+            <dt>Access token (TTL)</dt><dd>{{ config_info.access_token_ttl or '—' }} s</dd>
+            <dt>Refresh token (TTL)</dt><dd>{{ config_info.refresh_token_ttl or '—' }} s</dd>
+            <dt>Session (TTL)</dt><dd>{{ config_info.session_ttl or '—' }} s</dd>
+            <dt>Coût bcrypt</dt><dd>{{ config_info.bcrypt_cost or '—' }}</dd>
+        </dl>
+    </div>
+</section>
+{% endblock %}

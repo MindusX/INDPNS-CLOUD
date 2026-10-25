@@ -1,0 +1,116 @@
+{# =============================================================================
+   admin/_admin_base.html — Base des pages /admin/*
+   Hérite de app_base.html (donc MÊME barre du haut + MÊME barre latérale),
+   ajoute : admin.css, affichage des messages flash, fenêtre de confirmation.
+
+   Blocs pour les pages admin : title · admin_head · admin_content · admin_scripts
+   Astuce : un <form data-confirm="Message…"> demande confirmation avant envoi.
+   ============================================================================= #}
+{% extends "app_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}?v={{ config.get('ASSET_VERSION', '3') }}">
+    {% block admin_head %}{% endblock %}
+{% endblock %}
+
+{% block main_class %}wide{% endblock %}
+
+{% block flashes %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="adm-flashes" role="status" aria-live="polite">
+            {% for category, message in messages %}
+                {% if category == 'success_credentials' %}
+                    {% set parts = message.rsplit(': ', 1) %}
+                    <div class="adm-alert credentials">
+                        {{ icon('key') }}
+                        <div class="msg">
+                            {{ parts[0] }}{% if parts | length > 1 %} :
+                            <code class="secret" id="credential-secret">{{ parts[1] }}</code>{% endif %}
+                        </div>
+                        {% if parts | length > 1 %}
+                        <button type="button" class="btn btn-warning btn-sm" data-copy="#credential-secret">{{ icon('copy') }} Copier</button>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    {% set tone = 'success' if category == 'success' else ('warning' if category == 'warning' else 'error') %}
+                    <div class="adm-alert {{ tone }}">
+                        {{ icon('check-circle' if tone == 'success' else ('alert-triangle' if tone == 'warning' else 'alert')) }}
+                        <div class="msg">{{ message }}</div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+{% endblock %}
+
+{% block content %}{% block admin_content %}{% endblock %}{% endblock %}
+
+{% block body_end %}
+<div class="adm-modal" id="adm-confirm" role="dialog" aria-modal="true" aria-labelledby="adm-confirm-title" hidden>
+    <div class="adm-modal-box">
+        <h3 id="adm-confirm-title">Confirmer l’action</h3>
+        <p id="adm-confirm-text">Êtes-vous sûr ?</p>
+        <div class="adm-actions">
+            <button type="button" class="btn btn-secondary" id="adm-confirm-no">Annuler</button>
+            <button type="button" class="btn btn-danger" id="adm-confirm-yes">Confirmer</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal = document.getElementById('adm-confirm');
+    var text  = document.getElementById('adm-confirm-text');
+    var yes   = document.getElementById('adm-confirm-yes');
+    var no    = document.getElementById('adm-confirm-no');
+    var pending = null;
+
+    function close() { modal.classList.remove('open'); modal.hidden = true; pending = null; }
+    function open(form) {
+        pending = form;
+        text.textContent = form.getAttribute('data-confirm');
+        yes.textContent  = form.getAttribute('data-confirm-label') || 'Confirmer';
+        modal.hidden = false; modal.classList.add('open'); yes.focus();
+    }
+
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.hasAttribute && f.hasAttribute('data-confirm') && !f.__confirmed) {
+            e.preventDefault(); e.stopImmediatePropagation(); open(f);
+        }
+    }, true);
+
+    yes.addEventListener('click', function () {
+        if (!pending) return;
+        var f = pending; f.__confirmed = true; close(); f.submit();
+    });
+    no.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+
+    // Bouton « Copier »
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-copy]');
+        if (!b) return;
+        var el = document.querySelector(b.getAttribute('data-copy'));
+        if (!el) return;
+        var value = el.textContent.trim();
+        var done = function () { var old = b.innerHTML; b.textContent = 'Copié ✓'; setTimeout(function () { b.innerHTML = old; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(done, function () { fallback(el, done); });
+        } else { fallback(el, done); }
+    });
+    function fallback(el, done) {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (err) {}
+    }
+})();
+</script>
+{% block admin_scripts %}{% endblock %}
+{% endblock %}

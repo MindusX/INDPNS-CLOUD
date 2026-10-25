@@ -1,0 +1,167 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import stat, avatar, log_table, empty_state %}
+
+{% block title %}{{ target_user.display_name or target_user.primary_email }} · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set t = target_user %}
+{% set us = user_stats or {} %}
+{% set is_self = (t.id == user.id) %}
+
+<a href="/admin/users" class="adm-back">{{ icon('arrow-left') }} Retour aux utilisateurs</a>
+
+<div class="adm-head">
+    <div class="adm-user-cell" style="gap:16px;">
+        {{ avatar(t.display_name or t.primary_email, t.avatar_url, true) }}
+        <div class="meta">
+            <h1 class="account-main-title" style="margin-bottom:4px;">{{ t.display_name or t.primary_email }}</h1>
+            <div class="badges">
+                {% if t.is_active %}<span class="badge ok">Actif</span>{% else %}<span class="badge bad">Désactivé</span>{% endif %}
+                {% if t.email_verified %}<span class="badge info">Email vérifié</span>{% else %}<span class="badge mute">Email non vérifié</span>{% endif %}
+                {% if t.is_locked %}<span class="badge warn">Verrouillé</span>{% endif %}
+                {% if target_is_admin %}<span class="badge warn">{{ 'Super admin' if target_admin_role == 'super_admin' else 'Admin' }}</span>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="adm-head-actions">
+        {% if t.is_locked %}
+            <form method="POST" action="/admin/users/{{ t.id }}/unlock">
+                <button class="btn btn-secondary" type="submit">{{ icon('unlock') }} Déverrouiller</button>
+            </form>
+        {% elif not is_self %}
+            <form method="POST" action="/admin/users/{{ t.id }}/lock" data-confirm="Verrouiller ce compte pendant 24 h ? L’utilisateur ne pourra plus se connecter." data-confirm-label="Verrouiller">
+                <input type="hidden" name="duration" value="86400">
+                <button class="btn btn-warning" type="submit">{{ icon('lock') }} Verrouiller 24 h</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<div class="adm-stats">
+    {{ stat('Sessions actives', us.active_sessions or 0, ico='smartphone') }}
+    {{ stat('Tokens actifs', us.active_tokens or 0, ico='key') }}
+    {{ stat('Consentements', us.active_consents or 0, ico='link') }}
+    {{ stat('Événements', (us.events if us.events is number else (us.events | length if us.events else 0)), (us.period_days or 30) ~ ' derniers jours', ico='activity') }}
+</div>
+
+<div class="adm-grid-2">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('user') }} Informations</div></div>
+        <div class="adm-card-body">
+            <dl class="adm-kv">
+                <dt>ID</dt><dd class="mono">{{ t.id }}</dd>
+                <dt>Email</dt><dd>{{ t.primary_email }}</dd>
+                <dt>Nom d’utilisateur</dt><dd>{{ t.username or '—' }}</dd>
+                <dt>Langue / fuseau</dt><dd>{{ t.locale or '—' }} · {{ t.timezone or '—' }}</dd>
+                <dt>Mot de passe</dt><dd>{{ 'Défini' if t.has_password() else 'Aucun (connexion externe)' }}</dd>
+                <dt>Échecs de connexion</dt><dd>{{ t.failed_login_count or 0 }}</dd>
+                <dt>Dernière connexion</dt><dd>{{ t.last_login_at | datetime_format if t.last_login_at else '—' }}{% if t.last_login_ip %} <span class="mono">({{ t.last_login_ip }})</span>{% endif %}</dd>
+                <dt>Inscription</dt><dd>{{ t.created_at | datetime_format }}</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('settings') }} Modifier</div></div>
+        <div class="adm-card-body">
+            <form method="POST" action="/admin/users/{{ t.id }}" class="adm-form">
+                <div class="adm-field">
+                    <label for="display_name">Nom affiché</label>
+                    <input class="adm-input" id="display_name" name="display_name" value="{{ t.display_name or '' }}" maxlength="255">
+                </div>
+                <div class="adm-field">
+                    <label for="is_active">Compte</label>
+                    <select class="adm-select" id="is_active" name="is_active" style="width:100%" {% if is_self %}disabled title="Vous ne pouvez pas désactiver votre propre compte"{% endif %}>
+                        <option value="true" {% if t.is_active %}selected{% endif %}>Actif</option>
+                        <option value="false" {% if not t.is_active %}selected{% endif %}>Désactivé</option>
+                    </select>
+                </div>
+                {% if not t.email_verified %}
+                <div class="adm-field">
+                    <label for="email_verified">Email</label>
+                    <select class="adm-select" id="email_verified" name="email_verified" style="width:100%">
+                        <option value="">Inchangé (non vérifié)</option>
+                        <option value="true">Forcer la vérification</option>
+                    </select>
+                </div>
+                {% endif %}
+                <div class="adm-actions"><button class="btn btn-primary" type="submit">{{ icon('check') }} Enregistrer</button></div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('smartphone') }} Sessions actives ({{ sessions | length }})</div></div>
+    {% if sessions %}
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead><tr><th>Appareil</th><th>IP</th><th>Dernière activité</th><th>Expire</th></tr></thead>
+            <tbody>
+            {% for s in sessions %}
+                <tr>
+                    <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ s.user_agent }}">{{ s.user_agent or 'Inconnu' }}</td>
+                    <td class="mono">{{ s.ip_address or '—' }}</td>
+                    <td>{{ s.last_activity_at | time_ago }}</td>
+                    <td>{{ s.expires_at | datetime_format }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}{{ empty_state('Aucune session active', '', 'smartphone') }}{% endif %}
+</section>
+
+<div class="adm-grid-2">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('link') }} Applications autorisées ({{ consents | length }})</div></div>
+        {% if consents %}
+        <div class="adm-card-body" style="display:flex;flex-direction:column;gap:14px;">
+            {% for c in consents %}
+                <div>
+                    <div class="strong" style="color:var(--text);font-weight:500;">{{ c.client.name if c.client else 'Client supprimé' }}</div>
+                    <div class="chips" style="margin:6px 0;">{% for sc in (c.scopes or []) %}<span class="chip">{{ sc }}</span>{% endfor %}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">Accordé le {{ c.granted_at | datetime_format }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}{{ empty_state('Aucune application', '', 'link') }}{% endif %}
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('globe') }} Identités liées ({{ identities | length }})</div></div>
+        {% if identities %}
+        <div class="adm-table-wrap">
+            <table class="adm-table" style="min-width:0;">
+                <thead><tr><th>Fournisseur</th><th>ID externe</th><th>Lié le</th></tr></thead>
+                <tbody>
+                {% for i in identities %}
+                    <tr><td class="strong">{{ i.provider | capitalize }}</td><td class="mono">{{ i.provider_user_id }}</td><td>{{ i.created_at | datetime_format('%d/%m/%Y') }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}{{ empty_state('Aucune identité externe', '', 'globe') }}{% endif %}
+    </section>
+</div>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('file-text') }} Derniers événements</div>
+        <a class="btn btn-secondary btn-sm" href="/admin/audit?user_id={{ t.id }}">Tout voir {{ icon('chevron-right') }}</a></div>
+    {{ log_table(recent_logs, false) }}
+</section>
+
+{% if not is_self %}
+<section class="adm-card danger">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('alert-triangle') }} Zone dangereuse</div></div>
+    <div class="adm-card-body" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div><b style="font-weight:500;">Supprimer définitivement ce compte</b>
+            <div class="adm-card-desc">Sessions, consentements et identités seront supprimés. Action irréversible.</div></div>
+        <form method="POST" action="/admin/users/{{ t.id }}/delete" data-confirm="Supprimer définitivement {{ t.primary_email }} ? Cette action est irréversible." data-confirm-label="Supprimer">
+            <button class="btn btn-danger" type="submit">{{ icon('trash') }} Supprimer le compte</button>
+        </form>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

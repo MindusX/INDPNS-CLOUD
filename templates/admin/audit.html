@@ -1,0 +1,44 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import pager, log_table %}
+
+{% block title %}Journal d’audit · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set ns = namespace(qs='') %}
+{% for et in filters.event_types %}{% set ns.qs = ns.qs ~ '&event_type=' ~ (et | urlencode) %}{% endfor %}
+{% if filters.user_id %}{% set ns.qs = ns.qs ~ '&user_id=' ~ filters.user_id %}{% endif %}
+{% if filters.client_id %}{% set ns.qs = ns.qs ~ '&client_id=' ~ filters.client_id %}{% endif %}
+{% if filters.success_only %}{% set ns.qs = ns.qs ~ '&success_only=1' %}{% endif %}
+{% if filters.failures_only %}{% set ns.qs = ns.qs ~ '&failures_only=1' %}{% endif %}
+{% if filters.start_date %}{% set ns.qs = ns.qs ~ '&start_date=' ~ (filters.start_date | urlencode) %}{% endif %}
+{% if filters.end_date %}{% set ns.qs = ns.qs ~ '&end_date=' ~ (filters.end_date | urlencode) %}{% endif %}
+{% set events = ['signup','signin_success','signin_failed','signout','signout_all','password_changed','password_reset_requested','password_reset_completed','email_verification_sent','email_verified','oauth_authorize','oauth_consent_granted','oauth_consent_revoked','oauth_token_issued','oauth_token_refreshed','oauth_token_revoked','oauth_token_reuse_detected','provider_linked','provider_unlinked','provider_login','session_created','session_revoked','session_expired','account_locked','account_unlocked','account_deleted','profile_updated','admin_client_created','admin_client_updated','admin_client_deleted','admin_client_secret_rotated','admin_user_updated','admin_user_deleted','admin_granted','admin_revoked'] %}
+{% set has_filter = filters.event_types or filters.user_id or filters.client_id or filters.success_only or filters.failures_only or filters.start_date or filters.end_date %}
+
+<div class="adm-head">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Journal d’audit</h1>
+        <p class="account-main-subtitle">{{ pagination.total or 0 }} événement(s) correspondant aux filtres.</p>
+    </div>
+</div>
+
+<section class="adm-card">
+    <form method="GET" action="/admin/audit" class="adm-toolbar">
+        <select name="event_type" class="adm-select" aria-label="Type d’événement">
+            <option value="">Tous les événements</option>
+            {% for e in events %}<option value="{{ e }}" {% if e in filters.event_types %}selected{% endif %}>{{ e }}</option>{% endfor %}
+        </select>
+        <input class="adm-input" style="width:120px" type="number" min="1" name="user_id" placeholder="User ID" value="{{ filters.user_id or '' }}">
+        <input class="adm-input" style="width:120px" type="number" min="1" name="client_id" placeholder="Client ID" value="{{ filters.client_id or '' }}">
+        <input class="adm-input" style="width:auto" type="date" name="start_date" value="{{ filters.start_date }}" aria-label="Date de début">
+        <input class="adm-input" style="width:auto" type="date" name="end_date" value="{{ filters.end_date }}" aria-label="Date de fin">
+        <label class="adm-check"><input type="checkbox" name="success_only" value="1" {% if filters.success_only %}checked{% endif %}> Succès</label>
+        <label class="adm-check"><input type="checkbox" name="failures_only" value="1" {% if filters.failures_only %}checked{% endif %}> Échecs</label>
+        <button class="btn btn-primary btn-sm" type="submit">{{ icon('filter') }} Filtrer</button>
+        {% if has_filter %}<a href="/admin/audit" class="btn btn-secondary btn-sm">Réinitialiser</a>{% endif %}
+    </form>
+    {{ log_table(pagination["items"]) }}
+    {{ pager(pagination, '/admin/audit', ns.qs) }}
+</section>
+{% endblock %}

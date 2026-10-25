@@ -1,0 +1,59 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import pager, empty_state %}
+
+{% block title %}Clients OAuth · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set qs = ('&search=' ~ (search | urlencode) if search else '') ~ ('&active_only=1' if filters.active_only else '') %}
+
+<div class="adm-head">
+    <div class="account-main-header">
+        <h1 class="account-main-title">Clients OAuth</h1>
+        <p class="account-main-subtitle">{{ pagination.total or 0 }} application(s) enregistrée(s) sur la plateforme.</p>
+    </div>
+    <div class="adm-head-actions"><a href="/admin/clients/new" class="btn btn-primary">{{ icon('plus') }} Nouveau client</a></div>
+</div>
+
+<section class="adm-card">
+    <form method="GET" action="/admin/clients" class="adm-toolbar">
+        <div class="adm-search">
+            {{ icon('search') }}
+            <input type="search" name="search" class="adm-input" placeholder="Rechercher par nom ou client_id…" value="{{ search }}" autocomplete="off">
+        </div>
+        <label class="adm-check"><input type="checkbox" name="active_only" value="1" {% if filters.active_only %}checked{% endif %}> Actifs uniquement</label>
+        <button type="submit" class="btn btn-primary btn-sm">{{ icon('filter') }} Filtrer</button>
+        {% if search or filters.active_only %}<a href="/admin/clients" class="btn btn-secondary btn-sm">Réinitialiser</a>{% endif %}
+    </form>
+
+    {% if pagination["items"] %}
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead><tr><th>Application</th><th>client_id</th><th>Type</th><th>Statut</th><th>Créé le</th><th></th></tr></thead>
+            <tbody>
+            {% for c in pagination["items"] %}
+                <tr>
+                    <td>
+                        <a class="row-link" href="/admin/clients/{{ c.id }}">
+                            <div class="adm-user-cell">
+                                <div class="adm-avatar">{% if c.logo_url %}<img src="{{ c.logo_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ (c.name or '?')[0] | upper }}{% endif %}</div>
+                                <div class="meta"><span class="strong">{{ c.name }}</span><small>{{ c.owner_email or '—' }}</small></div>
+                            </div>
+                        </a>
+                    </td>
+                    <td class="mono">{{ c.client_id }}</td>
+                    <td>{% if c.is_confidential %}<span class="badge info">Confidentiel</span>{% else %}<span class="badge mute">Public</span>{% endif %}</td>
+                    <td>{% if c.is_active %}<span class="badge ok">Actif</span>{% else %}<span class="badge bad">Désactivé</span>{% endif %}</td>
+                    <td>{{ c.created_at | datetime_format('%d/%m/%Y') }}</td>
+                    <td class="row-actions"><a href="/admin/clients/{{ c.id }}" class="btn btn-secondary btn-sm">Détails</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        {{ empty_state('Aucun client OAuth', 'Créez votre première application pour commencer.', 'monitor') }}
+    {% endif %}
+    {{ pager(pagination, '/admin/clients', qs) }}
+</section>
+{% endblock %}

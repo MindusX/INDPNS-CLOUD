@@ -1,0 +1,96 @@
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Nouveau client OAuth · Admin · Indpns Auth{% endblock %}
+
+{% block admin_content %}
+{% set f = form_data or {} %}
+{% set selected = (f.scopes or 'openid profile email').replace(',', ' ').split() %}
+
+<a href="/admin/clients" class="adm-back">{{ icon('arrow-left') }} Retour aux clients</a>
+
+<div class="account-main-header">
+    <h1 class="account-main-title">Nouveau client OAuth</h1>
+    <p class="account-main-subtitle">Le secret ne sera affiché qu’une seule fois après la création.</p>
+</div>
+
+<form method="POST" action="/admin/clients" class="adm-form" id="client-form">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('monitor') }} Application</div></div>
+        <div class="adm-card-body adm-form">
+            <div class="adm-row">
+                <div class="adm-field">
+                    <label for="name">Nom <span class="req">*</span></label>
+                    <input class="adm-input" id="name" name="name" required minlength="2" maxlength="255" value="{{ f.name or '' }}" placeholder="Mon application">
+                </div>
+                <div class="adm-field">
+                    <label for="owner_email">Email du propriétaire</label>
+                    <input class="adm-input" id="owner_email" type="email" name="owner_email" value="{{ f.owner_email or '' }}" placeholder="dev@exemple.com">
+                </div>
+            </div>
+            <div class="adm-field">
+                <label for="description">Description</label>
+                <input class="adm-input" id="description" name="description" value="{{ f.description or '' }}" placeholder="Courte description affichée sur l’écran de consentement">
+            </div>
+            <div class="adm-row">
+                <div class="adm-field"><label for="logo_url">URL du logo</label><input class="adm-input" id="logo_url" type="url" name="logo_url" value="{{ f.logo_url or '' }}" placeholder="https://…"></div>
+                <div class="adm-field"><label for="homepage_url">Site web</label><input class="adm-input" id="homepage_url" type="url" name="homepage_url" value="{{ f.homepage_url or '' }}" placeholder="https://…"></div>
+            </div>
+            <div class="adm-field">
+                <label for="is_confidential">Type de client</label>
+                <select class="adm-select" id="is_confidential" name="is_confidential" style="width:100%">
+                    <option value="1" {% if f.is_confidential != '0' %}selected{% endif %}>Confidentiel — application serveur (secret conservé côté serveur)</option>
+                    <option value="0" {% if f.is_confidential == '0' %}selected{% endif %}>Public — SPA / mobile (PKCE obligatoire)</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('link') }} Redirections</div></div>
+        <div class="adm-card-body">
+            <div class="adm-field">
+                <label for="redirect_uris">redirect_uris <span class="req">*</span></label>
+                <textarea class="adm-textarea" id="redirect_uris" name="redirect_uris" required placeholder="https://monapp.com/callback&#10;https://monapp.com/auth/indpns">{{ f.redirect_uris or '' }}</textarea>
+                <div class="hint">Une URL par ligne. HTTPS requis (ou schéma personnalisé pour mobile).</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('key') }} Scopes autorisés</div></div>
+        <div class="adm-card-body">
+            <div class="adm-scopes">
+                {% for key, meta in (supported_scopes or {}).items() %}
+                <label class="adm-scope">
+                    <input type="checkbox" class="scope-box" value="{{ key }}" {% if key in selected or meta.required %}checked{% endif %} {% if meta.required %}disabled{% endif %}>
+                    <span><b>{{ key }}</b><small>{{ meta.description }}</small></span>
+                </label>
+                {% endfor %}
+            </div>
+            <input type="hidden" name="scopes" id="scopes-input" value="{{ selected | join(' ') }}">
+        </div>
+    </section>
+
+    <div class="adm-actions">
+        <button type="submit" class="btn btn-primary">{{ icon('check') }} Créer le client</button>
+        <a href="/admin/clients" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block admin_scripts %}
+<script>
+(function () {
+    var input = document.getElementById('scopes-input');
+    var boxes = document.querySelectorAll('.scope-box');
+    function sync() {
+        var v = ['openid'];
+        boxes.forEach(function (b) { if (b.checked && v.indexOf(b.value) === -1) v.push(b.value); });
+        input.value = v.join(' ');
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', sync); });
+    sync();
+})();
+</script>
+{% endblock %}
