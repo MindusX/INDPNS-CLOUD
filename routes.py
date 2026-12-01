@@ -75,6 +75,9 @@ from routes_2fa import two_factor_bp
 # Pages UI (/, /signin, /signup, /consent, etc.)
 from routes_ui import ui_bp
 
+# INDPNS Cloud control plane (authenticated console + project API)
+from cloud.routes import cloud_bp
+
 
 # =============================================================================
 # 2. LISTE ORDONNÉE DES BLUEPRINTS
@@ -106,6 +109,9 @@ BLUEPRINTS_IN_ORDER = [
 
     # 7. Pages UI (doit être en DERNIER car chemins racine)
     ("ui", ui_bp),
+
+    # 8. INDPNS Cloud console (isolated /cloud namespace)
+    ("cloud", cloud_bp),
 ]
 
 

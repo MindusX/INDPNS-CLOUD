@@ -1,5 +1,5 @@
 # =============================================================================
-# INDPNS AUTH — DOCKERFILE (PRODUCTION)
+# INDPNS CLOUD — DOCKERFILE (PRODUCTION)
 # =============================================================================
 # Fichier : Dockerfile
 # Rôle    : Image Docker pour la production (Render, VPS, etc.)
@@ -32,7 +32,7 @@ FROM python:3.11-slim AS base
 # =============================================================================
 
 LABEL maintainer="MindusX / Indpns <dev@indpns.com>"
-LABEL description="Indpns Auth — Service d'authentification central de l'écosystème Indpns"
+LABEL description="INDPNS Cloud — Cloud control plane and identity platform"
 LABEL version="1.0"
 LABEL org.opencontainers.image.source="https://github.com/indpns/auth"
 LABEL org.opencontainers.image.licenses="Proprietary"

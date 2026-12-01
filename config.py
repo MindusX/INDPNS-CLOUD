@@ -84,7 +84,7 @@ class Config:
     # 1. APPLICATION FLASK
     # -------------------------------------------------------------------------
 
-    APP_NAME = os.getenv("APP_NAME", "Indpns Auth")
+    APP_NAME = os.getenv("APP_NAME", "INDPNS Cloud")
     SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "")      # affiché sur /support
     ASSET_VERSION = os.getenv("ASSET_VERSION", "3")     # cache-busting CSS/JS
     ENVIRONMENT = os.getenv("FLASK_ENV", "production")
@@ -219,8 +219,8 @@ class Config:
     # 11. URLS PUBLIQUES ET IDENTITÉ DU SERVICE
     # -------------------------------------------------------------------------
 
-    BASE_URL = os.getenv("BASE_URL", "https://auth.indpns.com").rstrip("/")
-    ISSUER = os.getenv("ISSUER", "https://auth.indpns.com").rstrip("/")
+    BASE_URL = os.getenv("BASE_URL", "https://cloud.indpns.com").rstrip("/")
+    ISSUER = os.getenv("ISSUER", "https://cloud.indpns.com").rstrip("/")
     OAUTH_AUTHORIZE_URL = f"{BASE_URL}/oauth/authorize"
     OAUTH_TOKEN_URL = f"{BASE_URL}/oauth/token"
     OAUTH_USERINFO_URL = f"{BASE_URL}/oauth/userinfo"
@@ -236,7 +236,7 @@ class Config:
         for h in os.getenv(
             "ALLOWED_REDIRECT_HOSTS",
             "forge.indpns.com,data.indpns.com,learn.indpns.com,"
-            "studio.indpns.com,mindushub.onrender.com,mindusx.com"
+            "studio.indpns.com,cloud.indpns.com,mindushub.onrender.com,mindusx.com"
         ).split(",")
         if h.strip()
     ]
@@ -250,7 +250,7 @@ class Config:
         for o in os.getenv(
             "CORS_ORIGINS",
             "https://forge.indpns.com,https://data.indpns.com,"
-            "https://learn.indpns.com,https://studio.indpns.com"
+            "https://learn.indpns.com,https://studio.indpns.com,https://cloud.indpns.com"
         ).split(",")
         if o.strip()
     ]
@@ -390,7 +390,7 @@ class ProductionConfig(Config):
         for o in os.getenv(
             "CORS_ORIGINS",
             "https://forge.indpns.com,https://data.indpns.com,"
-            "https://learn.indpns.com,https://studio.indpns.com"
+            "https://learn.indpns.com,https://studio.indpns.com,https://cloud.indpns.com"
         ).split(",")
         if o.strip()
     ]

@@ -138,6 +138,8 @@ __all__ = [
 
     # --- 2FA (1) ---
     "UserTotp",
+    "CloudProject",
+    "CloudResource",
 ]
 
 
@@ -162,3 +164,7 @@ MODELS_BY_CATEGORY = {
     "core": ["User", "UserEmail", "UserIdentity"],
     "two_factor": ["UserTotp"],
 }
+
+
+# INDPNS Cloud control-plane models
+from models_cloud import CloudProject, CloudResource
