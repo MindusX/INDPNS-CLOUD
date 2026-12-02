@@ -256,6 +256,15 @@ def _build_security_report(user, session_count):
 # Les formulaires envoient toujours vers POST /profile (route 2).
 # =============================================================================
 
+def _cover_url_for(user_id):
+    """URL de la couverture (ou None) — jamais d'exception."""
+    try:
+        from routes_media import get_cover_url
+        return get_cover_url(user_id)
+    except Exception:
+        return None
+
+
 @account_bp.route("/profile", methods=["GET"])
 @login_required
 def profile_page():
@@ -331,6 +340,7 @@ def profile_page():
         security=_build_security_report(user, session_count),
         first_name=first_name,
         is_admin=is_admin,
+        cover_url=_cover_url_for(user.id),
     )
 
 

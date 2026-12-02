@@ -37,14 +37,28 @@
     .dash-card-body { padding: 16px 22px 20px; }
 
     /* ---------- En-tête de bienvenue ---------- */
-    .hero { display: flex; align-items: center; gap: 22px; padding: 26px; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--blue) 12%, transparent) 0%, rgba(0,0,0,0) 60%), var(--surface); }
+    .hero { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; padding: 26px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--blue) 12%, transparent) 0%, rgba(0,0,0,0) 60%), var(--surface); }
     .hero-avatar-wrap { position: relative; flex-shrink: 0; }
     .hero-avatar { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: var(--on-blue); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; overflow: hidden; box-shadow: 0 6px 28px color-mix(in srgb, var(--blue) 25%, transparent); }
-    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-avatar { position: relative; border: 4px solid var(--surface); }
+    .hero-avatar img, .m-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-cover { position: relative; flex: 0 0 auto; width: calc(100% + 52px); height: 170px; margin: -26px -26px 0; background: linear-gradient(120deg, var(--blue-dark), var(--blue) 55%, color-mix(in srgb, var(--blue) 55%, #34a853)); background-size: cover; background-position: center; }
+    .hero-cover-btn { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 17px; border: 0; background: rgba(0,0,0,.55); color: #fff; font: 500 13px/1 inherit; font-family: inherit; cursor: pointer; backdrop-filter: blur(6px); }
+    .hero-cover-btn:hover { background: rgba(0,0,0,.72); }
+    .hero-cover-btn svg { width: 16px; height: 16px; }
+    .hero-avatar-wrap { margin-top: -62px; }
+    .ph-stage { position: relative; margin: 0 auto; background: #202124; border-radius: 12px; overflow: hidden; touch-action: none; cursor: grab; max-width: 100%; }
+    .ph-stage canvas { display: block; width: 100%; height: 100%; }
+    .ph-stage.avatar { width: 280px; height: 280px; }
+    .ph-stage.avatar::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 999px rgba(0,0,0,.55); pointer-events: none; }
+    .ph-stage.cover { width: 100%; aspect-ratio: 3 / 1; }
+    .ph-zoom { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-secondary); }
+    .ph-zoom input { flex: 1; accent-color: var(--blue); }
+    .ph-err { color: var(--red, #d93025); font-size: 13px; min-height: 18px; }
     .hero-cam { position: absolute; right: -2px; bottom: -2px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--surface); background: var(--surface-hover); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .15s ease, color .15s ease; padding: 0; }
     .hero-cam:hover { background: var(--blue); color: var(--on-blue); }
     .hero-cam svg { width: 16px; height: 16px; }
-    .hero-body { min-width: 0; flex: 1; }
+    .hero-body { min-width: 0; flex: 1; padding-top: 4px; }
     .hero-hello { font-size: 28px; font-weight: 500; letter-spacing: -.4px; line-height: 1.2; overflow-wrap: anywhere; }
     .hero-email { font-size: 14px; color: var(--text-secondary); margin: 4px 0 12px; overflow-wrap: anywhere; }
     .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -133,7 +147,7 @@
     .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px 22px; }
     .m-avatar-row { display: flex; align-items: center; gap: 16px; }
     .m-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: var(--on-blue); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; overflow: hidden; flex-shrink: 0; }
-    .m-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .m-avatar { position: relative; }
     .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
     .field input, .field select { width: 100%; padding: 11px 14px; font-family: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
     .field input:focus, .field select:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent); }
@@ -179,9 +193,12 @@
 
 {# ---------- 1. En-tête de bienvenue ---------- #}
 <section class="hero">
+    <div class="hero-cover" id="hero-cover"{% if cover_url %} style="background-image:url('{{ cover_url }}')"{% endif %}>
+        <button type="button" class="hero-cover-btn" data-photo="cover" aria-label="Changer la photo de couverture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Couverture</button>
+    </div>
     <div class="hero-avatar-wrap">
-        <div class="hero-avatar">{% if user.avatar_url %}<img src="{{ user.avatar_url }}" alt="Photo de profil" referrerpolicy="no-referrer">{% else %}{{ initial }}{% endif %}</div>
-        <button type="button" class="hero-cam" data-edit aria-label="Changer la photo de profil" title="Changer la photo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button>
+        <div class="hero-avatar">{{ initial }}{% if user.avatar_url %}<img src="{{ user.avatar_url }}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</div>
+        <button type="button" class="hero-cam" data-photo="avatar" aria-label="Changer la photo de profil" title="Changer la photo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button>
     </div>
     <div class="hero-body">
         <h1 class="hero-hello">Bonjour, {{ first_name or 'bienvenue' }}</h1>
@@ -324,9 +341,9 @@
         </div>
         <div class="modal-body">
             <div class="m-avatar-row">
-                <div class="m-avatar" id="m-avatar" data-initial="{{ (user.display_name or user.primary_email)[0] | upper }}">{% if user.avatar_url %}<img src="{{ user.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ (user.display_name or user.primary_email)[0] | upper }}{% endif %}</div>
+                <div class="m-avatar" id="m-avatar" data-initial="{{ (user.display_name or user.primary_email)[0] | upper }}">{{ (user.display_name or user.primary_email)[0] | upper }}{% if user.avatar_url %}<img src="{{ user.avatar_url }}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</div>
                 <div class="field" style="flex:1;min-width:0;">
-                    <label for="avatar_url">Photo de profil (URL)</label>
+                    <label for="avatar_url">Ou lien d’une photo (URL)</label>
                     <input type="url" id="avatar_url" name="avatar_url" value="{{ user.avatar_url or '' }}" placeholder="https://github.com/votre-pseudo.png" inputmode="url" autocomplete="off">
                 </div>
             </div>
@@ -368,6 +385,118 @@
 {% endblock %}
 
 {% block scripts %}
+<div class="modal" id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
+    <div class="modal-box">
+        <div class="modal-head"><h2 id="photo-title">Photo de profil</h2><button type="button" class="modal-x" data-pclose aria-label="Fermer">×</button></div>
+        <div class="modal-body">
+            <div class="ph-stage avatar" id="ph-stage"><canvas id="ph-canvas"></canvas></div>
+            <div class="ph-zoom" id="ph-zoom-row"><span>Zoom</span><input type="range" id="ph-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></div>
+            <div class="ph-err" id="ph-err" role="alert"></div>
+            <input type="file" id="ph-file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="ph-remove">Supprimer</button>
+            <span style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn btn-secondary" id="ph-pick">Choisir une image</button><button type="button" class="btn btn-primary" id="ph-save" disabled>Enregistrer</button></span>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('photo-modal'), stage = document.getElementById('ph-stage'),
+        cv = document.getElementById('ph-canvas'), ctx = cv.getContext('2d'), zoom = document.getElementById('ph-zoom'),
+        file = document.getElementById('ph-file'), err = document.getElementById('ph-err'),
+        saveB = document.getElementById('ph-save'), title = document.getElementById('photo-title');
+    var kind = 'avatar', img = null, z = 1, ox = 0, oy = 0, W = 280, H = 280, drag = null;
+    var OUT = { avatar: [512, 512], cover: [1500, 500] };
+
+    function layout() {
+        var r = stage.getBoundingClientRect();
+        W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+        cv.width = W * 2; cv.height = H * 2;
+    }
+    function base() { return Math.max(W / img.width, H / img.height); }
+    function clamp() {
+        var s = base() * z, w = img.width * s, h = img.height * s;
+        ox = Math.min(0, Math.max(W - w, ox)); oy = Math.min(0, Math.max(H - h, oy));
+    }
+    function draw() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+        if (!img) return;
+        clamp(); var s = base() * z;
+        ctx.setTransform(2, 0, 0, 2, 0, 0);
+        ctx.drawImage(img, ox, oy, img.width * s, img.height * s);
+    }
+    function open(k) {
+        kind = k; img = null; z = 1; zoom.value = 1; err.textContent = ''; saveB.disabled = true;
+        title.textContent = k === 'cover' ? 'Photo de couverture' : 'Photo de profil';
+        stage.className = 'ph-stage ' + k;
+        modal.hidden = false; modal.classList.add('open'); document.body.classList.add('sidebar-locked');
+        layout(); draw(); file.value = '';
+        setTimeout(function () { file.click(); }, 80);
+    }
+    function close() { modal.classList.remove('open'); modal.hidden = true; document.body.classList.remove('sidebar-locked'); }
+    function load(f) {
+        err.textContent = '';
+        if (!f) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { err.textContent = 'Format non pris en charge (JPG, PNG ou WebP).'; return; }
+        var u = URL.createObjectURL(f), im = new Image();
+        im.onload = function () {
+            img = im; z = 1; zoom.value = 1; layout();
+            var s = base(); ox = (W - im.width * s) / 2; oy = (H - im.height * s) / 2;
+            draw(); saveB.disabled = false; URL.revokeObjectURL(u);
+        };
+        im.onerror = function () { err.textContent = 'Image illisible.'; };
+        im.src = u;
+    }
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-photo]');
+        if (b) { e.preventDefault(); open(b.getAttribute('data-photo')); }
+        else if (e.target.closest('[data-pclose]') || e.target === modal) close();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+    document.getElementById('ph-pick').addEventListener('click', function () { file.click(); });
+    file.addEventListener('change', function () { load(file.files[0]); });
+    zoom.addEventListener('input', function () {
+        if (!img) return;
+        var old = base() * z, cx = (W / 2 - ox) / old, cy = (H / 2 - oy) / old;
+        z = parseFloat(zoom.value); var s = base() * z;
+        ox = W / 2 - cx * s; oy = H / 2 - cy * s; draw();
+    });
+    stage.addEventListener('pointerdown', function (e) { if (!img) return; drag = { x: e.clientX, y: e.clientY, ox: ox, oy: oy }; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
+    stage.addEventListener('pointermove', function (e) { if (!drag) return; ox = drag.ox + e.clientX - drag.x; oy = drag.oy + e.clientY - drag.y; draw(); });
+    function end() { drag = null; stage.style.cursor = ''; }
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+
+    saveB.addEventListener('click', function () {
+        if (!img) return;
+        var o = OUT[kind], out = document.createElement('canvas'); out.width = o[0]; out.height = o[1];
+        var c = out.getContext('2d'), k = o[0] / W, s = base() * z;
+        c.fillStyle = '#fff'; c.fillRect(0, 0, o[0], o[1]);
+        c.imageSmoothingQuality = 'high';
+        c.drawImage(img, ox * k, oy * k, img.width * s * k, img.height * s * k);
+        saveB.disabled = true; saveB.textContent = 'Envoi…';
+        out.toBlob(function (blob) {
+            if (!blob) { err.textContent = 'Échec du traitement de l’image.'; saveB.disabled = false; saveB.textContent = 'Enregistrer'; return; }
+            var fd = new FormData(); fd.append('kind', kind); fd.append('file', blob, kind + '.jpg');
+            fetch('/profile/photo', { method: 'POST', body: fd, credentials: 'same-origin' })
+                .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+                .then(function (res) {
+                    if (res.ok && res.j.success) { location.reload(); return; }
+                    err.textContent = res.j.error || 'Envoi impossible.'; saveB.disabled = false; saveB.textContent = 'Enregistrer';
+                })
+                .catch(function () { err.textContent = 'Erreur réseau. Réessayez.'; saveB.disabled = false; saveB.textContent = 'Enregistrer'; });
+        }, 'image/jpeg', 0.88);
+    });
+    document.getElementById('ph-remove').addEventListener('click', function () {
+        if (!confirm('Supprimer cette photo ?')) return;
+        fetch('/profile/photo/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind }), credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (j.success) location.reload(); else err.textContent = j.error || 'Suppression impossible.'; })
+            .catch(function () { err.textContent = 'Erreur réseau.'; });
+    });
+    window.addEventListener('resize', function () { if (modal.classList.contains('open') && img) { layout(); draw(); } });
+})();
+</script>
 <script>
 (function () {
     var modal = document.getElementById('edit-modal');

@@ -168,3 +168,4 @@ MODELS_BY_CATEGORY = {
 
 # INDPNS Cloud control-plane models
 from models_cloud import CloudProject, CloudResource
+from models_media import UserMedia

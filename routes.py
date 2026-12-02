@@ -68,6 +68,7 @@ from routes_admin import admin_bp
 
 # Compte utilisateur (/profile, /security, /sessions, /applications)
 from routes_account import account_bp
+from routes_media import media_bp
 
 # Double authentification TOTP (/signin/2fa, /security/2fa/*)
 from routes_2fa import two_factor_bp
@@ -106,6 +107,9 @@ BLUEPRINTS_IN_ORDER = [
 
     # 6bis. Double authentification (2FA / TOTP)
     ("two_factor", two_factor_bp),
+
+    # 6ter. Photos de profil / couverture
+    ("media", media_bp),
 
     # 7. Pages UI (doit être en DERNIER car chemins racine)
     ("ui", ui_bp),

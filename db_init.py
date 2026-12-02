@@ -201,6 +201,7 @@ def ensure_all_tables(app) -> dict:
             "audit_logs",
             "cloud_projects",
             "cloud_resources",
+            "user_media",
         ]
 
         # Trie les tables manquantes selon l'ordre de création

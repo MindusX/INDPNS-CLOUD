@@ -1,0 +1,12 @@
+INDPNS Cloud v3.4 — fichiers modifiés uniquement (copiez-les par-dessus v3.3, mêmes chemins).
+
+Nouveautés
+- Photo de profil ET photo de couverture : upload depuis le profil (recadrage + zoom), stockées en base
+  (table `user_media`, créée automatiquement au démarrage). Pillow optionnel (ré-encodage si installé).
+- Avatar : si l'URL est cassée, l'initiale s'affiche (plus de texte "Photo" qui déborde).
+- Bascule de thème retirée de la barre du haut ; sélecteur Clair / Sombre / Auto dans la carte du menu latéral.
+- Barre horizontale unique pour les pages publiques (templates/_public_bar.html) :
+  mobile = menu ☰ + logo + "INDPNS Cloud" uniquement. Mode clair par défaut.
+
+Fichiers nouveaux : models_media.py, routes_media.py, templates/_public_bar.html
+Après déploiement : videz le cache navigateur (ASSET_VERSION déjà en v5 ; passez-le à 6 si CSS ancien).

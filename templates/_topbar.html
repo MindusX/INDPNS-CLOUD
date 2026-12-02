@@ -26,16 +26,10 @@
     </label>
 
     <div class="top-bar-actions">
-        {# Bascule clair / sombre #}
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème">
-            <svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg>
-        </button>
-
         {% if _tu %}
             <a href="/profile" class="top-bar-user" aria-label="Mon profil" title="{{ _tu.display_name or _tu.primary_email }}">
                 <span class="top-bar-user-avatar">
-                    {% if _tu.avatar_url %}<img src="{{ _tu.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ _tinitial }}{% endif %}
+                    {{ _tinitial }}{% if _tu.avatar_url %}<img src="{{ _tu.avatar_url }}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
                 </span>
             </a>
 

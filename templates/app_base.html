@@ -61,25 +61,35 @@
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
 
 {# BARRE DU HAUT UNIQUE — voir _topbar.html #}
-{% include "_topbar.html" %}
+{% if _u %}{% include "_topbar.html" %}{% else %}{% include "_public_bar.html" %}{% endif %}
 
 <div class="account-layout">
 
     <!-- ========================================================== -->
     <!-- BARRE LATÉRALE (identique sur toutes les pages)            -->
     <!-- ========================================================== -->
+    {% if _u %}
     <aside class="account-sidebar" id="account-sidebar" aria-label="Menu principal">
 
         {% if _u %}
-        <a href="/profile" class="account-sidebar-header" title="Mon profil">
-            <div class="account-sidebar-avatar">
-                {% if _u.avatar_url %}<img src="{{ _u.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ _initial }}{% endif %}
+        <div class="account-sidebar-card">
+            <a href="/profile" class="account-sidebar-header" title="Mon profil">
+                <div class="account-sidebar-avatar">{{ _initial }}{% if _u.avatar_url %}<img src="{{ _u.avatar_url }}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</div>
+                <div class="account-sidebar-user">
+                    <div class="account-sidebar-name">{{ _u.display_name or _u.primary_email }}</div>
+                    <div class="account-sidebar-email">{{ _u.primary_email }}</div>
+                </div>
+            </a>
+            {# Sélecteur de thème : Clair / Sombre / Auto #}
+            <div class="theme-seg" role="group" aria-label="Thème d’affichage">
+                <button type="button" data-theme-set="light" aria-pressed="true" title="Mode clair">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg>Clair</button>
+                <button type="button" data-theme-set="dark" aria-pressed="false" title="Mode sombre">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Sombre</button>
+                <button type="button" data-theme-set="system" aria-pressed="false" title="Suivre le thème de l’appareil">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Auto</button>
             </div>
-            <div class="account-sidebar-user">
-                <div class="account-sidebar-name">{{ _u.display_name or _u.primary_email }}</div>
-                <div class="account-sidebar-email">{{ _u.primary_email }}</div>
-            </div>
-        </a>
+        </div>
         {% endif %}
 
         <nav class="account-nav" aria-label="Navigation">
@@ -151,11 +161,12 @@
             {% endif %}
         </nav>
     </aside>
+    {% endif %}
 
     <!-- ========================================================== -->
     <!-- CONTENU                                                    -->
     <!-- ========================================================== -->
-    <main class="account-main {% block main_class %}{% endblock %}" id="main-content">
+    <main class="account-main {% block main_class %}{% endblock %}{% if not _u %} public{% endif %}" id="main-content">
         {% block flashes %}{% endblock %}
         {% block content %}{% endblock %}
     </main>

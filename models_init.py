@@ -73,6 +73,7 @@ def init_models():
     from models_audit import AuditLog, RateLimitBucket
     from models_admin import AdminUser, SigningKey
     from models_cloud import CloudProject, CloudResource
+    from models_media import UserMedia
 
     logger.debug("Tous les modèles SQLAlchemy importés.")
 

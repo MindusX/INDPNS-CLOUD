@@ -1,0 +1,83 @@
+{# _public_bar.html — UNE seule barre horizontale pour toutes les pages PUBLIQUES.
+   Bureau : logo + liens + thème + boutons. Mobile : uniquement menu ☰ + logo + « INDPNS Cloud ».
+   Nécessite theme.css (variables) chargé dans la page. #}
+{% from "_brand.html" import logo %}
+<style>
+.pb{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--border);font-family:var(--font,'Google Sans',Roboto,Arial,sans-serif)}
+.pb *{box-sizing:border-box}
+body:has(> .pb){justify-content:flex-start !important;padding-top:0 !important}
+body > .pb{align-self:stretch;width:calc(100% + 32px);margin:0 -16px 16px}
+body > .pb + *{margin-top:auto;margin-bottom:auto}
+.pb-in{max-width:1200px;margin:0 auto;height:64px;padding:0 24px;display:flex;align-items:center;gap:8px}
+.pb-brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--text-secondary);text-decoration:none;margin-right:16px;white-space:nowrap}
+.pb-brand b{color:var(--text);font-weight:500}
+.pb-links{display:flex;gap:4px;flex:1}
+.pb-links a{padding:8px 14px;border-radius:4px;font-size:14px;font-weight:500;color:var(--text);text-decoration:none}
+.pb-links a:hover{background:var(--surface-hover)}
+.pb-act{display:flex;align-items:center;gap:8px}
+.pb-btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);color:var(--blue);background:transparent;white-space:nowrap}
+.pb-btn:hover{background:var(--surface-hover)}
+.pb-btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.pb-btn.primary:hover{filter:brightness(1.08)}
+.pb-menu{display:none;width:40px;height:40px;margin-left:-8px;border:0;border-radius:50%;background:none;color:var(--text-secondary);cursor:pointer;align-items:center;justify-content:center}
+.pb-menu:hover{background:var(--surface-hover)}
+.pb-menu svg{width:24px;height:24px}
+.pb-panel{display:none}
+@media(max-width:720px){
+  .pb-in{padding:0 12px;gap:4px}
+  .pb-menu{display:flex}
+  .pb-brand{margin-right:0;font-size:18px}
+  .pb-links,.pb-act{display:none}
+  .pb-panel.open{display:block;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 8px 16px rgba(0,0,0,.15);padding:8px 16px 16px}
+  .pb-panel a.pb-l{display:block;padding:12px 8px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-radius:6px}
+  .pb-panel a.pb-l:hover{background:var(--surface-hover)}
+  .pb-panel .theme-seg{margin:10px 0}
+  .pb-panel .pb-row{display:flex;gap:8px}.pb-panel .pb-row .pb-btn{flex:1}
+}
+</style>
+<header class="pb" id="pb">
+  <div class="pb-in">
+    <button type="button" class="pb-menu" id="pb-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="pb-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="pb-brand" href="/" aria-label="INDPNS Cloud — Accueil">{{ logo(30) }}<span>INDPNS <b>Cloud</b></span></a>
+    <nav class="pb-links" aria-label="Navigation principale">
+      <a href="/#produits">Produits</a><a href="/#securite">Sécurité</a><a href="/#ecosysteme">Écosystème</a><a href="/docs">Documentation</a><a href="/support">Support</a>
+    </nav>
+    <div class="pb-act">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème">
+        <svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg>
+      </button>
+      {% if (user is defined and user) or (_u is defined and _u) %}
+        <a class="pb-btn" href="/profile">Mon compte</a><a class="pb-btn primary" href="/cloud/">Console</a>
+      {% else %}
+        <a class="pb-btn" href="/signin">Se connecter</a><a class="pb-btn primary" href="/signup">Commencer</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="pb-panel" id="pb-panel">
+    <a class="pb-l" href="/#produits">Produits</a><a class="pb-l" href="/#securite">Sécurité</a><a class="pb-l" href="/#ecosysteme">Écosystème</a><a class="pb-l" href="/docs">Documentation</a><a class="pb-l" href="/support">Support</a>
+    <div class="theme-seg" role="group" aria-label="Thème d’affichage">
+      <button type="button" data-theme-set="light" aria-pressed="true">Clair</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Sombre</button>
+      <button type="button" data-theme-set="system" aria-pressed="false">Auto</button>
+    </div>
+    <div class="pb-row">
+      {% if (user is defined and user) or (_u is defined and _u) %}
+        <a class="pb-btn" href="/profile">Mon compte</a><a class="pb-btn primary" href="/cloud/">Console</a>
+      {% else %}
+        <a class="pb-btn" href="/signin">Se connecter</a><a class="pb-btn primary" href="/signup">Commencer</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<script>
+(function(){var m=document.getElementById('pb-menu'),p=document.getElementById('pb-panel');if(!m||!p)return;
+function set(o){p.classList.toggle('open',o);m.setAttribute('aria-expanded',o);}
+m.addEventListener('click',function(e){e.stopPropagation();set(!p.classList.contains('open'));});
+p.addEventListener('click',function(e){if(e.target.closest('a.pb-l'))set(false);});
+document.addEventListener('click',function(e){if(!e.target.closest('#pb'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(innerWidth>720)set(false);});})();
+</script>

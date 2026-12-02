@@ -782,7 +782,6 @@
 </head>
 
 <body>
-<button type="button" class="theme-toggle floating" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème"><svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg></button>
     {# ================================================================ #}
     {# SKIP LINK (accessibilité)                                        #}
     {# ================================================================ #}
@@ -792,30 +791,7 @@
     {# HEADER                                                           #}
     {# ================================================================ #}
     {% block header %}
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a href="/" class="site-logo" aria-label="INDPNS Cloud — Accueil">
-                {% from "_brand.html" import logo %}{{ logo(28) }}
-                <span>INDPNS <span class="text-primary">Cloud</span></span>
-            </a>
-
-            <nav class="flex items-center gap-3" aria-label="Navigation principale">
-                {% if user is defined and user %}
-                    <a href="/profile" class="btn btn-ghost btn-sm">
-                        <i data-lucide="user" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">{{ user.display_name or user.primary_email }}</span>
-                    </a>
-                    <a href="/logout" class="btn btn-secondary btn-sm">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Déconnexion</span>
-                    </a>
-                {% else %}
-                    <a href="/signin" class="btn btn-ghost btn-sm">Connexion</a>
-                    <a href="/signup" class="btn btn-primary btn-sm">Créer un compte</a>
-                {% endif %}
-            </nav>
-        </div>
-    </header>
+    {% include "_public_bar.html" %}
     {% endblock %}
 
     {# ================================================================ #}
