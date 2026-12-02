@@ -1,0 +1,10 @@
+{# _brand.html — logo INDPNS Cloud (SVG inline, aucune image externe)
+   Usage : {% from "_brand.html" import logo %}  {{ logo(28) }} #}
+{% macro logo(size=28) -%}
+<svg class="brand-logo" width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+<path fill="#1a73e8" d="M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z"/>
+<path fill="#fff" fill-opacity=".92" d="M14 12h2v8h-2zM18 12h2v8h-2z" opacity="0"/>
+<path fill="#ea4335" d="M23.1 11.6A6.7 6.7 0 0 1 28 18.1c0 .3 0 .6-.1.9H24a4 4 0 0 0-1.9-3.4z" opacity="0"/>
+<text x="16" y="21" text-anchor="middle" font-family="Google Sans,Roboto,Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">IN</text>
+</svg>
+{%- endmacro %}

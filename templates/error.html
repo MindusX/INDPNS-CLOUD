@@ -4,7 +4,7 @@
 {# META                                                              #}
 {# ================================================================ #}
 {% block title %}
-{% if error_code == 404 %}Page introuvable{% elif error_code == 403 %}Accès interdit{% elif error_code == 429 %}Trop de requêtes{% elif error_code == 500 %}Erreur interne{% elif error_code == 503 %}Service indisponible{% else %}Erreur{% endif %} — Indpns Auth
+{% if error_code == 404 %}Page introuvable{% elif error_code == 403 %}Accès interdit{% elif error_code == 429 %}Trop de requêtes{% elif error_code == 500 %}Erreur interne{% elif error_code == 503 %}Service indisponible{% else %}Erreur{% endif %} — INDPNS Cloud
 {% endblock %}
 
 {% block meta_description %}Une erreur est survenue.{% endblock %}
@@ -70,7 +70,7 @@
     }
 
     .error-icon.info {
-        background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+        background: linear-gradient(135deg, #d2e3fc 0%, #BFDBFE 100%);
         color: var(--color-info);
     }
 
@@ -245,7 +245,7 @@
 {% block header %}
 <header class="site-header">
     <div class="site-header-inner">
-        <a href="/" class="site-logo" aria-label="Indpns Auth — Accueil">
+        <a href="/" class="site-logo" aria-label="INDPNS Cloud — Accueil">
             <span class="site-logo-mark" aria-hidden="true">In</span>
             <span>Indpns <span class="text-primary">Auth</span></span>
         </a>
@@ -478,7 +478,7 @@
     // LOG DE L'ERREUR EN CONSOLE (dev uniquement)
     // ==========================================================
     {% if environment == 'development' %}
-    console.error('Indpns Auth — Erreur {{ error_code }} :', '{{ error_message | e }}', '{{ error_description | e }}');
+    console.error('INDPNS Cloud — Erreur {{ error_code }} :', '{{ error_message | e }}', '{{ error_description | e }}');
     {% endif %}
 </script>
 {% endblock %}

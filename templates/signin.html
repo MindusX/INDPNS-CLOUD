@@ -1,41 +1,41 @@
-<!DOCTYPE html>
+{% from "_brand.html" import logo %}<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
-    <title>Connexion · Indpns Auth</title>
-    <meta name="description" content="Connectez-vous à votre compte Indpns pour accéder à tous vos produits Mindus.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a73e8' d='M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z'/%3E%3C/svg%3E">
+    <title>Connexion · INDPNS Cloud</title>
+    <meta name="description" content="Connectez-vous à votre compte INDPNS pour accéder à tous vos services INDPNS Cloud.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#ffffff">
 
     <!-- Polices -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
     <style>
         /* ============================================================
-           VARIABLES — THÈME NOIR
+           VARIABLES — THÈME GOOGLE CLOUD (clair)
         ============================================================ */
         :root {
-            --bg: #000000;
-            --bg-card: #000000;
-            --surface: #0A0A0A;
-            --border: #3C3C3C;
-            --border-focus: #8AB4F8;
+            --bg: #ffffff;
+            --bg-card: #ffffff;
+            --surface: #f8f9fa;
+            --border: #dadce0;
+            --border-focus: #1a73e8;
             --border-hover: #5F6368;
-            --text: #E8EAED;
-            --text-secondary: #9AA0A6;
+            --text: #202124;
+            --text-secondary: #5f6368;
             --text-muted: #5F6368;
-            --blue: #8AB4F8;
-            --blue-hover: #A5C7FA;
-            --blue-dark: #669DF6;
-            --error: #F28B82;
-            --error-bg: rgba(242, 139, 130, 0.1);
+            --blue: #1a73e8;
+            --blue-hover: #1765cc;
+            --blue-dark: #174ea6;
+            --error: #d93025;
+            --error-bg: rgba(217,48,37, 0.1);
             --radius: 4px;
         }
 
@@ -51,7 +51,7 @@
         }
 
         body {
-            font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
@@ -225,7 +225,7 @@
         }
 
         .password-toggle:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(60,64,67, 0.05);
             color: var(--text);
         }
 
@@ -245,7 +245,7 @@
             font-family: inherit;
             font-size: 14px;
             font-weight: 500;
-            color: #000000;
+            color: #fff;
             background: var(--blue);
             border: none;
             border-radius: var(--radius);
@@ -257,7 +257,7 @@
 
         .btn-next:hover:not(:disabled) {
             background: var(--blue-hover);
-            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+            box-shadow: 0 1px 3px rgba(26,115,232, 0.4);
         }
 
         .btn-next:active:not(:disabled) {
@@ -304,7 +304,7 @@
             gap: 10px;
             padding: 12px 14px;
             background: var(--error-bg);
-            border: 1px solid rgba(242, 139, 130, 0.3);
+            border: 1px solid rgba(217,48,37, 0.3);
             border-radius: var(--radius);
             color: var(--error);
             font-size: 13px;
@@ -421,7 +421,7 @@
             width: 16px;
             height: 16px;
             border: 2px solid rgba(0, 0, 0, 0.3);
-            border-top-color: #000000;
+            border-top-color: #fff;
             border-radius: 50%;
             animation: spin 0.6s linear infinite;
         }
@@ -461,6 +461,15 @@
                 margin-bottom: 24px;
             }
         }
+
+        /* --- Google Cloud : carte centrée sur fond gris clair --- */
+        body { background: #f8f9fa; }
+        .signin-container, .signup-container, .tfa-container, .container {
+            background: #fff; border: 1px solid var(--border); border-radius: 8px;
+            padding: 40px 40px 36px; box-shadow: none;
+        }
+        .signin-brand svg, .signup-brand svg, .brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
+        @media (max-width: 520px) { .signin-container, .signup-container, .tfa-container, .container { padding: 28px 20px; border-radius: 0; border-left: 0; border-right: 0; } }
     </style>
 </head>
 
@@ -472,9 +481,9 @@
     <!-- LOGO + MARQUE                                                -->
     <!-- ============================================================ -->
     <div class="signin-brand">
-        <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
+        {{ logo(40) }}
         <span class="signin-brand-text">
-            Indpns <span class="brand">Auth</span>
+            INDPNS <span class="brand">Cloud</span>
         </span>
     </div>
 
@@ -489,9 +498,9 @@
 
     <p class="signin-subtitle">
         {% if client_name %}
-            Utilisez votre compte Indpns pour continuer vers <strong>{{ client_name }}</strong>.
+            Utilisez votre compte INDPNS pour continuer vers <strong>{{ client_name }}</strong>.
         {% else %}
-            Utilisez votre compte Indpns pour accéder à tous vos produits Mindus.
+            Utilisez votre compte INDPNS pour accéder à tous vos services INDPNS Cloud.
         {% endif %}
     </p>
 
@@ -677,7 +686,7 @@
 
         if (!email || !email.includes('@')) {
             emailInput.focus();
-            emailInput.style.borderColor = '#F28B82';
+            emailInput.style.borderColor = '#d93025';
             setTimeout(() => { emailInput.style.borderColor = ''; }, 2000);
             return;
         }
@@ -756,7 +765,7 @@
         if (!password) {
             e.preventDefault();
             passwordInput.focus();
-            passwordInput.style.borderColor = '#F28B82';
+            passwordInput.style.borderColor = '#d93025';
             setTimeout(() => { passwordInput.style.borderColor = ''; }, 2000);
             return false;
         }

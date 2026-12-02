@@ -131,3 +131,28 @@ def api_create_project():
 def api_health():
     return jsonify({"service": "indpns-cloud-control-plane", "status": "ok",
                     "infrastructure_provisioning": "not_configured"})
+
+
+# -----------------------------------------------------------------------------
+# Pages de services (aucun lien mort dans la console)
+# -----------------------------------------------------------------------------
+SERVICES = {
+    "compute": ("Compute Engine", "Machines virtuelles et calcul évolutif.", "RESSOURCES"),
+    "hosting": ("App Hosting", "Déployez des applications web et des API.", "RESSOURCES"),
+    "kubernetes": ("Kubernetes Engine", "Clusters de conteneurs managés.", "RESSOURCES"),
+    "databases": ("Bases de données", "PostgreSQL, MySQL et cache managé.", "RESSOURCES"),
+    "storage": ("Cloud Storage", "Stockage objet, buckets et distribution.", "RESSOURCES"),
+    "network": ("Réseau", "VPC, pare-feu, équilibreurs de charge et DNS.", "OPÉRATIONS"),
+    "monitoring": ("Monitoring", "Métriques, journaux et alertes.", "OPÉRATIONS"),
+    "billing": ("Facturation", "Budgets, coûts et moyens de paiement.", "OPÉRATIONS"),
+    "iam": ("IAM et administration", "Rôles, comptes de service et permissions.", "OPÉRATIONS"),
+}
+
+
+@cloud_bp.get("/services/<slug>")
+@login_required
+def service_page(slug):
+    info = SERVICES.get(slug)
+    if not info:
+        return redirect(url_for("cloud.dashboard"))
+    return render_template("cloud/service.html", slug=slug, title=info[0], summary=info[1], services=SERVICES)

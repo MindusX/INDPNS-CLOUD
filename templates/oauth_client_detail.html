@@ -1,7 +1,7 @@
 {# Page convertie vers le layout commun app_base.html (barre du haut + barre latérale partagées) #}
 {% extends "app_base.html" %}
 
-{% block title %}{{ client.name }} · Indpns Auth{% endblock %}
+{% block title %}{{ client.name }} · INDPNS Cloud{% endblock %}
 {% block meta_description %}{% endblock %}
 
 {% block head %}
@@ -30,7 +30,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .app-logo-lg {
             width: 72px; height: 72px; border-radius: var(--radius-md);
-            background: linear-gradient(135deg, rgba(138, 180, 248, 0.15) 0%, rgba(102, 157, 246, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(26,115,232, 0.15) 0%, rgba(102, 157, 246, 0.1) 100%);
             border: 1px solid var(--border);
             display: flex; align-items: center; justify-content: center;
             font-weight: 700; font-size: 28px; color: var(--blue);
@@ -58,13 +58,13 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .badge-inactive { background: rgba(154, 160, 166, 0.1); color: var(--text-muted); }
 
-.badge-confidential { background: rgba(138, 180, 248, 0.1); color: var(--blue); }
+.badge-confidential { background: rgba(26,115,232, 0.1); color: var(--blue); }
 
-.badge-public { background: rgba(253, 214, 99, 0.1); color: var(--warning); }
+.badge-public { background: rgba(176,96,0, 0.1); color: var(--warning); }
 
 .secret-alert {
-            background: rgba(253, 214, 99, 0.08);
-            border: 1px solid rgba(253, 214, 99, 0.4);
+            background: rgba(176,96,0, 0.08);
+            border: 1px solid rgba(176,96,0, 0.4);
             border-radius: var(--radius-md);
             padding: 20px; margin-bottom: 24px;
         }
@@ -94,7 +94,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .copy-btn {
             display: inline-flex; align-items: center; gap: 4px;
-            padding: 6px 12px; background: var(--blue); color: #000;
+            padding: 6px 12px; background: var(--blue); color: #fff;
             border: none; border-radius: var(--radius);
             font-size: 12px; font-weight: 600; cursor: pointer;
             flex-shrink: 0; transition: background 0.15s ease;
@@ -141,8 +141,8 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .chip {
             display: inline-flex; align-items: center;
-            padding: 3px 10px; background: rgba(138, 180, 248, 0.1);
-            border: 1px solid rgba(138, 180, 248, 0.25);
+            padding: 3px 10px; background: rgba(26,115,232, 0.1);
+            border: 1px solid rgba(26,115,232, 0.25);
             border-radius: 9999px; font-size: 11px;
             font-weight: 500; color: var(--blue);
             font-family: 'SF Mono', 'Monaco', monospace;
@@ -156,11 +156,11 @@ html, body { height: 100%; overflow-x: hidden; }
             text-decoration: none;
         }
 
-.btn-primary { color: #000; background: var(--blue); }
+.btn-primary { color: #fff; background: var(--blue); }
 
 .btn-primary:hover:not(:disabled) {
             background: var(--blue-hover);
-            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+            box-shadow: 0 1px 3px rgba(26,115,232, 0.4);
         }
 
 .btn-secondary {
@@ -175,11 +175,11 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .btn-danger {
             color: var(--error); background: transparent;
-            border: 1px solid rgba(242, 139, 130, 0.5);
+            border: 1px solid rgba(217,48,37, 0.5);
         }
 
 .btn-danger:hover:not(:disabled) {
-            color: #000; background: var(--error); border-color: var(--error);
+            color: #fff; background: var(--error); border-color: var(--error);
         }
 
 .btn svg { width: 16px; height: 16px; }
@@ -196,13 +196,13 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .flash-message.success {
             background: var(--success-bg);
-            border: 1px solid rgba(129, 201, 149, 0.3);
+            border: 1px solid rgba(24,128,56, 0.3);
             color: var(--success);
         }
 
 .flash-message.error {
             background: var(--error-bg);
-            border: 1px solid rgba(242, 139, 130, 0.3);
+            border: 1px solid rgba(217,48,37, 0.3);
             color: var(--error);
         }
 

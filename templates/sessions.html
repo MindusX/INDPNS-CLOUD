@@ -1,7 +1,7 @@
 {# Page convertie vers le layout commun app_base.html (barre du haut + barre latérale partagées) #}
 {% extends "app_base.html" %}
 
-{% block title %}Sessions actives · Indpns Auth{% endblock %}
+{% block title %}Sessions actives · INDPNS Cloud{% endblock %}
 {% block meta_description %}Gérez vos sessions actives sur tous vos appareils.{% endblock %}
 
 {% block head %}
@@ -43,9 +43,9 @@ html, body {
         }
 
 .session-item.current {
-            background: rgba(138, 180, 248, 0.05);
+            background: rgba(26,115,232, 0.05);
             border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.08);
+            box-shadow: 0 0 0 3px rgba(26,115,232, 0.08);
         }
 
 .session-icon {
@@ -100,7 +100,7 @@ html, body {
             font-weight: 600;
             border-radius: 9999px;
             background: var(--blue);
-            color: #000000;
+            color: #fff;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
@@ -160,20 +160,20 @@ html, body {
 
 .btn-revoke:hover {
             color: var(--error);
-            border-color: rgba(242, 139, 130, 0.5);
+            border-color: rgba(217,48,37, 0.5);
             background: var(--error-bg);
         }
 
 .btn-revoke.confirming {
             background: var(--error);
-            color: #000000;
+            color: #fff;
             border-color: var(--error);
         }
 
 .btn-revoke.confirming:hover {
-            background: #E57373;
-            border-color: #E57373;
-            color: #000000;
+            background: #d93025;
+            border-color: #d93025;
+            color: #fff;
         }
 
 .btn-revoke svg {
@@ -252,8 +252,8 @@ html, body {
         }
 
 .info-box {
-            background: rgba(138, 180, 248, 0.08);
-            border: 1px solid rgba(138, 180, 248, 0.25);
+            background: rgba(26,115,232, 0.08);
+            border: 1px solid rgba(26,115,232, 0.25);
             border-radius: var(--radius-md);
             padding: 14px 16px;
             font-size: 13px;
@@ -291,13 +291,13 @@ html, body {
 
 .flash-message.success {
             background: var(--success-bg);
-            border: 1px solid rgba(129, 201, 149, 0.3);
+            border: 1px solid rgba(24,128,56, 0.3);
             color: var(--success);
         }
 
 .flash-message.error {
             background: var(--error-bg);
-            border: 1px solid rgba(242, 139, 130, 0.3);
+            border: 1px solid rgba(217,48,37, 0.3);
             color: var(--error);
         }
 

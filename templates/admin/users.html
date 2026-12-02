@@ -2,7 +2,7 @@
 {% from "_icons.html" import icon %}
 {% from "admin/_macros.html" import avatar, pager, empty_state %}
 
-{% block title %}Utilisateurs · Admin · Indpns Auth{% endblock %}
+{% block title %}Utilisateurs · Admin · INDPNS Cloud{% endblock %}
 
 {% block admin_content %}
 {% set qs = ('&search=' ~ (search | urlencode) if search else '') ~ ('&active_only=1' if filters.active_only else '') ~ ('&verified_only=1' if filters.verified_only else '') %}

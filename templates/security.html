@@ -1,7 +1,7 @@
 {# Page convertie vers le layout commun app_base.html (barre du haut + barre latérale partagées) #}
 {% extends "app_base.html" %}
 
-{% block title %}Sécurité · Indpns Auth{% endblock %}
+{% block title %}Sécurité · INDPNS Cloud{% endblock %}
 {% block meta_description %}Gérez la sécurité de votre compte Indpns : mot de passe, connexions externes.{% endblock %}
 
 {% block head %}
@@ -144,7 +144,7 @@ html, body {
         }
 
 .password-toggle:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(60,64,67, 0.05);
             color: var(--text);
         }
 
@@ -274,13 +274,13 @@ html, body {
         }
 
 .btn-primary {
-            color: #000000;
+            color: #fff;
             background: var(--blue);
         }
 
 .btn-primary:hover:not(:disabled) {
             background: var(--blue-hover);
-            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+            box-shadow: 0 1px 3px rgba(26,115,232, 0.4);
         }
 
 .btn-primary:active:not(:disabled) {
@@ -302,11 +302,11 @@ html, body {
 .btn-danger {
             color: var(--error);
             background: transparent;
-            border: 1px solid rgba(242, 139, 130, 0.5);
+            border: 1px solid rgba(217,48,37, 0.5);
         }
 
 .btn-danger:hover:not(:disabled) {
-            color: #000000;
+            color: #fff;
             background: var(--error);
             border-color: var(--error);
         }
@@ -397,12 +397,12 @@ html, body {
         }
 
 .account-section.danger {
-            border-color: rgba(242, 139, 130, 0.3);
+            border-color: rgba(217,48,37, 0.3);
         }
 
 .account-section.danger .account-section-header {
-            background: rgba(242, 139, 130, 0.05);
-            border-bottom-color: rgba(242, 139, 130, 0.2);
+            background: rgba(217,48,37, 0.05);
+            border-bottom-color: rgba(217,48,37, 0.2);
         }
 
 .account-section.danger .account-section-title {
@@ -419,8 +419,8 @@ html, body {
             justify-content: space-between;
             gap: 16px;
             padding: 16px;
-            background: rgba(242, 139, 130, 0.05);
-            border: 1px solid rgba(242, 139, 130, 0.2);
+            background: rgba(217,48,37, 0.05);
+            border: 1px solid rgba(217,48,37, 0.2);
             border-radius: var(--radius-md);
             flex-wrap: wrap;
         }
@@ -456,19 +456,19 @@ html, body {
 
 .flash-message.success {
             background: var(--success-bg);
-            border: 1px solid rgba(129, 201, 149, 0.3);
+            border: 1px solid rgba(24,128,56, 0.3);
             color: var(--success);
         }
 
 .flash-message.error {
             background: var(--error-bg);
-            border: 1px solid rgba(242, 139, 130, 0.3);
+            border: 1px solid rgba(217,48,37, 0.3);
             color: var(--error);
         }
 
 .flash-message.info {
-            background: rgba(138, 180, 248, 0.1);
-            border: 1px solid rgba(138, 180, 248, 0.3);
+            background: rgba(26,115,232, 0.1);
+            border: 1px solid rgba(26,115,232, 0.3);
             color: var(--blue);
         }
 
@@ -937,7 +937,7 @@ html, body {
             if (!confirmInput || !passwordInput) return;
             if (confirmInput.value && confirmInput.value !== passwordInput.value) {
                 matchError.style.display = 'flex';
-                confirmInput.style.borderColor = '#F28B82';
+                confirmInput.style.borderColor = '#d93025';
             } else {
                 matchError.style.display = 'none';
                 confirmInput.style.borderColor = '';

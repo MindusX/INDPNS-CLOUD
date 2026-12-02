@@ -86,8 +86,9 @@ class Config:
 
     APP_NAME = os.getenv("APP_NAME", "INDPNS Cloud")
     SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "")      # affiché sur /support
-    ASSET_VERSION = os.getenv("ASSET_VERSION", "3")     # cache-busting CSS/JS
+    ASSET_VERSION = os.getenv("ASSET_VERSION", "4")     # cache-busting CSS/JS
     ENVIRONMENT = os.getenv("FLASK_ENV", "production")
+    NOT_FOUND_REDIRECT = os.getenv("NOT_FOUND_REDIRECT", "true").lower() == "true"  # 404 navigateur → accueil
     DEBUG = False
     TESTING = False
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")

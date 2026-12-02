@@ -3,7 +3,7 @@
 {# ================================================================ #}
 {# META                                                              #}
 {# ================================================================ #}
-{% block title %}{{ client.name }} souhaite accéder à votre compte — Indpns Auth{% endblock %}
+{% block title %}{{ client.name }} souhaite accéder à votre compte — INDPNS Cloud{% endblock %}
 
 {% block meta_description %}Autorisez {{ client.name }} à accéder à votre compte Indpns.{% endblock %}
 
@@ -166,7 +166,7 @@
     }
 
     .consent-change-account:hover {
-        background-color: #DBEAFE;
+        background-color: #d2e3fc;
         text-decoration: underline;
     }
 
@@ -208,7 +208,7 @@
         width: 2rem;
         height: 2rem;
         border-radius: var(--radius-sm);
-        background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+        background: linear-gradient(135deg, #d2e3fc 0%, #e8f0fe 100%);
         color: var(--color-primary);
         display: flex;
         align-items: center;
@@ -243,12 +243,12 @@
     /* LEGAL NOTICE                                               #}
     /* ========================================================== */
     .consent-legal {
-        background-color: #EFF6FF;
-        border: 1px solid #DBEAFE;
+        background-color: #e8f0fe;
+        border: 1px solid #d2e3fc;
         border-radius: var(--radius-md);
         padding: 0.75rem 0.875rem;
         font-size: 0.75rem;
-        color: #1E40AF;
+        color: #174ea6;
         line-height: 1.5;
         display: flex;
         gap: 0.5rem;
@@ -308,7 +308,7 @@
 {% block header %}
 <header class="site-header">
     <div class="site-header-inner">
-        <a href="/" class="site-logo" aria-label="Indpns Auth — Accueil">
+        <a href="/" class="site-logo" aria-label="INDPNS Cloud — Accueil">
             <span class="site-logo-mark" aria-hidden="true">In</span>
             <span>Indpns <span class="text-primary">Auth</span></span>
         </a>
@@ -328,7 +328,7 @@
         <!-- LOGO DOUBLE (Indpns → Client)                              -->
         <!-- ========================================================= -->
         <div class="consent-logos">
-            <div class="consent-logo indpns" aria-label="Indpns Auth">
+            <div class="consent-logo indpns" aria-label="INDPNS Cloud">
                 In
             </div>
 

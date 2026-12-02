@@ -1,0 +1,8 @@
+{% extends 'cloud/base.html' %}{% block title %}{{ title }} — INDPNS Cloud{% endblock %}{% block content %}
+{% from "_icons.html" import icon %}
+<div class="page-heading"><div><div class="breadcrumbs">INDPNS Cloud <span>›</span> {{ title }}</div><h1>{{ title }}</h1><p>{{ summary }}</p></div><a class="btn primary" href="{{ url_for('cloud.projects') }}">Créer un projet</a></div>
+<div class="notice info"><strong>Fournisseur d'infrastructure à connecter</strong><span>Ce service est enregistré dans le control plane INDPNS Cloud. Le provisionnement réel sera disponible dès qu'un fournisseur d'infrastructure sera configuré. Vous pouvez déjà organiser vos demandes dans un projet.</span><a href="{{ url_for('cloud.projects') }}">Gérer les projets</a></div>
+<div class="empty-state"><div class="empty-icon">{{ icon('cloud', 32) }}</div><h3>Aucune ressource {{ title }}</h3><p>Créez un projet, puis enregistrez une demande de ressource depuis sa page de détail.</p><a class="btn primary" href="{{ url_for('cloud.projects') }}">Aller aux projets</a></div>
+<div class="section-heading"><div><h2>Autres services</h2></div></div>
+<div class="quick-grid">{% for k,v in services.items() if k != slug %}<a class="quick-card" href="{{ url_for('cloud.service_page', slug=k) }}"><b>{{ v[0] }}</b><p>{{ v[1] }}</p><span class="pill gray">Planifié</span></a>{% endfor %}</div>
+{% endblock %}

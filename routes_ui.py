@@ -221,7 +221,7 @@ def _compute_is_admin(user) -> bool:
 # HELPERS GÉNÉRIQUES
 # =============================================================================
 
-def _get_next_url(default: str = "/profile") -> str:
+def _get_next_url(default: str = "/cloud/") -> str:
     """
     Récupère l'URL de redirection après action (?next=...).
 
@@ -324,9 +324,16 @@ def _get_user_api_keys(user_id):
 # =============================================================================
 
 @ui_bp.route("/", methods=["GET"])
+@ui_bp.route("/home", methods=["GET"])
+@ui_bp.route("/index", methods=["GET"])
+@ui_bp.route("/index.html", methods=["GET"])
 def index():
-    """Landing publique."""
-    user = get_current_user_from_session()
+    """Landing publique INDPNS Cloud (ne renvoie JAMAIS 404, même si la DB est HS)."""
+    try:
+        user = get_current_user_from_session()
+    except Exception as e:
+        logger.warning(f"Accueil : session/DB indisponible ({e})")
+        user = None
 
     return render_template(
         "index.html",
@@ -334,6 +341,12 @@ def index():
         providers=_get_providers_for_template(),
         is_admin=_compute_is_admin(user),
     )
+
+
+@ui_bp.route("/healthz", methods=["GET"])
+def healthz():
+    """Sonde de santé publique (Render / uptime)."""
+    return {"status": "ok", "service": "indpns-cloud"}, 200
 
 
 # =============================================================================
@@ -368,10 +381,10 @@ def signin():
             return redirect(oauth_next, code=302)
         
         logger.info(f"✅ User déjà connecté → redirect /profile")
-        return redirect("/profile", code=302)
+        return redirect("/cloud/", code=302)
 
     # --- Récupération du contexte ---
-    next_url = _get_next_url(default="/profile")
+    next_url = _get_next_url(default="/cloud/")
 
     # Récupère le nom du client OAuth si `client_id` dans ?next=
     client_name = None
@@ -641,7 +654,7 @@ def signin():
 
     logger.info(f"✅ Connexion réussie : user_id={user.id} → /profile")
 
-    return redirect("/profile", code=302)
+    return redirect("/cloud/", code=302)
 
 
 # =============================================================================
@@ -665,7 +678,7 @@ def signup():
             return redirect(oauth_next, code=302)
         
         logger.info(f"✅ User déjà connecté → redirect /profile")
-        return redirect("/profile", code=302)
+        return redirect("/cloud/", code=302)
 
     if request.method == "GET":
         return render_template(
@@ -798,7 +811,7 @@ def signup():
 
     logger.info(f"✅ Inscription réussie : user_id={user.id} → /profile")
 
-    return redirect("/profile", code=302)
+    return redirect("/cloud/", code=302)
 
 
 # =============================================================================

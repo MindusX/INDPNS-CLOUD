@@ -1,30 +1,30 @@
-<!DOCTYPE html>
+{% from "_brand.html" import logo %}<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
-    <title>Vérification en deux étapes · Indpns Auth</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a73e8' d='M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z'/%3E%3C/svg%3E">
+    <title>Vérification en deux étapes · INDPNS Cloud</title>
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #000000;
-            --border: #3C3C3C;
+            --bg: #ffffff;
+            --border: #dadce0;
             --border-hover: #5F6368;
-            --text: #E8EAED;
-            --text-secondary: #9AA0A6;
+            --text: #202124;
+            --text-secondary: #5f6368;
             --text-muted: #5F6368;
-            --blue: #8AB4F8;
-            --blue-hover: #A5C7FA;
-            --blue-dark: #669DF6;
-            --error: #F28B82;
-            --error-bg: rgba(242, 139, 130, 0.1);
+            --blue: #1a73e8;
+            --blue-hover: #1765cc;
+            --blue-dark: #174ea6;
+            --error: #d93025;
+            --error-bg: rgba(217,48,37, 0.1);
             --radius: 4px;
         }
 
@@ -33,7 +33,7 @@
         html, body { height: 100%; overflow-x: hidden; }
 
         body {
-            font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
@@ -80,7 +80,7 @@
             display: flex; align-items: flex-start; gap: 10px;
             padding: 12px 14px;
             background: var(--error-bg);
-            border: 1px solid rgba(242, 139, 130, 0.3);
+            border: 1px solid rgba(217,48,37, 0.3);
             border-radius: var(--radius);
             color: var(--error);
             font-size: 13px; line-height: 1.5;
@@ -140,11 +140,11 @@
         .btn-next {
             display: inline-flex; align-items: center; justify-content: center;
             padding: 12px 24px; font-family: inherit; font-size: 14px; font-weight: 500;
-            color: #000000; background: var(--blue);
+            color: #fff; background: var(--blue);
             border: none; border-radius: var(--radius); cursor: pointer;
             transition: all 0.15s ease; min-width: 100px;
         }
-        .btn-next:hover:not(:disabled) { background: var(--blue-hover); box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4); }
+        .btn-next:hover:not(:disabled) { background: var(--blue-hover); box-shadow: 0 1px 3px rgba(26,115,232, 0.4); }
         .btn-next:active:not(:disabled) { background: var(--blue-dark); }
         .btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -161,14 +161,23 @@
             .tfa-brand { margin-bottom: 28px; }
             .tfa-title { font-size: 22px; }
         }
+
+        /* --- Google Cloud : carte centrée sur fond gris clair --- */
+        body { background: #f8f9fa; }
+        .signin-container, .signup-container, .tfa-container, .container {
+            background: #fff; border: 1px solid var(--border); border-radius: 8px;
+            padding: 40px 40px 36px; box-shadow: none;
+        }
+        .signin-brand svg, .signup-brand svg, .brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
+        @media (max-width: 520px) { .signin-container, .signup-container, .tfa-container, .container { padding: 28px 20px; border-radius: 0; border-left: 0; border-right: 0; } }
     </style>
 </head>
 <body>
 <div class="tfa-container">
 
     <div class="tfa-brand">
-        <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
-        <span class="tfa-brand-text">Indpns <span class="brand">Auth</span></span>
+        {{ logo(40) }}
+        <span class="tfa-brand-text">INDPNS <span class="brand">Cloud</span></span>
     </div>
 
     <div class="tfa-icon" aria-hidden="true">

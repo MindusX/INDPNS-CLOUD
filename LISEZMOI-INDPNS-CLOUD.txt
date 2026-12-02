@@ -1,0 +1,9 @@
+INDPNS Cloud — correctif 404 + thème Google Cloud
+Copier ces fichiers par-dessus le projet (mêmes chemins), puis redéployer.
+
+CAUSE DU 404 : create_app() ignorait toute ImportError de routes.py et démarrait avec 0 route => 404 partout.
+Maintenant : erreur loguée en CRITICAL (trace complète) + routes de secours (/ et /healthz) ; jamais de 404 silencieux.
+Autres garanties : "/", /home, /index, /index.html servent l'accueil ; les 404 navigateur (GET) redirigent vers "/"
+(ou "/cloud/" sous /cloud) — désactivable avec NOT_FOUND_REDIRECT=false ; connexion -> /cloud/ par défaut ;
+nouvelles pages /cloud/services/<slug> (plus de liens morts dans la console).
+Après déploiement, regardez les logs Render : si "ÉCHEC enregistrement des routes" apparaît, la trace donne la vraie cause.

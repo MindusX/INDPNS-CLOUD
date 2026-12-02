@@ -1,824 +1,161 @@
-<!DOCTYPE html>
+{% from "_icons.html" import icon %}{% from "_brand.html" import logo %}<!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js');</script>
-
-    <title>Indpns — Les plateformes du numérique de demain</title>
-    <meta name="description" content="Indpns conçoit un écosystème de plateformes intelligentes — IA, outils pour développeurs, marketplace — reliées par une identité unique et sécurisée. Découvrez Forge et Market.">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#FFFFFF">
-    <meta name="author" content="Indpns">
-    <link rel="canonical" href="https://indpns.com/">
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Indpns">
-    <meta property="og:title" content="Indpns — Les plateformes du numérique de demain">
-    <meta property="og:description" content="Un écosystème de plateformes intelligentes reliées par une identité unique. Forge et Market sont en ligne, la suite arrive.">
-    <meta property="og:url" content="https://indpns.com/">
-    <meta property="og:image" content="https://indpns.com{{ url_for('static', filename='img/indpns-hero.jpg') }}">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Indpns",
-        "url": "https://indpns.com/",
-        "logo": "https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png",
-        "description": "Indpns conçoit un écosystème de plateformes intelligentes reliées par une identité unique."
-    }
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="{{ url_for('static', filename='img/indpns-hero.jpg') }}">
-
-    <style>
-        /* ============================================================
-           TOKENS — THÈME BLANC
-        ============================================================ */
-        :root {
-            --bg: #FFFFFF;
-            --bg-soft: #F5F7FB;
-            --card: #FFFFFF;
-            --line: #E4E9F2;
-            --line-strong: #D3DAE8;
-            --navy: #0B1B3A;
-            --text: #0B1B3A;
-            --text-2: #4A5877;
-            --text-3: #66728C;
-
-            --blue: #2F6BFF;
-            --blue-dark: #1F55E0;
-            --blue-soft: #EAF0FF;
-            --forge: #E8660C;
-            --forge-soft: #FFF1E6;
-            --market: #0C8F5B;
-            --market-soft: #E5F7EF;
-            --violet: #5846E0;
-            --violet-soft: #EEEBFF;
-
-            --radius: 18px;
-            --shadow: 0 1px 2px rgba(11, 27, 58, .04), 0 12px 32px -12px rgba(11, 27, 58, .14);
-            --shadow-lg: 0 2px 4px rgba(11, 27, 58, .05), 0 30px 60px -20px rgba(11, 27, 58, .25);
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-            --ease: cubic-bezier(.2, .7, .2, 1);
-        }
-
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-        body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-        a { color: inherit; text-decoration: none; }
-        img, svg { display: block; max-width: 100%; }
-        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-        :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
-        ::selection { background: rgba(47, 107, 255, .2); }
-
-        .skip { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; transition: top .2s; }
-        .skip:focus { top: 12px; }
-
-        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-        .blue { color: var(--blue); }
-        .mono { font-family: var(--mono); }
-
-        /* ============================================================
-           HEADER (transparent sur la photo, blanc au scroll)
-        ============================================================ */
-        .header { position: fixed; inset: 0 0 auto 0; z-index: 100; transition: background .3s, box-shadow .3s; color: #fff; }
-        .header.scrolled { background: rgba(255, 255, 255, .92); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 1px 0 var(--line); color: var(--navy); }
-        .header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
-        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); display: grid; place-items: center; padding: 5px; flex: none; }
-        .brand .logo img { width: 100%; height: 100%; object-fit: contain; }
-
-        .nav { display: flex; align-items: center; gap: 2px; }
-        .nav a { padding: 8px 14px; border-radius: 999px; font-size: .92rem; font-weight: 500; opacity: .88; transition: opacity .2s, background .2s; }
-        .nav a:hover { opacity: 1; background: rgba(255, 255, 255, .14); }
-        .header.scrolled .nav a:hover { background: var(--bg-soft); }
-
-        .header-actions { display: flex; align-items: center; gap: 10px; }
-        .burger { display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .4); place-items: center; }
-        .header.scrolled .burger { border-color: var(--line-strong); }
-        .burger svg { width: 20px; height: 20px; }
-
-        /* Boutons */
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: .93rem; border: 1px solid transparent; transition: transform .2s var(--ease), background .2s, border-color .2s, box-shadow .2s, color .2s; white-space: nowrap; }
-        .btn svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
-        .btn:hover svg.arrow { transform: translateX(3px); }
-        .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 8px 20px -8px rgba(47, 107, 255, .6); }
-        .btn-blue:hover { background: var(--blue-dark); transform: translateY(-1px); }
-        .btn-white { background: #fff; color: var(--navy); }
-        .btn-white:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .5); }
-        .btn-outline { border-color: var(--line-strong); color: var(--navy); background: #fff; }
-        .btn-outline:hover { border-color: var(--navy); }
-        .btn-glass { border-color: rgba(255, 255, 255, .5); color: #fff; background: rgba(255, 255, 255, .08); backdrop-filter: blur(6px); }
-        .btn-glass:hover { background: rgba(255, 255, 255, .18); border-color: #fff; }
-        .btn-lg { padding: 15px 30px; font-size: 1rem; }
-        .btn-text { padding: 11px 14px; opacity: .9; }
-        .btn-text:hover { opacity: 1; }
-        /* le bouton principal du header s'adapte */
-        .header:not(.scrolled) .btn-head { background: #fff; color: var(--navy); }
-        .header.scrolled .btn-head { background: var(--blue); color: #fff; box-shadow: 0 8px 20px -8px rgba(47, 107, 255, .6); }
-
-        /* Menu mobile */
-        .mobile-menu { position: fixed; inset: 72px 0 0 0; z-index: 90; background: #fff; padding: 20px 24px 32px; display: none; flex-direction: column; gap: 4px; overflow-y: auto; color: var(--navy); }
-        .mobile-menu.open { display: flex; }
-        .mobile-menu a.m-link { padding: 16px 4px; font-size: 1.2rem; font-weight: 600; border-bottom: 1px solid var(--line); }
-        .mobile-menu .m-actions { display: grid; gap: 12px; margin-top: 24px; }
-        body.menu-open .header { background: #fff; color: var(--navy); box-shadow: 0 1px 0 var(--line); }
-        body.menu-open .burger { border-color: var(--line-strong); }
-
-        /* ============================================================
-           HERO (photo en arrière-plan)
-        ============================================================ */
-        .hero {
-            position: relative; min-height: 94vh; padding: 150px 0 170px; display: flex; align-items: center; color: #fff; isolation: isolate;
-            background:
-                linear-gradient(90deg, rgba(6, 16, 42, .86) 0%, rgba(6, 16, 42, .62) 42%, rgba(6, 16, 42, .08) 100%),
-                linear-gradient(180deg, rgba(6, 16, 42, .45) 0%, rgba(6, 16, 42, 0) 30%, rgba(6, 16, 42, 0) 55%, rgba(6, 16, 42, .6) 100%),
-                url("{{ url_for('static', filename='img/indpns-hero.jpg') }}") center right / cover no-repeat;
-            background-color: #0A1A3F;
-        }
-        .hero-content { max-width: 680px; }
-        .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; font-size: .84rem; background: rgba(255, 255, 255, .1); backdrop-filter: blur(8px); }
-        .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; animation: pulse 2.2s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 151, .7); } 70%, 100% { box-shadow: 0 0 0 9px rgba(61, 220, 151, 0); } }
-
-        h1.hero-title { font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; margin: 26px 0 22px; text-wrap: balance; }
-        h1.hero-title em { font-style: normal; color: #8FB4FF; }
-        .hero-sub { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: rgba(255, 255, 255, .86); max-width: 560px; }
-        .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-        .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .22); max-width: 560px; }
-        .hero-meta .num { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
-        .hero-meta .lbl { font-size: .82rem; color: rgba(255, 255, 255, .72); margin-top: 8px; line-height: 1.4; }
-
-        /* ============================================================
-           CARTES RAPIDES (chevauchent le hero)
-        ============================================================ */
-        .quick { position: relative; z-index: 5; margin-top: -92px; }
-        .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 14px; transition: transform .3s var(--ease), box-shadow .3s; }
-        a.qcard:hover { transform: translateY(-4px); }
-        .qcard .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .qcard .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; }
-        .qcard .ic svg { width: 22px; height: 22px; }
-        .qcard h3 { font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.2; }
-        .qcard p { color: var(--text-2); font-size: .93rem; }
-        .qcard .go { margin-top: auto; font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; gap: 8px; }
-        .qcard .go svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
-        a.qcard:hover .go svg { transform: translate(2px, -2px); }
-        .ic.forge { background: var(--forge-soft); color: var(--forge); }
-        .ic.market { background: var(--market-soft); color: var(--market); }
-        .ic.soon { background: var(--violet-soft); color: var(--violet); }
-
-        .status { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: .72rem; font-weight: 700; font-family: var(--mono); letter-spacing: .05em; }
-        .status.live { background: var(--market-soft); color: var(--market); }
-        .status.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-        .status.dev { background: var(--violet-soft); color: var(--violet); }
-        .status.dev::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor; }
-
-        /* ============================================================
-           SECTIONS
-        ============================================================ */
-        section.block { padding: 120px 0; position: relative; }
-        .soft { background: var(--bg-soft); }
-        .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 600; }
-        h2.title { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800; margin: 14px 0 16px; max-width: 20ch; text-wrap: balance; }
-        .lead { color: var(--text-2); font-size: 1.1rem; max-width: 640px; }
-        .sec-head { margin-bottom: 56px; }
-
-        .reveal { opacity: 1; transform: none; }
-        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
-        .js .reveal.in { opacity: 1; transform: none; }
-
-        /* ============================================================
-           PLATEFORMES
-        ============================================================ */
-        .plat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .plat { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .3s var(--ease), box-shadow .3s; }
-        .plat:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-        .plat-visual { height: 270px; padding: 26px 26px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
-        .plat.forge .plat-visual { background: linear-gradient(180deg, var(--forge-soft), #fff 130%); }
-        .plat.market .plat-visual { background: linear-gradient(180deg, var(--market-soft), #fff 130%); }
-        .plat-body { padding: 32px; display: flex; flex-direction: column; flex: 1; }
-        .plat-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-        .plat-url { font-family: var(--mono); font-size: .8rem; color: var(--text-3); }
-        .plat h3 { font-size: 2rem; letter-spacing: -.03em; font-weight: 800; line-height: 1.1; }
-        .plat.forge h3 span { color: var(--forge); }
-        .plat.market h3 span { color: var(--market); }
-        .plat p { color: var(--text-2); margin: 14px 0 22px; }
-        .plat ul { list-style: none; display: grid; gap: 10px; margin-bottom: 30px; }
-        .plat li { display: flex; gap: 12px; font-size: .95rem; color: var(--text-2); align-items: flex-start; }
-        .plat li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
-        .plat.forge li svg { color: var(--forge); }
-        .plat.market li svg { color: var(--market); }
-        .plat .btn { margin-top: auto; align-self: flex-start; }
-
-        .mock { background: #fff; border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 12px 12px 0 0; height: 100%; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 40px -20px rgba(11, 27, 58, .3); }
-        .mock-bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); align-items: center; background: #FAFBFD; }
-        .mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
-        .mock-bar span { margin-left: 8px; font-family: var(--mono); font-size: .68rem; color: var(--text-3); }
-        .mock-body { padding: 14px; display: grid; gap: 10px; font-size: .78rem; flex: 1; align-content: start; }
-        .bubble { padding: 9px 12px; border-radius: 10px; max-width: 86%; line-height: 1.45; }
-        .bubble.u { background: var(--bg-soft); justify-self: end; color: var(--text-2); }
-        .bubble.a { background: var(--forge-soft); border: 1px solid #FFD9B8; }
-        .code { font-family: var(--mono); font-size: .7rem; background: #0B1B3A; border-radius: 8px; padding: 10px 12px; color: #C9D6F2; }
-        .code .k { color: #B7A8FF; } .code .f { color: #7FE3FF; } .code .s { color: #7BE3B0; }
-        .caret { display: inline-block; width: 7px; height: 13px; background: var(--forge); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .mk-search { margin: 14px 14px 0; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-soft); display: flex; align-items: center; padding: 0 10px; gap: 8px; color: var(--text-3); font-size: .7rem; font-family: var(--mono); }
-        .mk-search svg { width: 12px; height: 12px; }
-        .mk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
-        .mk-card { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fff; }
-        .mk-img { aspect-ratio: 4/3; border-radius: 6px; margin-bottom: 8px; }
-        .mk-card:nth-child(1) .mk-img { background: linear-gradient(135deg, #BFEAD6, #BFD3FF); }
-        .mk-card:nth-child(2) .mk-img { background: linear-gradient(135deg, #D6CFFF, #BFF0FA); }
-        .mk-card:nth-child(3) .mk-img { background: linear-gradient(135deg, #FFD9B8, #D6CFFF); }
-        .mk-line { height: 6px; border-radius: 3px; background: var(--line); margin-bottom: 5px; }
-        .mk-line.s { width: 55%; background: #A9E5CB; }
-
-        /* ============================================================
-           PROCHAINEMENT
-        ============================================================ */
-        .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .soon-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; min-height: 290px; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .3s var(--ease); }
-        .soon-card:hover { transform: translateY(-4px); }
-        .soon-card .ic { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; background: var(--violet-soft); color: var(--violet); margin-bottom: 22px; }
-        .soon-card .ic svg { width: 22px; height: 22px; }
-        .soon-card .status { align-self: flex-start; }
-        .soon-card h3 { font-size: 1.35rem; letter-spacing: -.02em; margin: 14px 0 8px; }
-        .soon-card p { color: var(--text-2); font-size: .95rem; }
-        .progress { margin-top: auto; padding-top: 26px; }
-        .progress .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
-        .progress .bar i { display: block; height: 100%; width: 40%; border-radius: 4px; background: linear-gradient(90deg, var(--violet), var(--blue), var(--violet)); background-size: 200% 100%; animation: shimmer 2.4s linear infinite; }
-        .progress small { display: block; margin-top: 10px; font-family: var(--mono); font-size: .7rem; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; }
-        @keyframes shimmer { to { background-position: -200% 0; } }
-        .soon-card.classified h3, .soon-card.classified p { filter: blur(5px); user-select: none; }
-
-        .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 72px; position: relative; }
-        .roadmap::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: linear-gradient(90deg, var(--market), var(--violet), var(--line)); }
-        .rm { padding-right: 32px; position: relative; }
-        .rm i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--market); margin-bottom: 22px; position: relative; }
-        .rm:nth-child(2) i { border-color: var(--violet); }
-        .rm:nth-child(3) i { border-color: var(--line-strong); }
-        .rm .when { font-family: var(--mono); font-size: .75rem; color: var(--text-3); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
-        .rm h4 { font-size: 1.15rem; margin: 6px 0; letter-spacing: -.01em; }
-        .rm p { color: var(--text-2); font-size: .92rem; }
-
-        /* ============================================================
-           IDENTITÉ
-        ============================================================ */
-        .id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 36px; }
-        .chip { font-family: var(--mono); font-size: .78rem; padding: 7px 13px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text-2); background: #fff; font-weight: 500; }
-        .id-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-        .flow { padding: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-lg); }
-        .flow-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-        .flow-row .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--blue-soft); color: var(--blue); }
-        .flow-row .ic svg { width: 19px; height: 19px; }
-        .flow-row b { display: block; font-size: .95rem; }
-        .flow-row small { color: var(--text-3); font-size: .8rem; }
-        .flow-link { width: 2px; height: 28px; margin: 0 auto; background: repeating-linear-gradient(var(--blue) 0 4px, transparent 4px 8px); background-size: 2px 8px; animation: dash 1s linear infinite; }
-        @keyframes dash { to { background-position: 0 8px; } }
-        .flow-core { border-color: #BFD1FF; background: linear-gradient(135deg, var(--blue-soft), #fff); }
-        .flow-fan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .flow-fan .flow-row { padding: 12px; }
-        .flow-fan .soon-row { border-style: dashed; }
-
-        /* ============================================================
-           PRINCIPES
-        ============================================================ */
-        .pr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-        .pr { padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .3s var(--ease); }
-        .pr:hover { transform: translateY(-4px); }
-        .pr .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); margin-bottom: 22px; }
-        .pr .ic svg { width: 21px; height: 21px; }
-        .pr h3 { font-size: 1.1rem; letter-spacing: -.01em; margin-bottom: 8px; }
-        .pr p { color: var(--text-2); font-size: .92rem; }
-
-        /* ============================================================
-           CTA
-        ============================================================ */
-        .cta { padding: 120px 0; }
-        .cta-box { position: relative; border-radius: 28px; padding: clamp(44px, 7vw, 88px) clamp(24px, 5vw, 64px); text-align: center; overflow: hidden; color: #fff; background: radial-gradient(600px 300px at 85% 0%, rgba(143, 180, 255, .35), transparent 70%), linear-gradient(135deg, #1F55E0, #2F6BFF 55%, #4D86FF); box-shadow: 0 40px 80px -30px rgba(47, 107, 255, .6); }
-        .cta-box h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -.04em; line-height: 1.06; font-weight: 800; max-width: 16ch; margin: 0 auto 18px; }
-        .cta-box p { color: rgba(255, 255, 255, .88); max-width: 520px; margin: 0 auto 34px; font-size: 1.1rem; }
-        .cta-box .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-
-        /* ============================================================
-           FOOTER
-        ============================================================ */
-        .footer { border-top: 1px solid var(--line); padding: 72px 0 36px; background: var(--bg-soft); }
-        .footer .brand { color: var(--navy); }
-        .f-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 48px; }
-        .f-brand p { color: var(--text-3); font-size: .92rem; max-width: 320px; margin-top: 18px; }
-        .f-col h4 { font-size: .76rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--text-3); margin-bottom: 16px; font-weight: 600; }
-        .f-col a { display: block; color: var(--text-2); font-size: .94rem; padding: 5px 0; transition: color .2s; }
-        .f-col a:hover { color: var(--blue); }
-        .f-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--text-3); font-size: .85rem; }
-
-        /* ============================================================
-           RESPONSIVE
-        ============================================================ */
-        @media (max-width: 1024px) {
-            .pr-grid { grid-template-columns: 1fr 1fr; }
-            .id-grid { grid-template-columns: 1fr; gap: 48px; }
-            .f-grid { grid-template-columns: 1fr 1fr; }
-            .f-brand { grid-column: 1 / -1; }
-            .quick-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 860px) {
-            .nav, .header-actions .btn { display: none; }
-            .burger { display: grid; }
-            section.block { padding: 84px 0; }
-            .plat-grid, .next-grid { grid-template-columns: 1fr; }
-            .roadmap { grid-template-columns: 1fr; gap: 32px; }
-            .roadmap::before { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(var(--market), var(--violet), var(--line)); }
-            .rm { padding: 0 0 0 42px; }
-            .rm i { position: absolute; left: 0; top: 2px; margin: 0; }
-            .hero {
-                background-image:
-                    linear-gradient(180deg, rgba(6, 16, 42, .82) 0%, rgba(6, 16, 42, .68) 60%, rgba(6, 16, 42, .5) 100%),
-                    url("{{ url_for('static', filename='img/indpns-hero.jpg') }}");
-                background-position: 68% center;
-            }
-        }
-        @media (max-width: 560px) {
-            .container { padding: 0 18px; }
-            .hero { padding: 120px 0 150px; min-height: auto; }
-            .pr-grid { grid-template-columns: 1fr; }
-            .flow-fan { grid-template-columns: 1fr; }
-            .plat-body { padding: 24px; }
-            .plat-visual { height: 240px; padding: 18px 18px 0; }
-            .hero-meta { gap: 20px 16px; }
-            .hero-meta .num { font-size: 1.6rem; }
-            .hero-meta .lbl { font-size: .75rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-            html { scroll-behavior: auto; }
-            .js .reveal { opacity: 1; transform: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDPNS Cloud — Infrastructure, identité et outils pour développeurs</title>
+<meta name="description" content="INDPNS Cloud : hébergez vos applications, gérez vos projets et sécurisez l'accès avec une identité unique. Console, API et OAuth 2.0 / OIDC.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://indpns.com/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a73e8' d='M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="INDPNS Cloud">
+<meta property="og:title" content="INDPNS Cloud"><meta property="og:description" content="Infrastructure, identité et outils pour développeurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a73e8;--blue-h:#1765cc;--blue-d:#174ea6;--soft:#e8f0fe;--text:#202124;--sec:#5f6368;--line:#dadce0;--bg:#f8f9fa;--green:#188038;--red:#ea4335;--yellow:#fbbc04;--font:'Google Sans','Google Sans Text',Roboto,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--sec);margin-right:16px}.brand b{color:var(--text);font-weight:500}
+.links{display:flex;gap:4px;flex:1}.links a{padding:8px 14px;border-radius:4px;font-size:14px;font-weight:500;color:#3c4043}.links a:hover{background:#f1f3f4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:4px;font:500 14px var(--font);border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;transition:background .15s,box-shadow .15s}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:var(--blue-h);box-shadow:0 1px 3px rgba(60,64,67,.3)}
+.btn.lg{height:48px;padding:0 28px;font-size:16px}.btn svg{width:18px;height:18px}
+.menu{display:none;background:none;border:0;width:40px;height:40px;border-radius:50%;cursor:pointer;color:var(--sec)}.menu svg{width:22px;height:22px;margin:auto}
+/* Hero */
+.hero{background:linear-gradient(180deg,#e8f0fe 0%,#fff 100%);padding:88px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{font-size:14px;font-weight:500;color:var(--blue-d);letter-spacing:.2px;margin-bottom:16px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.1;font-weight:400;letter-spacing:-1px;margin-bottom:24px}h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:20px;color:var(--sec);max-width:560px;margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 12px rgba(60,64,67,.15);overflow:hidden}
+.panel-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.panel-bar i{width:10px;height:10px;border-radius:50%}.panel-bar span{margin-left:8px;font-size:12px;color:var(--sec);font-family:'Roboto Mono',monospace}
+.panel-body{padding:20px;font-family:'Roboto Mono',monospace;font-size:13px;line-height:1.9;color:#3c4043}.panel-body .c{color:#80868b}.panel-body .k{color:var(--blue)}.panel-body .s{color:var(--green)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.stat-row div{padding:14px 16px;border-right:1px solid var(--line)}.stat-row div:last-child{border:0}
+.stat-row b{display:block;font-size:20px;font-weight:500}.stat-row small{color:var(--sec);font-size:12px}
+/* Sections */
+section{padding:80px 0}.alt{background:var(--bg)}
+h2{font-size:clamp(28px,3.6vw,36px);font-weight:400;letter-spacing:-.4px;margin-bottom:12px}.sub{font-size:18px;color:var(--sec);max-width:680px;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;transition:box-shadow .2s,border-color .2s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);border-color:transparent}
+.ico{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;margin-bottom:20px;background:var(--soft);color:var(--blue)}.ico svg{width:24px;height:24px}
+.ico.g{background:#e6f4ea;color:var(--green)}.ico.y{background:#fef7e0;color:#b06000}.ico.r{background:#fce8e6;color:#d93025}
+.card h3{font-size:20px;font-weight:500;margin-bottom:8px}.card p{color:var(--sec);font-size:15px;flex:1}
+.card .more{margin-top:20px;color:var(--blue);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px}.card .more svg{width:16px;height:16px}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:12px;background:#f1f3f4;color:var(--sec);margin-bottom:12px;align-self:flex-start}.tag.live{background:#e6f4ea;color:var(--green)}
+/* Split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{list-style:none;display:grid;gap:14px;margin-top:24px}.checks li{display:flex;gap:12px;color:#3c4043}.checks svg{width:20px;height:20px;color:var(--green);flex-shrink:0;margin-top:2px}
+.band{background:var(--blue);color:#fff;padding:64px 0;text-align:center}.band h2{color:#fff}.band p{opacity:.9;font-size:18px;margin-bottom:28px}
+.band .btn{background:#fff;color:var(--blue);border-color:#fff}.band .btn:hover{background:var(--soft)}
+footer{background:#fff;border-top:1px solid var(--line);padding:56px 0 32px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;margin-bottom:40px}.fgrid h4{font-size:14px;font-weight:500;margin-bottom:12px}
+.fgrid a{display:block;color:var(--sec);padding:4px 0}.fgrid a:hover{color:var(--blue)}.fgrid p{color:var(--sec);margin-top:12px;max-width:280px}
+.copy{border-top:1px solid var(--line);padding-top:24px;color:var(--sec);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:960px){.hero .wrap,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.hero{padding:56px 0 48px}}
+@media(max-width:720px){.menu{display:flex}.links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px}.links.open{display:flex}.nav .hide-s{display:none}.nav{position:relative}.grid{grid-template-columns:1fr}section{padding:56px 0}.lead{font-size:18px}.btn.lg{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<a href="#main" class="skip">Aller au contenu</a>
+<header><div class="wrap nav">
+  <a class="brand" href="/" aria-label="INDPNS Cloud">{{ logo(30) }}<span>INDPNS <b>Cloud</b></span></a>
+  <nav class="links" id="links" aria-label="Navigation principale">
+    <a href="#produits">Produits</a><a href="#securite">Sécurité</a><a href="#ecosysteme">Écosystème</a><a href="/docs">Documentation</a><a href="/support">Support</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">{{ icon('menu') }}</button>
+  {% if user is defined and user %}
+    <a class="btn hide-s" href="/profile">Mon compte</a><a class="btn primary" href="/cloud/">Console</a>
+  {% else %}
+    <a class="btn hide-s" href="/signin">Se connecter</a><a class="btn primary" href="/signup">Commencer</a>
+  {% endif %}
+</div></header>
 
-<!-- ============================================================ -->
-<!-- HEADER                                                        -->
-<!-- ============================================================ -->
-<header class="header" id="header">
-    <div class="container header-inner">
-        <a href="/" class="brand" aria-label="Indpns — accueil">
-            <span class="logo"><img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="" width="38" height="38"></span>
-            <span>Indpns</span>
-        </a>
-
-        <nav class="nav" aria-label="Navigation principale">
-            <a href="#plateformes">Plateformes</a>
-            <a href="#prochainement">Prochainement</a>
-            <a href="#identite">Indpns ID</a>
-            <a href="#principes">Approche</a>
-            <a href="/docs">Développeurs</a>
-        </nav>
-
-        <div class="header-actions">
-            {% if user is defined and user %}
-                <a href="/profile" class="btn btn-text">Mon compte</a>
-                <a href="/applications" class="btn btn-head">Mes applications</a>
-            {% else %}
-                <a href="/signin" class="btn btn-text">Connexion</a>
-                <a href="https://forge.indpns.com" class="btn btn-head">Lancer Forge
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-            {% endif %}
-            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-            </button>
-        </div>
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Cloud · Identité · Outils développeurs</div>
+    <h1>Créez, déployez et sécurisez avec <em>INDPNS Cloud</em></h1>
+    <p class="lead">Une plateforme unique pour héberger vos applications, gérer vos projets et protéger l'accès grâce à une identité centralisée OAuth 2.0 / OpenID Connect.</p>
+    <div class="cta">
+      {% if user is defined and user %}<a class="btn primary lg" href="/cloud/">Ouvrir la console</a>{% else %}<a class="btn primary lg" href="/signup">Commencer gratuitement</a><a class="btn lg" href="/signin">Accéder à la console</a>{% endif %}
     </div>
-</header>
+  </div>
+  <div class="panel" aria-hidden="true">
+    <div class="panel-bar"><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i><span>indpns-cloud — console</span></div>
+    <div class="panel-body"><span class="c"># créer un projet</span><br><span class="k">POST</span> /cloud/api/projects<br>{ <span class="s">"name"</span>: <span class="s">"mon-app"</span>, <span class="s">"region"</span>: <span class="s">"us-east"</span> }<br><br><span class="c"># état du service</span><br><span class="k">GET</span> /healthz → <span class="s">200 OK</span></div>
+    <div class="stat-row"><div><b>99,9%</b><small>Disponibilité cible</small></div><div><b>6</b><small>Régions</small></div><div><b>OIDC</b><small>Identité</small></div></div>
+  </div>
+</div></div>
 
-<div class="mobile-menu" id="mobileMenu">
-    <a class="m-link" href="#plateformes">Plateformes</a>
-    <a class="m-link" href="#prochainement">Prochainement</a>
-    <a class="m-link" href="#identite">Indpns ID</a>
-    <a class="m-link" href="#principes">Approche</a>
-    <a class="m-link" href="/docs">Développeurs</a>
-    <div class="m-actions">
-        {% if user is defined and user %}
-            <a href="/applications" class="btn btn-blue btn-lg">Mes applications</a>
-            <a href="/profile" class="btn btn-outline btn-lg">Mon compte</a>
-        {% else %}
-            <a href="https://forge.indpns.com" class="btn btn-blue btn-lg">Lancer Forge</a>
-            <a href="/signin" class="btn btn-outline btn-lg">Connexion</a>
-        {% endif %}
-    </div>
-</div>
+<section id="produits"><div class="wrap">
+  <h2>Des produits pour chaque besoin</h2>
+  <p class="sub">Gérez vos ressources depuis une seule console, avec des projets, des régions et un contrôle d'accès cohérents.</p>
+  <div class="grid">
+    <a class="card" href="/cloud/"><span class="tag live">Disponible</span><div class="ico">{{ icon('folder') }}</div><h3>Projets et console</h3><p>Organisez vos ressources par projet, choisissez une région et suivez l'état de vos environnements.</p><span class="more">Ouvrir la console {{ icon('arrow-right') }}</span></a>
+    <a class="card" href="/developer"><span class="tag live">Disponible</span><div class="ico g">{{ icon('code') }}</div><h3>API et clés développeur</h3><p>Créez des clés d'API, des applications OAuth et intégrez la connexion INDPNS en quelques minutes.</p><span class="more">Espace développeur {{ icon('arrow-right') }}</span></a>
+    <a class="card" href="/cloud/services/compute"><span class="tag">Planifié</span><div class="ico y">{{ icon('cpu') }}</div><h3>Compute Engine</h3><p>Machines virtuelles et calcul évolutif pour vos charges de travail.</p><span class="more">Découvrir {{ icon('arrow-right') }}</span></a>
+    <a class="card" href="/cloud/services/databases"><span class="tag">Planifié</span><div class="ico">{{ icon('database') }}</div><h3>Bases de données</h3><p>PostgreSQL, MySQL et cache managés avec sauvegardes automatiques.</p><span class="more">Découvrir {{ icon('arrow-right') }}</span></a>
+    <a class="card" href="/cloud/services/storage"><span class="tag">Planifié</span><div class="ico g">{{ icon('hard-drive') }}</div><h3>Cloud Storage</h3><p>Stockage objet durable pour vos fichiers, médias et sauvegardes.</p><span class="more">Découvrir {{ icon('arrow-right') }}</span></a>
+    <a class="card" href="/cloud/services/kubernetes"><span class="tag">Planifié</span><div class="ico r">{{ icon('layers') }}</div><h3>Kubernetes Engine</h3><p>Orchestration de conteneurs managée pour déployer à grande échelle.</p><span class="more">Découvrir {{ icon('arrow-right') }}</span></a>
+  </div>
+</div></section>
 
-<main id="main">
+<section class="alt" id="securite"><div class="wrap split">
+  <div>
+    <h2>Sécurité intégrée dès le départ</h2>
+    <p class="sub" style="margin-bottom:0">Une identité unique pour tous vos services, protégée par les standards du secteur.</p>
+    <ul class="checks">
+      <li>{{ icon('check-circle') }}<span>Authentification à deux facteurs (TOTP) et codes de récupération</span></li>
+      <li>{{ icon('check-circle') }}<span>OAuth 2.0 / OpenID Connect avec PKCE et clés de signature rotatives</span></li>
+      <li>{{ icon('check-circle') }}<span>Sessions, appareils et journal d'audit consultables à tout moment</span></li>
+      <li>{{ icon('check-circle') }}<span>Contrôle d'accès par rôles pour l'administration</span></li>
+    </ul>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card"><div class="ico">{{ icon('shield-check') }}</div><h3>2FA</h3><p>Protégez chaque compte.</p></div>
+    <div class="card"><div class="ico g">{{ icon('key') }}</div><h3>OIDC</h3><p>Connexion unique.</p></div>
+    <div class="card"><div class="ico y">{{ icon('monitor') }}</div><h3>Sessions</h3><p>Appareils contrôlés.</p></div>
+    <div class="card"><div class="ico r">{{ icon('file-text') }}</div><h3>Audit</h3><p>Traçabilité complète.</p></div>
+  </div>
+</div></section>
 
-<!-- ============================================================ -->
-<!-- HERO                                                          -->
-<!-- ============================================================ -->
-<section class="hero" id="hero">
-    <div class="container">
-        <div class="hero-content">
-            <div class="pill reveal"><span class="dot"></span> Forge et Market sont en ligne · la suite arrive</div>
+<section id="ecosysteme"><div class="wrap">
+  <h2>L'écosystème INDPNS</h2>
+  <p class="sub">Un seul compte pour accéder à toutes les plateformes de l'entreprise.</p>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+    <a class="card" href="https://forge.indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico y">{{ icon('zap') }}</div><h3>Forge</h3><p>Plateforme d'IA et de création pour développeurs : chat, plugins et déploiement assisté.</p><span class="more">Visiter forge.indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card" href="https://market.indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico g">{{ icon('box') }}</div><h3>Market</h3><p>Marketplace pour publier, découvrir et vendre des services et des outils numériques.</p><span class="more">Visiter market.indpns.com {{ icon('external-link') }}</span></a>
+  </div>
+</div></section>
 
-            <h1 class="hero-title reveal" style="--d:.08s">
-                Les plateformes du <em>numérique de demain.</em>
-            </h1>
-
-            <p class="hero-sub reveal" style="--d:.16s">
-                Indpns conçoit un écosystème de plateformes intelligentes — IA, outils pour développeurs, marketplace —
-                reliées par une identité unique et sécurisée.
-            </p>
-
-            <div class="hero-cta reveal" style="--d:.24s">
-                <a href="#plateformes" class="btn btn-white btn-lg">Découvrir nos plateformes
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a href="#prochainement" class="btn btn-glass btn-lg">Ce qui arrive</a>
-            </div>
-
-            <div class="hero-meta reveal" style="--d:.32s">
-                <div><div class="num" data-count="2">0</div><div class="lbl">plateformes en production</div></div>
-                <div><div class="num" data-count="1">0</div><div class="lbl">identité pour tout l'écosystème</div></div>
-                <div><div class="num">+</div><div class="lbl">nouvelles plateformes en développement</div></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- CARTES RAPIDES                                                -->
-<!-- ============================================================ -->
-<section class="quick">
-    <div class="container quick-grid">
-        <a href="https://forge.indpns.com" class="qcard reveal">
-            <div class="row"><span class="ic forge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="status live">EN LIGNE</span></div>
-            <h3>Indpns Forge</h3>
-            <p>Créez, générez et déployez avec l'IA.</p>
-            <span class="go">forge.indpns.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <a href="https://market.indpns.com" class="qcard reveal" style="--d:.08s">
-            <div class="row"><span class="ic market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><span class="status live">EN LIGNE</span></div>
-            <h3>Indpns Market</h3>
-            <p>La place de marché de l'écosystème.</p>
-            <span class="go">market.indpns.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <a href="#prochainement" class="qcard reveal" style="--d:.16s">
-            <div class="row"><span class="ic soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span><span class="status dev">EN DÉVELOPPEMENT</span></div>
-            <h3>Nouvelles plateformes</h3>
-            <p>La prochaine génération se construit.</p>
-            <span class="go">Voir ce qui arrive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-    </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- PLATEFORMES                                                   -->
-<!-- ============================================================ -->
-<section class="block" id="plateformes">
-    <div class="container">
-        <div class="sec-head">
-            <div class="eyebrow reveal">Déjà en production</div>
-            <h2 class="title reveal" style="--d:.06s">Deux plateformes. <span class="blue">Déjà lancées.</span></h2>
-            <p class="lead reveal" style="--d:.12s">Chaque plateforme Indpns répond à un besoin précis, et toutes partagent le même compte, les mêmes standards de sécurité et la même exigence de qualité.</p>
-        </div>
-
-        <div class="plat-grid">
-
-            <article class="plat forge reveal">
-                <div class="plat-visual" aria-hidden="true">
-                    <div class="mock">
-                        <div class="mock-bar"><i></i><i></i><i></i><span>forge.indpns.com</span></div>
-                        <div class="mock-body">
-                            <div class="bubble u">Crée une API Flask avec authentification et déploie-la.</div>
-                            <div class="bubble a">Projet généré. Je prépare le déploiement…</div>
-                            <div class="code"><span class="k">def</span> <span class="f">deploy</span>(project):<br>&nbsp;&nbsp;<span class="k">return</span> vercel.<span class="f">ship</span>(project, <span class="s">"production"</span>)<span class="caret"></span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="plat-body">
-                    <div class="plat-top">
-                        <span class="status live">EN LIGNE</span>
-                        <span class="plat-url">forge.indpns.com</span>
-                    </div>
-                    <h3><span>Indpns</span> Forge</h3>
-                    <p>La plateforme de création assistée par IA : décrivez ce que vous voulez construire, Forge le conçoit, le génère et le met en ligne.</p>
-                    <ul>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Chat IA qui génère et modifie du code</li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plugins connectés : GitHub, Vercel, Render</li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Du prompt au déploiement, au même endroit</li>
-                    </ul>
-                    <a href="https://forge.indpns.com" class="btn btn-blue">Ouvrir Forge
-                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-                    </a>
-                </div>
-            </article>
-
-            <article class="plat market reveal" style="--d:.1s">
-                <div class="plat-visual" aria-hidden="true">
-                    <div class="mock">
-                        <div class="mock-bar"><i></i><i></i><i></i><span>market.indpns.com</span></div>
-                        <div class="mk-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Rechercher dans Market</div>
-                        <div class="mk-grid">
-                            <div class="mk-card"><div class="mk-img"></div><div class="mk-line"></div><div class="mk-line s"></div></div>
-                            <div class="mk-card"><div class="mk-img"></div><div class="mk-line"></div><div class="mk-line s"></div></div>
-                            <div class="mk-card"><div class="mk-img"></div><div class="mk-line"></div><div class="mk-line s"></div></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="plat-body">
-                    <div class="plat-top">
-                        <span class="status live">EN LIGNE</span>
-                        <span class="plat-url">market.indpns.com</span>
-                    </div>
-                    <h3><span>Indpns</span> Market</h3>
-                    <p>La place de marché de l'écosystème Indpns : un espace rapide et fiable pour découvrir, proposer et échanger.</p>
-                    <ul>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Connexion en un clic avec votre Indpns ID</li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Interface pensée pour la vitesse et la clarté</li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sécurité de niveau entreprise, par défaut</li>
-                    </ul>
-                    <a href="https://market.indpns.com" class="btn btn-blue">Ouvrir Market
-                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-                    </a>
-                </div>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- PROCHAINEMENT                                                 -->
-<!-- ============================================================ -->
-<section class="block soft" id="prochainement">
-    <div class="container">
-        <div class="sec-head">
-            <div class="eyebrow reveal">En développement</div>
-            <h2 class="title reveal" style="--d:.06s">La prochaine génération <span class="blue">se construit.</span></h2>
-            <p class="lead reveal" style="--d:.12s">Nous travaillons sur de nouvelles plateformes ultra-avancées, conçues dès le départ pour s'intégrer à tout l'écosystème.</p>
-        </div>
-
-        <div class="next-grid">
-            <article class="soon-card reveal">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
-                <span class="status dev">EN DÉVELOPPEMENT</span>
-                <h3>Indpns AI</h3>
-                <p>Des modèles et des agents d'intelligence artificielle conçus en interne pour alimenter toutes nos plateformes.</p>
-                <div class="progress"><div class="bar"><i></i></div><small>Construction en cours</small></div>
-            </article>
-
-            <article class="soon-card reveal" style="--d:.08s">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-                <span class="status dev">EN DÉVELOPPEMENT</span>
-                <h3>Indpns Data</h3>
-                <p>Une infrastructure de données et d'analyse pour comprendre, mesurer et décider à l'échelle de l'écosystème.</p>
-                <div class="progress"><div class="bar"><i style="width:30%"></i></div><small>Construction en cours</small></div>
-            </article>
-
-            <article class="soon-card classified reveal" style="--d:.16s" aria-label="Plateforme confidentielle en développement">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-                <span class="status dev">CONFIDENTIEL</span>
-                <h3 aria-hidden="true">Projet en préparation</h3>
-                <p aria-hidden="true">Une nouvelle plateforme que nous dévoilerons lorsqu'elle sera prête à changer la donne.</p>
-                <div class="progress"><div class="bar"><i style="width:18%"></i></div><small>À suivre</small></div>
-            </article>
-        </div>
-
-        <div class="roadmap">
-            <div class="rm reveal">
-                <i></i><div class="when">Aujourd'hui</div>
-                <h4>Forge &amp; Market en production</h4>
-                <p>Deux plateformes lancées, une identité commune, des utilisateurs réels.</p>
-            </div>
-            <div class="rm reveal" style="--d:.1s">
-                <i></i><div class="when">En cours</div>
-                <h4>Plateformes nouvelle génération</h4>
-                <p>IA propriétaire, infrastructure de données et projets confidentiels en construction.</p>
-            </div>
-            <div class="rm reveal" style="--d:.2s">
-                <i></i><div class="when">Ensuite</div>
-                <h4>Un écosystème complet</h4>
-                <p>Des plateformes qui se renforcent les unes les autres, autour d'un seul compte.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- IDENTITÉ                                                      -->
-<!-- ============================================================ -->
-<section class="block" id="identite">
-    <div class="container id-grid">
-        <div>
-            <div class="eyebrow reveal">Indpns ID</div>
-            <h2 class="title reveal" style="--d:.06s">Un compte. <span class="blue">Tout l'écosystème.</span></h2>
-            <p class="lead reveal" style="--d:.12s">Indpns ID est le socle d'identité de toutes nos plateformes. Vous vous connectez une fois, et vous accédez à Forge, Market et à tout ce qui arrive — avec un niveau de sécurité de classe entreprise.</p>
-
-            <div class="chips reveal" style="--d:.18s">
-                <span class="chip">OAuth 2.0</span>
-                <span class="chip">OpenID Connect</span>
-                <span class="chip">PKCE</span>
-                <span class="chip">RS256</span>
-                <span class="chip">2FA · TOTP</span>
-                <span class="chip">Audit complet</span>
-            </div>
-
-            <div class="id-actions reveal" style="--d:.24s">
-                {% if user is defined and user %}
-                    <a href="/profile" class="btn btn-blue btn-lg">Gérer mon compte</a>
-                    <a href="/security" class="btn btn-outline btn-lg">Sécurité</a>
-                {% else %}
-                    <a href="/signup" class="btn btn-blue btn-lg">Créer mon Indpns ID
-                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                    <a href="/docs" class="btn btn-outline btn-lg">Documentation développeur</a>
-                {% endif %}
-            </div>
-        </div>
-
-        <div class="flow reveal" style="--d:.12s" aria-hidden="true">
-            <div class="flow-row">
-                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                <div><b>Vous</b><small>Une seule connexion</small></div>
-            </div>
-            <div class="flow-link"></div>
-            <div class="flow-row flow-core">
-                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
-                <div><b>Indpns ID</b><small>Vérification · Jetons signés · Audit</small></div>
-            </div>
-            <div class="flow-link"></div>
-            <div class="flow-fan">
-                <div class="flow-row"><span class="ic forge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><div><b>Forge</b><small>Accès direct</small></div></div>
-                <div class="flow-row"><span class="ic market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><div><b>Market</b><small>Accès direct</small></div></div>
-                <div class="flow-row soon-row" style="grid-column:1/-1"><span class="ic soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div><b>Prochaines plateformes</b><small>Intégrées dès le premier jour</small></div></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- PRINCIPES                                                     -->
-<!-- ============================================================ -->
-<section class="block soft" id="principes">
-    <div class="container">
-        <div class="sec-head">
-            <div class="eyebrow reveal">Notre approche</div>
-            <h2 class="title reveal" style="--d:.06s">Construit avec <span class="blue">exigence.</span></h2>
-        </div>
-
-        <div class="pr-grid">
-            <div class="pr reveal">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div>
-                <h3>IA native</h3>
-                <p>L'intelligence artificielle n'est pas un ajout : elle est au cœur de la conception de chaque plateforme.</p>
-            </div>
-            <div class="pr reveal" style="--d:.07s">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
-                <h3>Sécurité par conception</h3>
-                <p>Standards ouverts, jetons signés, double authentification et traçabilité complète dès le premier jour.</p>
-            </div>
-            <div class="pr reveal" style="--d:.14s">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.5 6.8-3M8.6 13.5l6.8 3"/></svg></div>
-                <h3>Écosystème unifié</h3>
-                <p>Un seul compte, des plateformes qui communiquent entre elles et gagnent en valeur à mesure qu'elles grandissent.</p>
-            </div>
-            <div class="pr reveal" style="--d:.21s">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
-                <h3>Vitesse d'exécution</h3>
-                <p>Des produits réels, lancés en production, améliorés en continu — pas des promesses sur diapositives.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- CTA                                                           -->
-<!-- ============================================================ -->
-<section class="cta">
-    <div class="container">
-        <div class="cta-box reveal">
-            <h2>Construisez avec Indpns.</h2>
-            <p>Essayez nos plateformes dès aujourd'hui et soyez parmi les premiers à découvrir celles qui arrivent.</p>
-            <div class="row">
-                <a href="https://forge.indpns.com" class="btn btn-white btn-lg">Lancer Forge
-                    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a href="https://market.indpns.com" class="btn btn-glass btn-lg">Explorer Market</a>
-                {% if not (user is defined and user) %}
-                <a href="/signup" class="btn btn-glass btn-lg">Créer un Indpns ID</a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-</section>
-
+<div class="band"><div class="wrap">
+  <h2>Prêt à démarrer ?</h2><p>Créez votre compte INDPNS et ouvrez votre première console en moins d'une minute.</p>
+  {% if user is defined and user %}<a class="btn lg" href="/cloud/">Ouvrir la console</a>{% else %}<a class="btn lg" href="/signup">Créer un compte gratuit</a>{% endif %}
+</div></div>
 </main>
 
-<!-- ============================================================ -->
-<!-- FOOTER                                                        -->
-<!-- ============================================================ -->
-<footer class="footer">
-    <div class="container">
-        <div class="f-grid">
-            <div class="f-brand">
-                <a href="/" class="brand">
-                    <span class="logo"><img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="" width="38" height="38"></span>
-                    <span>Indpns</span>
-                </a>
-                <p>Des plateformes intelligentes, reliées par une identité unique. Innovating tomorrow.</p>
-            </div>
-            <div class="f-col">
-                <h4>Plateformes</h4>
-                <a href="https://forge.indpns.com">Forge ↗</a>
-                <a href="https://market.indpns.com">Market ↗</a>
-                <a href="#prochainement">Prochainement</a>
-            </div>
-            <div class="f-col">
-                <h4>Indpns ID</h4>
-                <a href="/signin">Connexion</a>
-                <a href="/signup">Créer un compte</a>
-                <a href="/docs">Documentation</a>
-                <a href="/.well-known/openid-configuration">OpenID Configuration</a>
-            </div>
-            <div class="f-col">
-                <h4>Légal &amp; aide</h4>
-                <a href="/privacy">Confidentialité</a>
-                <a href="/terms">Conditions d'utilisation</a>
-                <a href="/support">Support</a>
-            </div>
-        </div>
-        <div class="f-bottom">
-            <span>© 2026 Indpns. Tous droits réservés.</span>
-            <span class="mono">indpns.com</span>
-        </div>
-    </div>
-</footer>
-
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="/" style="padding:0">{{ logo(28) }}<span>INDPNS <b>Cloud</b></span></a><p>Infrastructure, identité et outils pour développeurs.</p></div>
+    <div><h4>Produits</h4><a href="/cloud/">Console</a><a href="/cloud/services/compute">Compute</a><a href="/cloud/services/databases">Bases de données</a><a href="/cloud/services/storage">Stockage</a></div>
+    <div><h4>Développeurs</h4><a href="/docs">Documentation</a><a href="/developer">Espace développeur</a><a href="/support">Support</a></div>
+    <div><h4>Légal</h4><a href="/terms">Conditions</a><a href="/privacy">Confidentialité</a><a href="/legal">Mentions légales</a></div>
+  </div>
+  <div class="copy"><span>© {{ current_year if current_year is defined else '2026' }} INDPNS. Tous droits réservés.</span><span>Forge · Market · Cloud</span></div>
+</div></footer>
 <script>
-(function () {
-    'use strict';
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* Header : transparent sur la photo, blanc au scroll */
-    var header = document.getElementById('header');
-    function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    /* Menu mobile */
-    var burger = document.getElementById('burger');
-    var menu = document.getElementById('mobileMenu');
-    function setMenu(open) {
-        menu.classList.toggle('open', open);
-        document.body.classList.toggle('menu-open', open);
-        burger.setAttribute('aria-expanded', String(open));
-        document.body.style.overflow = open ? 'hidden' : '';
-    }
-    burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 860) setMenu(false); });
-
-    /* Apparition au scroll */
-    var items = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && !reduce) {
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        items.forEach(function (el) { io.observe(el); });
-    } else {
-        items.forEach(function (el) { el.classList.add('in'); });
-    }
-
-    /* Compteurs */
-    document.querySelectorAll('[data-count]').forEach(function (el) {
-        var target = parseInt(el.getAttribute('data-count'), 10);
-        if (reduce) { el.textContent = target; return; }
-        var seen = false;
-        new IntersectionObserver(function (en, ob) {
-            if (!en[0].isIntersecting || seen) return;
-            seen = true; ob.disconnect();
-            var t0 = performance.now(), dur = 900;
-            (function step(t) {
-                var p = Math.min((t - t0) / dur, 1);
-                el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-                if (p < 1) requestAnimationFrame(step);
-            })(t0);
-        }, { threshold: 0.6 }).observe(el);
-    });
-})();
+(function(){var m=document.getElementById('menu'),l=document.getElementById('links');
+m.addEventListener('click',function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);});
+l.addEventListener('click',function(e){if(e.target.tagName==='A')l.classList.remove('open');});})();
 </script>
-</body>
-</html>
+</body></html>

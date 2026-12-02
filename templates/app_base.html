@@ -10,6 +10,7 @@
      title · meta_description · head · main_class · flashes · content · scripts · body_end
    ============================================================================= #}
 {% from "_icons.html" import icon %}
+{% from "_brand.html" import logo %}
 {%- set _u = user if (user is defined and user) else (current_user if (current_user is defined and current_user) else none) -%}
 {%- set _admin = (is_admin is defined and is_admin) -%}
 {%- set _super = (is_super_admin is defined and is_super_admin) -%}
@@ -32,17 +33,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png">
-    <title>{% block title %}Indpns Auth{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}Indpns Auth — un seul compte pour tous vos produits Indpns.{% endblock %}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a73e8' d='M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z'/%3E%3C/svg%3E">
+    <title>{% block title %}INDPNS Cloud{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}INDPNS Cloud — un seul compte pour tous vos produits Indpns.{% endblock %}">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
 
     {# CSS + JS partagés (cache-busting via ASSET_VERSION) #}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ config.get('ASSET_VERSION', '3') }}">
@@ -69,10 +69,14 @@
             {{ icon('menu') }}
         </button>
 
-        <a href="/" class="top-bar-brand" aria-label="Indpns — Accueil" title="Accueil">
-            <img src="https://i.postimg.cc/Dy6tfyjN/pns-by-mindus.png" alt="Indpns">
-        </a>
+        <a href="/" class="top-bar-brand" aria-label="INDPNS Cloud — Accueil" title="Accueil">{{ logo(28) }}<span>INDPNS <b>Cloud</b></span></a>
     </div>
+
+    <label class="top-bar-search" aria-label="Rechercher">
+        {{ icon('search') }}
+        <input type="search" id="global-search" placeholder="Rechercher des ressources, des produits et de la documentation" autocomplete="off">
+        <kbd>/</kbd>
+    </label>
 
     <div class="top-bar-actions">
         {% if _u %}
@@ -132,7 +136,7 @@
 
                 <div class="account-nav-section-label">Développeur</div>
                 {{ nav_item('/developer',     'Console Dev',      'code', badge='Nouveau', badge_new=true) }}
-                {{ nav_item('/cloud/',        'INDPNS Cloud',    'cloud', badge='Beta') }}
+                {{ nav_item('/cloud/',        'Console Cloud',   'cloud') }}
                 {{ nav_item('/oauth-clients', 'Mes applications', 'monitor') }}
                 {{ nav_item('/api-keys',      'Tokens API',       'key') }}
                 {{ nav_item('/docs',          'Documentation',    'book') }}

@@ -1,7 +1,7 @@
 {# Page convertie vers le layout commun app_base.html (barre du haut + barre latérale partagées) #}
 {% extends "app_base.html" %}
 
-{% block title %}Console Développeur · Indpns Auth{% endblock %}
+{% block title %}Console Développeur · INDPNS Cloud{% endblock %}
 {% block meta_description %}Console développeur Indpns : créez vos applications OAuth et gérez vos tokens API.{% endblock %}
 
 {% block head %}
@@ -9,8 +9,8 @@
 html, body { height: 100%; overflow-x: hidden; }
 
 .hero-section {
-            background: linear-gradient(135deg, rgba(138, 180, 248, 0.08) 0%, rgba(102, 157, 246, 0.05) 100%);
-            border: 1px solid rgba(138, 180, 248, 0.2);
+            background: linear-gradient(135deg, rgba(26,115,232, 0.08) 0%, rgba(102, 157, 246, 0.05) 100%);
+            border: 1px solid rgba(26,115,232, 0.2);
             border-radius: var(--radius-lg);
             padding: 32px;
             margin-bottom: 24px;
@@ -18,7 +18,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .hero-icon {
             width: 56px; height: 56px; border-radius: var(--radius-md);
-            background: var(--blue); color: #000;
+            background: var(--blue); color: #fff;
             display: flex; align-items: center; justify-content: center;
             margin-bottom: 16px;
         }
@@ -44,12 +44,12 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .action-card:hover {
             border-color: var(--blue); transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(138, 180, 248, 0.15);
+            box-shadow: 0 8px 24px rgba(26,115,232, 0.15);
         }
 
 .action-card-icon {
             width: 44px; height: 44px; border-radius: var(--radius-md);
-            background: rgba(138, 180, 248, 0.1); color: var(--blue);
+            background: rgba(26,115,232, 0.1); color: var(--blue);
             display: flex; align-items: center; justify-content: center;
         }
 
@@ -95,7 +95,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .step-number {
             width: 32px; height: 32px; border-radius: 50%;
-            background: var(--blue); color: #000;
+            background: var(--blue); color: #fff;
             display: flex; align-items: center; justify-content: center;
             font-weight: 700; font-size: 14px; flex-shrink: 0;
         }
@@ -122,11 +122,11 @@ html, body { height: 100%; overflow-x: hidden; }
             text-decoration: none;
         }
 
-.btn-primary { color: #000; background: var(--blue); }
+.btn-primary { color: #fff; background: var(--blue); }
 
 .btn-primary:hover:not(:disabled) {
             background: var(--blue-hover);
-            box-shadow: 0 1px 3px rgba(138, 180, 248, 0.4);
+            box-shadow: 0 1px 3px rgba(26,115,232, 0.4);
         }
 
 .btn-secondary {
@@ -161,7 +161,7 @@ html, body { height: 100%; overflow-x: hidden; }
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="flash-message {{ category if category in ['success', 'error'] else 'success' }}" style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 20px; {% if category == 'success' %}background: var(--success-bg); border: 1px solid rgba(129, 201, 149, 0.3); color: var(--success);{% else %}background: var(--error-bg); border: 1px solid rgba(242, 139, 130, 0.3); color: var(--error);{% endif %}">
+                    <div class="flash-message {{ category if category in ['success', 'error'] else 'success' }}" style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 20px; {% if category == 'success' %}background: var(--success-bg); border: 1px solid rgba(24,128,56, 0.3); color: var(--success);{% else %}background: var(--error-bg); border: 1px solid rgba(217,48,37, 0.3); color: var(--error);{% endif %}">
                         <span>{{ message }}</span>
                     </div>
                 {% endfor %}
@@ -178,7 +178,7 @@ html, body { height: 100%; overflow-x: hidden; }
             </div>
             <h2 class="hero-title">Bienvenue dans la Console Dev</h2>
             <p class="hero-desc">
-                Indpns Auth vous permet de déléguer l'authentification de votre application
+                INDPNS Cloud vous permet de déléguer l'authentification de votre application
                 à notre serveur OAuth 2.0 / OIDC. Vos utilisateurs se connectent avec leur
                 compte Indpns, et vous recevez leurs informations en toute sécurité.
             </p>

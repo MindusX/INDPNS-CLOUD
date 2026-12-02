@@ -168,6 +168,21 @@
             if (a) prefetch(a);
         }, { passive: true });
 
+        // Recherche : touche « / » + filtre du menu latéral
+        var search = document.getElementById('global-search');
+        if (search) {
+            document.addEventListener('keydown', function (e) {
+                var t = (document.activeElement || {}).tagName;
+                if (e.key === '/' && t !== 'INPUT' && t !== 'TEXTAREA' && t !== 'SELECT') { e.preventDefault(); search.focus(); }
+            });
+            search.addEventListener('input', function () {
+                var q = search.value.trim().toLowerCase();
+                document.querySelectorAll('.account-nav-item').forEach(function (a) {
+                    a.style.display = (!q || a.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+                });
+            });
+        }
+
         // Esc ferme le menu
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeSidebar();

@@ -195,6 +195,12 @@ def register_error_handlers(app: Flask) -> None:
     @app.errorhandler(404)
     def not_found(error):
         logger.info(f"404 Not Found : {request.path}")
+        # ⭐ v3.2.0 : un navigateur ne voit plus de page 404 — redirection
+        # vers l'accueil (ou la console Cloud pour les chemins /cloud/*).
+        if _should_redirect_404():
+            from flask import redirect
+            target = "/cloud/" if request.path.startswith("/cloud") else "/"
+            return redirect(target, code=302)
         return render_error(404, "Page introuvable",
             "La page ou la ressource demandée n'existe pas.")
 
@@ -599,6 +605,57 @@ def auto_init_database(app: Flask) -> None:
 
 
 # =============================================================================
+# ROUTES DE SECOURS (v3.2.0) — jamais de 404 sur l'accueil
+# =============================================================================
+
+_EMERGENCY_HTML = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>INDPNS Cloud</title>
+<style>body{margin:0;font-family:'Google Sans',Roboto,Arial,sans-serif;background:#f8f9fa;color:#202124;
+display:grid;place-items:center;min-height:100vh}main{background:#fff;border:1px solid #dadce0;border-radius:8px;
+padding:40px;max-width:480px;text-align:center}h1{font-weight:400;font-size:24px;margin:0 0 8px}
+p{color:#5f6368;line-height:1.5}a{display:inline-block;margin-top:16px;background:#1a73e8;color:#fff;
+padding:10px 20px;border-radius:4px;text-decoration:none;font-weight:500}</style></head><body><main>
+<h1>INDPNS Cloud</h1><p>Le service démarre en mode dégradé. Réessayez dans un instant.</p>
+<a href="/">Actualiser</a></main></body></html>"""
+
+
+def _register_emergency_routes(app: Flask, error: Exception) -> None:
+    """Enregistre un accueil + /healthz minimal si les blueprints ont échoué."""
+    from flask import Response
+
+    if "emergency_index" in app.view_functions:
+        return
+
+    def emergency_index():
+        return Response(_EMERGENCY_HTML, status=200, mimetype="text/html")
+
+    def emergency_health():
+        return jsonify({"status": "degraded", "error": str(error)[:200]}), 200
+
+    app.add_url_rule("/", "emergency_index", emergency_index)
+    app.add_url_rule("/healthz", "emergency_healthz", emergency_health)
+
+
+def _should_redirect_404() -> bool:
+    """True si ce 404 doit être transformé en redirection (navigateur, GET)."""
+    if request.method not in ("GET", "HEAD"):
+        return False
+    path = request.path or "/"
+    if path == "/" or path.startswith(("/static/", "/api/", "/oauth/", "/internal/",
+                                       "/.well-known/", "/auth/", "/cloud/api/")):
+        return False
+    accept = request.headers.get("Accept", "")
+    if "application/json" in accept and "text/html" not in accept:
+        return False
+    return app_config_flag("NOT_FOUND_REDIRECT")
+
+
+def app_config_flag(name: str, default: bool = True) -> bool:
+    from flask import current_app
+    return bool(current_app.config.get(name, default))
+
+
+# =============================================================================
 # FACTORY — create_app()
 # =============================================================================
 
@@ -689,12 +746,17 @@ def create_app(config_name: str = None) -> Flask:
     # 5. Enregistrement des blueprints
     # -------------------------------------------------------------------------
 
+    # ⭐ v3.2.0 : plus de démarrage "silencieux" sans routes (cause des 404
+    # sur TOUTES les pages). Si l'enregistrement échoue, l'erreur est loguée
+    # en CRITICAL avec la trace complète et un blueprint de secours sert
+    # l'accueil, /healthz et /cloud/ pour que l'utilisateur ne voie jamais de 404.
     try:
         from routes import init_routes
         init_routes(app)
         logger.info("Blueprints enregistrés.")
-    except ImportError as e:
-        logger.warning(f"routes.py non disponible : {e}")
+    except Exception as e:  # ImportError, RuntimeError, etc.
+        logger.critical(f"❌ ÉCHEC enregistrement des routes : {e}", exc_info=True)
+        _register_emergency_routes(app, e)
 
     # -------------------------------------------------------------------------
     # 6. Error handlers
