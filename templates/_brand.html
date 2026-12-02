@@ -1,10 +1,11 @@
-{# _brand.html — logo INDPNS Cloud (SVG inline, aucune image externe)
-   Usage : {% from "_brand.html" import logo %}  {{ logo(28) }} #}
+{# _brand.html — logo INDPNS Cloud (version finale, SVG inline, aucune image externe)
+   Usage : {% from "_brand.html" import logo %}  {{ logo(28) }}
+   Fichiers statiques équivalents : static/img/logo.svg, logo-full.svg, favicon.svg #}
 {% macro logo(size=28) -%}
 <svg class="brand-logo" width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-<path fill="#1a73e8" d="M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z"/>
-<path fill="#fff" fill-opacity=".92" d="M14 12h2v8h-2zM18 12h2v8h-2z" opacity="0"/>
-<path fill="#ea4335" d="M23.1 11.6A6.7 6.7 0 0 1 28 18.1c0 .3 0 .6-.1.9H24a4 4 0 0 0-1.9-3.4z" opacity="0"/>
-<text x="16" y="21" text-anchor="middle" font-family="Google Sans,Roboto,Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">IN</text>
+<defs><linearGradient id="inc-g" x1="6" y1="26" x2="26" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1557b0"/><stop offset=".55" stop-color="#1a73e8"/><stop offset="1" stop-color="#5b9cf6"/></linearGradient></defs>
+<path fill="url(#inc-g)" d="M23.5 26H9a6.5 6.5 0 0 1-1.3-12.87A8.5 8.5 0 0 1 23.6 11.4 7.3 7.3 0 0 1 23.5 26z"/>
+<path fill="#fff" d="M11.6 21.2v-9.4h2.3l5 6.2v-6.2h2.2v9.4h-2.2l-5.1-6.3v6.3z"/>
+<circle cx="25.6" cy="21.4" r="1.7" fill="#34a853" stroke="#fff" stroke-width="1"/>
 </svg>
 {%- endmacro %}
