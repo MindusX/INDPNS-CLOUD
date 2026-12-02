@@ -499,9 +499,9 @@ def _send_email(
 def _get_base_url() -> str:
     """Récupère l'URL de base depuis la config."""
     try:
-        return current_app.config.get("BASE_URL", "https://auth.indpns.com")
+        return current_app.config.get("BASE_URL", "https://cloud.indpns.com")
     except RuntimeError:
-        return "https://auth.indpns.com"
+        return "https://cloud.indpns.com"
 
 
 def _get_app_name() -> str:

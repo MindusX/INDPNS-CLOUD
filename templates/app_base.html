@@ -44,9 +44,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 
+    {# Thème clair/sombre : chargé AVANT le rendu (aucun flash) #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}?v={{ config.get('ASSET_VERSION', '5') }}"></script>
     {# CSS + JS partagés (cache-busting via ASSET_VERSION) #}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ config.get('ASSET_VERSION', '3') }}">
-    <script src="{{ url_for('static', filename='js/app.js') }}?v={{ config.get('ASSET_VERSION', '3') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}?v={{ config.get('ASSET_VERSION', '5') }}" defer></script>
 
     {% block head %}{% endblock %}
 </head>
@@ -57,54 +60,8 @@
 {# Voile sombre derrière le menu mobile #}
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
 
-<!-- ============================================================ -->
-<!-- BARRE DU HAUT                                                 -->
-<!--   [menu] [logo]  ......  [avatar] [</>] [bouclier] [sortie]   -->
-<!-- ============================================================ -->
-<header class="top-bar">
-
-    <div class="top-bar-left">
-        <button type="button" class="top-bar-menu-btn" onclick="toggleSidebar()"
-                aria-label="Ouvrir ou fermer le menu" aria-controls="account-sidebar" aria-expanded="false" title="Menu">
-            {{ icon('menu') }}
-        </button>
-
-        <a href="/" class="top-bar-brand" aria-label="INDPNS Cloud — Accueil" title="Accueil">{{ logo(28) }}<span>INDPNS <b>Cloud</b></span></a>
-    </div>
-
-    <label class="top-bar-search" aria-label="Rechercher">
-        {{ icon('search') }}
-        <input type="search" id="global-search" placeholder="Rechercher des ressources, des produits et de la documentation" autocomplete="off">
-        <kbd>/</kbd>
-    </label>
-
-    <div class="top-bar-actions">
-        {% if _u %}
-            <a href="/profile" class="top-bar-user" aria-label="Mon profil" title="{{ _u.display_name or _u.primary_email }}">
-                <span class="top-bar-user-avatar">
-                    {% if _u.avatar_url %}<img src="{{ _u.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ _initial }}{% endif %}
-                </span>
-            </a>
-
-            <a href="/developer" class="top-bar-btn dev" aria-label="Console développeur" title="Console développeur">
-                {{ icon('code') }}<span>Console Dev</span>
-            </a>
-
-            {% if _admin %}
-                <a href="/admin" class="top-bar-btn admin" aria-label="Administration" title="Administration">
-                    {{ icon('shield') }}<span>Admin</span>
-                </a>
-            {% endif %}
-
-            <a href="/logout" class="top-bar-btn logout" aria-label="Déconnexion" title="Déconnexion" data-no-prefetch>
-                {{ icon('log-out') }}<span>Déconnexion</span>
-            </a>
-        {% else %}
-            <a href="/signin?next={{ request.path | urlencode }}" class="top-bar-btn text" title="Connexion"><span>Connexion</span></a>
-            <a href="/signup" class="top-bar-btn primary" title="Créer un compte"><span>Créer un compte</span></a>
-        {% endif %}
-    </div>
-</header>
+{# BARRE DU HAUT UNIQUE — voir _topbar.html #}
+{% include "_topbar.html" %}
 
 <div class="account-layout">
 
@@ -136,10 +93,25 @@
 
                 <div class="account-nav-section-label">Développeur</div>
                 {{ nav_item('/developer',     'Console Dev',      'code', badge='Nouveau', badge_new=true) }}
-                {{ nav_item('/cloud/',        'Console Cloud',   'cloud') }}
+                {% if request.blueprint != 'cloud' %}{{ nav_item('/cloud/', 'Console Cloud', 'cloud') }}{% endif %}
                 {{ nav_item('/oauth-clients', 'Mes applications', 'monitor') }}
                 {{ nav_item('/api-keys',      'Tokens API',       'key') }}
                 {{ nav_item('/docs',          'Documentation',    'book') }}
+
+                {% if request.blueprint == 'cloud' %}
+                    <div class="account-nav-section-label">Services Cloud</div>
+                    {{ nav_item('/cloud/', 'Vue d’ensemble', 'dashboard', exact=true) }}
+                    {{ nav_item('/cloud/projects', 'Projets', 'folder') }}
+                    {{ nav_item('/cloud/services/compute', 'Compute Engine', 'cpu') }}
+                    {{ nav_item('/cloud/services/hosting', 'App Hosting', 'box') }}
+                    {{ nav_item('/cloud/services/kubernetes', 'Kubernetes Engine', 'layers') }}
+                    {{ nav_item('/cloud/services/databases', 'Bases de données', 'database') }}
+                    {{ nav_item('/cloud/services/storage', 'Stockage', 'hard-drive') }}
+                    {{ nav_item('/cloud/services/network', 'Réseau', 'network') }}
+                    {{ nav_item('/cloud/services/monitoring', 'Monitoring', 'activity') }}
+                    {{ nav_item('/cloud/services/billing', 'Facturation', 'credit-card') }}
+                    {{ nav_item('/cloud/services/iam', 'IAM et administration', 'shield') }}
+                {% endif %}
 
                 {% if _admin %}
                     <div class="account-nav-section-label">Administration</div>

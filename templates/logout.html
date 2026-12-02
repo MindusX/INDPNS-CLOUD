@@ -32,13 +32,13 @@
         width: 5rem;
         height: 5rem;
         border-radius: 50%;
-        background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+        background: linear-gradient(135deg, var(--success-bg) 0%, color-mix(in srgb, var(--success) 40%, transparent) 100%);
         color: var(--color-success);
         display: flex;
         align-items: center;
         justify-content: center;
         margin: 0 auto 1.5rem;
-        box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.08);
+        box-shadow: 0 0 0 12px color-mix(in srgb, var(--success) 8%, transparent);
         position: relative;
     }
 
@@ -51,10 +51,10 @@
     /* Animation pulse */
     @keyframes pulse-logout {
         0%, 100% {
-            box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.08);
+            box-shadow: 0 0 0 12px color-mix(in srgb, var(--success) 8%, transparent);
         }
         50% {
-            box-shadow: 0 0 0 20px rgba(16, 185, 129, 0.04);
+            box-shadow: 0 0 0 20px color-mix(in srgb, var(--success) 4%, transparent);
         }
     }
 
@@ -89,12 +89,12 @@
     /* INFO BOX (client OAuth ou sessions)                        #}
     /* ========================================================== */
     .logout-info {
-        background-color: #e8f0fe;
-        border: 1px solid #d2e3fc;
+        background-color: var(--blue-soft);
+        border: 1px solid var(--blue-soft);
         border-radius: var(--radius-md);
         padding: 0.875rem 1rem;
         font-size: 0.8125rem;
-        color: #174ea6;
+        color: var(--blue-dark);
         text-align: left;
         display: flex;
         gap: 0.625rem;
@@ -122,7 +122,7 @@
         color: var(--color-text-muted);
         margin-bottom: 1.25rem;
         padding: 0.625rem 1rem;
-        background-color: #F9FAFB;
+        background-color: var(--bg-page);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
     }
@@ -197,7 +197,7 @@
     /* SESSIONS SUMMARY                                           #}
     /* ========================================================== */
     .sessions-summary {
-        background-color: #F9FAFB;
+        background-color: var(--bg-page);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         padding: 0.875rem 1rem;

@@ -1,0 +1,14 @@
+INDPNS Cloud v3.3 — mode sombre/clair + barre unique + URL cloud.indpns.com
+Ce zip est CUMULATIF (404, inscription sans limite, thème Google Cloud + nouveautés) : copier par-dessus le projet puis redéployer.
+
+1) MODE SOMBRE (Google Cloud dark) : static/css/theme.css = UNE source des couleurs (clair + sombre) ; static/js/theme.js = bascule,
+   mémorisée (localStorage), suit le thème du système par défaut, sans flash. Bouton lune/soleil dans la barre du haut
+   (pages privées) et en haut à droite / dans le menu (accueil, connexion, inscription, erreurs).
+2) BARRE UNIQUE : templates/_topbar.html = la barre horizontale de TOUTES les pages privées (identique à la page profil).
+   app_base.html l'inclut ; la console Cloud (cloud/base.html) hérite maintenant de app_base.html (même barre + même menu).
+   Modifier la barre = modifier _topbar.html uniquement.
+3) URL : plus aucune référence à Render. developer.html utilise BASE_URL (https://cloud.indpns.com par défaut) ;
+   fallbacks auth.indpns.com -> cloud.indpns.com ; ALLOWED_REDIRECT_HOSTS/CORS : mindushub.onrender.com retiré, market.indpns.com ajouté.
+   Sur Render, définir : BASE_URL=https://cloud.indpns.com  ISSUER=https://cloud.indpns.com  (et ajouter le domaine personnalisé).
+   Attention : changer ISSUER invalide les jetons OIDC émis avec l'ancienne URL ; les clients OAuth doivent mettre à jour leurs redirect URIs.
+4) ASSET_VERSION passé à 5 (vide le cache navigateur des CSS/JS).

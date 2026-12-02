@@ -86,7 +86,7 @@ class Config:
 
     APP_NAME = os.getenv("APP_NAME", "INDPNS Cloud")
     SUPPORT_EMAIL = os.getenv("SUPPORT_EMAIL", "")      # affiché sur /support
-    ASSET_VERSION = os.getenv("ASSET_VERSION", "4")     # cache-busting CSS/JS
+    ASSET_VERSION = os.getenv("ASSET_VERSION", "5")     # cache-busting CSS/JS
     ENVIRONMENT = os.getenv("FLASK_ENV", "production")
     NOT_FOUND_REDIRECT = os.getenv("NOT_FOUND_REDIRECT", "true").lower() == "true"  # 404 navigateur → accueil
     DEBUG = False
@@ -237,7 +237,7 @@ class Config:
         for h in os.getenv(
             "ALLOWED_REDIRECT_HOSTS",
             "forge.indpns.com,data.indpns.com,learn.indpns.com,"
-            "studio.indpns.com,cloud.indpns.com,mindushub.onrender.com,mindusx.com"
+            "studio.indpns.com,market.indpns.com,cloud.indpns.com,indpns.com,mindusx.com"
         ).split(",")
         if h.strip()
     ]
@@ -251,7 +251,7 @@ class Config:
         for o in os.getenv(
             "CORS_ORIGINS",
             "https://forge.indpns.com,https://data.indpns.com,"
-            "https://learn.indpns.com,https://studio.indpns.com,https://cloud.indpns.com"
+            "https://learn.indpns.com,https://studio.indpns.com,https://market.indpns.com,https://cloud.indpns.com"
         ).split(",")
         if o.strip()
     ]
@@ -392,7 +392,7 @@ class ProductionConfig(Config):
         for o in os.getenv(
             "CORS_ORIGINS",
             "https://forge.indpns.com,https://data.indpns.com,"
-            "https://learn.indpns.com,https://studio.indpns.com,https://cloud.indpns.com"
+            "https://learn.indpns.com,https://studio.indpns.com,https://market.indpns.com,https://cloud.indpns.com"
         ).split(",")
         if o.strip()
     ]

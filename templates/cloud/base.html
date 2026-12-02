@@ -1,39 +1,10 @@
-{% from "_icons.html" import icon %}{% from "_brand.html" import logo %}<!doctype html>
-<html lang="fr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}INDPNS Cloud Console{% endblock %}</title>
-<meta name="theme-color" content="#ffffff"><meta name="cloud-csrf" content="{{ session.get('cloud_csrf', '') }}"><meta name="description" content="Console de gestion INDPNS Cloud">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a73e8' d='M23.5 25H9a6 6 0 0 1-1.2-11.88A8 8 0 0 1 23.1 11.6 6.7 6.7 0 0 1 23.5 25z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/cloud-console.css') }}?v={{ config.get('ASSET_VERSION', '4') }}">
-{% block head %}{% endblock %}</head><body>
-<header class="topbar">
-  <button type="button" class="menu-btn" id="cloud-menu" aria-label="Menu">{{ icon('menu') }}</button>
-  <a class="brand" href="{{ url_for('cloud.dashboard') }}">{{ logo(28) }}<span>INDPNS <b>Cloud</b></span></a>
-  <label class="top-search">{{ icon('search') }}<input type="search" id="cloud-search" placeholder="Rechercher des ressources, des produits et de la documentation" autocomplete="off"><kbd>/</kbd></label>
-  <div class="top-actions"><a href="{{ url_for('cloud.projects') }}" class="top-link">Projets</a><a href="/docs" class="top-link">Documentation</a><a href="/profile" class="avatar" title="Mon compte">{{ (session.get('user_name') or session.get('user_email') or 'U')[:1]|upper }}</a></div>
-</header>
-{% macro item(endpoint, label, ico, active=false, slug=none) -%}<a class="nav-link {% if active %}active{% endif %}" href="{% if slug %}{{ url_for(endpoint, slug=slug) }}{% else %}{{ url_for(endpoint) }}{% endif %}">{{ icon(ico) }}<span>{{ label }}</span></a>{%- endmacro %}
-<div class="layout"><aside class="sidebar" id="cloud-sidebar"><div class="project-switch"><small>PROJET ACTUEL</small><strong>Tous les projets</strong></div><nav>
-{{ item('cloud.dashboard', "Vue d'ensemble", 'dashboard', request.endpoint == 'cloud.dashboard') }}
-<div class="nav-label">RESSOURCES</div>
-{{ item('cloud.projects', 'Projets', 'folder', request.endpoint in ['cloud.projects','cloud.project_detail']) }}
-{% set cur = (request.view_args or {}).get('slug') %}
-{{ item('cloud.service_page', 'Compute Engine', 'cpu', cur == 'compute', slug='compute') }}
-{{ item('cloud.service_page', 'App Hosting', 'box', cur == 'hosting', slug='hosting') }}
-{{ item('cloud.service_page', 'Kubernetes Engine', 'layers', cur == 'kubernetes', slug='kubernetes') }}
-{{ item('cloud.service_page', 'Bases de données', 'database', cur == 'databases', slug='databases') }}
-{{ item('cloud.service_page', 'Stockage', 'hard-drive', cur == 'storage', slug='storage') }}
-<div class="nav-label">OPÉRATIONS</div>
-{{ item('cloud.service_page', 'Réseau', 'network', cur == 'network', slug='network') }}
-{{ item('cloud.service_page', 'Monitoring', 'activity', cur == 'monitoring', slug='monitoring') }}
-{{ item('cloud.service_page', 'Facturation', 'credit-card', cur == 'billing', slug='billing') }}
-{{ item('cloud.service_page', 'IAM et administration', 'shield', cur == 'iam', slug='iam') }}
-<div class="nav-label">OUTILS</div>
-{{ item('cloud.api_health', 'API & état du service', 'terminal') }}
-<a class="nav-link" href="/docs">{{ icon('book') }}<span>Documentation</span></a>
-<a class="nav-link" href="/profile">{{ icon('user') }}<span>Mon compte</span></a>
-<a class="nav-link" href="/">{{ icon('home') }}<span>Accueil INDPNS</span></a>
-</nav><div class="sidebar-bottom"><span class="status-dot"></span> Console disponible <small>Control plane · v0.2.0</small></div></aside>
-<main class="main">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}<footer>© {{ current_year }} INDPNS · Cloud Console <span>Les ressources d'infrastructure nécessitent un fournisseur configuré.</span></footer></main></div>
-<script src="{{ url_for('static', filename='js/cloud-console.js') }}?v={{ config.get('ASSET_VERSION', '4') }}" defer></script>{% block scripts %}{% endblock %}</body></html>
+{# =============================================================================
+   cloud/base.html — pages /cloud/*  ➜ héritent de app_base.html :
+   MÊME barre du haut (_topbar.html) et MÊME menu que le reste de la plateforme.
+   ============================================================================= #}
+{% extends "app_base.html" %}
+{% block title %}INDPNS Cloud — Console{% endblock %}
+{% block head %}<meta name="cloud-csrf" content="{{ session.get('cloud_csrf', '') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cloud-console.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">{% endblock %}
+{% block main_class %}wide cloud-page{% endblock %}
+{% block flashes %}{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% endblock %}

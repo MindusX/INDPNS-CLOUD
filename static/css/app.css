@@ -1,73 +1,9 @@
 /* =============================================================================
    INDPNS CLOUD — app.css  (thème Google Cloud / Material)
    Styles PARTAGÉS : barre du haut + barre latérale + zone de contenu.
-   Les pages enfants utilisent ces variables ; modifier ici = tout le site.
+   Les couleurs viennent de theme.css (clair + sombre).
    ============================================================================= */
 
-:root {
-    /* Surfaces */
-    --bg: #ffffff;
-    --bg-card: #ffffff;
-    --bg-page: #f8f9fa;
-    --surface: #f8f9fa;
-    --surface-hover: #f1f3f4;
-    /* Bordures */
-    --border: #dadce0;
-    --border-focus: #1a73e8;
-    --border-hover: #bdc1c6;
-    /* Texte */
-    --text: #202124;
-    --text-secondary: #5f6368;
-    --text-muted: #80868b;
-    /* Accent Google Blue */
-    --blue: #1a73e8;
-    --blue-hover: #1765cc;
-    --blue-dark: #174ea6;
-    --blue-soft: #e8f0fe;
-    /* États */
-    --error: #d93025;
-    --error-bg: #fce8e6;
-    --warning: #b06000;
-    --warning-bg: #fef7e0;
-    --success: #188038;
-    --success-bg: #e6f4ea;
-    /* Formes */
-    --radius: 4px;
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 8px;
-    --radius-xl: 12px;
-    --shadow-sm: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
-    --shadow-md: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
-    --shadow-lg: 0 4px 12px rgba(60,64,67,.2), 0 8px 24px 6px rgba(60,64,67,.12);
-    --transition-fast: .15s ease;
-    --transition-base: .25s ease;
-    --font: 'Google Sans', 'Google Sans Text', Roboto, Arial, sans-serif;
-    --mono: 'Roboto Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
-    --sidebar-width: 256px;
-    --topbar-h: 56px;
-
-    /* Alias hérités (pages à variables --color-*) */
-    --color-primary: #1a73e8;
-    --color-primary-dark: #1765cc;
-    --color-primary-light: #669df6;
-    --color-bg: #f8f9fa;
-    --color-surface: #ffffff;
-    --color-surface-hover: #f1f3f4;
-    --color-text: #202124;
-    --color-text-muted: #5f6368;
-    --color-text-light: #80868b;
-    --color-border: #dadce0;
-    --color-border-dark: #bdc1c6;
-    --color-error: #d93025;
-    --color-error-bg: #fce8e6;
-    --color-success: #188038;
-    --color-success-bg: #e6f4ea;
-    --color-warning: #b06000;
-    --color-warning-bg: #fef7e0;
-    --color-info: #1a73e8;
-    --color-info-bg: #e8f0fe;
-}
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; overflow-x: hidden; }
@@ -99,7 +35,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .top-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     height: var(--topbar-h); padding: 0 16px;
-    background: #fff; border-bottom: 1px solid var(--border);
+    background: var(--bg); border-bottom: 1px solid var(--border);
     position: sticky; top: 0; z-index: 100;
 }
 .top-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 0 auto; }
@@ -117,8 +53,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .top-bar-btn.dev:hover, .top-bar-btn.admin:hover { color: var(--blue); background: var(--blue-soft); }
 .top-bar-btn.logout:hover { color: var(--error); background: var(--error-bg); }
 .top-bar-btn.primary, .top-bar-btn.text { width: auto; padding: 0 16px; border-radius: 4px; height: 36px; }
-.top-bar-btn.primary { background: var(--blue); color: #fff; }
-.top-bar-btn.primary:hover { background: var(--blue-hover); color: #fff; }
+.top-bar-btn.primary { background: var(--blue); color: var(--on-blue); }
+.top-bar-btn.primary:hover { background: var(--blue-hover); color: var(--on-blue); }
 .top-bar-btn.text { color: var(--blue); }
 .top-bar-btn.text:hover { background: var(--blue-soft); color: var(--blue-dark); }
 .top-bar-btn.text span, .top-bar-btn.primary span { display: inline; }
@@ -128,18 +64,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .top-bar-brand b { color: var(--text); font-weight: 500; }
 .top-bar-brand .brand-logo { width: 28px; height: 28px; flex-shrink: 0; }
 
-.top-bar-search { flex: 1; max-width: 640px; height: 40px; margin: 0 24px; background: #f1f3f4; border-radius: 8px;
+.top-bar-search { flex: 1; max-width: 640px; height: 40px; margin: 0 24px; background: var(--surface-hover); border-radius: 8px;
     display: flex; align-items: center; gap: 12px; padding: 0 14px; color: var(--text-secondary); }
-.top-bar-search:focus-within { background: #fff; box-shadow: var(--shadow-sm); }
+.top-bar-search:focus-within { background: var(--bg); box-shadow: var(--shadow-sm); }
 .top-bar-search svg { width: 18px; height: 18px; flex-shrink: 0; }
 .top-bar-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: 14px var(--font); color: var(--text); outline: none; }
-.top-bar-search kbd { font-size: 11px; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+.top-bar-search kbd { font-size: 11px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
 
 .top-bar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .top-bar-user { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
     text-decoration: none; flex-shrink: 0; }
 .top-bar-user:hover { background: var(--surface-hover); }
-.top-bar-user-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff;
+.top-bar-user-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: var(--on-blue);
     display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; overflow: hidden; }
 .top-bar-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .top-bar-user-name { display: none; }
@@ -152,7 +88,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* ------------------------------ SIDEBAR ---------------------------------- */
 .account-sidebar {
-    width: var(--sidebar-width); flex-shrink: 0; background: #fff; border-right: 1px solid var(--border);
+    width: var(--sidebar-width); flex-shrink: 0; background: var(--bg); border-right: 1px solid var(--border);
     padding: 8px 0 24px; position: sticky; top: var(--topbar-h); height: calc(100vh - var(--topbar-h));
     height: calc(100dvh - var(--topbar-h)); overflow-y: auto; overscroll-behavior: contain;
     scrollbar-width: thin; scrollbar-color: var(--border) transparent;
@@ -165,7 +101,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .account-sidebar-header { display: flex; align-items: center; gap: 12px; margin: 8px 12px 8px; padding: 12px;
     border: 1px solid var(--border); border-radius: 8px; text-decoration: none; }
 .account-sidebar-header:hover { background: var(--surface); }
-.account-sidebar-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff;
+.account-sidebar-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--on-blue);
     display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 16px; flex-shrink: 0; overflow: hidden; }
 .account-sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .account-sidebar-user { flex: 1; min-width: 0; }
@@ -176,7 +112,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .account-nav-section-label { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase;
     letter-spacing: .8px; padding: 18px 24px 6px; }
 .account-nav-item { display: flex; align-items: center; gap: 16px; height: 40px; padding: 0 16px 0 24px;
-    border-radius: 0 20px 20px 0; font-size: 14px; font-weight: 500; color: #3c4043; text-decoration: none;
+    border-radius: 0 20px 20px 0; font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none;
     transition: background var(--transition-fast); cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
 .account-nav-item:hover { background: var(--surface-hover); color: var(--text); }
 .account-nav-item.active { background: var(--blue-soft); color: var(--blue-dark); font-weight: 600; }
@@ -204,11 +140,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* ----------- Composants communs (boutons / cartes / formulaires) --------- */
 .btn, .btn-primary, .btn-secondary, .btn-danger { font-family: var(--font); }
-.btn-primary, .btn.primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); border-radius: 4px; font-weight: 500; }
+.btn-primary, .btn.primary { background: var(--blue); color: var(--on-blue); border: 1px solid var(--blue); border-radius: 4px; font-weight: 500; }
 .btn-primary:hover, .btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
-.btn-secondary { background: #fff; color: var(--blue); border: 1px solid var(--border); border-radius: 4px; font-weight: 500; }
+.btn-secondary { background: var(--bg); color: var(--blue); border: 1px solid var(--border); border-radius: 4px; font-weight: 500; }
 .btn-secondary:hover { background: var(--blue-soft); }
-.btn-danger { background: #fff; color: var(--error); border: 1px solid var(--border); border-radius: 4px; }
+.btn-danger { background: var(--bg); color: var(--error); border: 1px solid var(--border); border-radius: 4px; }
 .btn-danger:hover { background: var(--error-bg); }
 input[type=text], input[type=email], input[type=password], input[type=url], input[type=number], input[type=search], select, textarea {
     font-family: var(--font); color: var(--text); }

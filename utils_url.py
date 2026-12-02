@@ -246,7 +246,7 @@ def join_url(base: str, path: str) -> str:
     Joint une base URL et un path (gère les slashes).
 
     Args:
-        base: URL de base (ex: "https://auth.indpns.com").
+        base: URL de base (ex: "https://cloud.indpns.com").
         path: Path à ajouter (ex: "/oauth/authorize").
 
     Returns:

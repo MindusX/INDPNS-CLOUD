@@ -1,0 +1,124 @@
+/* =============================================================================
+   INDPNS CLOUD — theme.css   (UNE SEULE source de vérité des couleurs)
+   Clair = Google Cloud / Material ; Sombre = Google Cloud dark.
+   Activation : <html data-theme="dark"> (géré par static/js/theme.js).
+   Sans choix explicite, le thème suit la préférence du système.
+   ============================================================================= */
+
+:root {
+    color-scheme: light;
+    --bg: #ffffff;            /* barres, panneaux */
+    --bg-card: #ffffff;       /* cartes */
+    --bg-page: #f8f9fa;       /* fond de page */
+    --surface: #f8f9fa;
+    --surface-hover: #f1f3f4;
+    --border: #dadce0;
+    --border-focus: #1a73e8;
+    --border-hover: #bdc1c6;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --text-muted: #80868b;
+    --blue: #1a73e8;
+    --blue-hover: #1765cc;
+    --blue-dark: #174ea6;
+    --blue-soft: #e8f0fe;
+    --on-blue: #ffffff;       /* texte posé sur un fond bleu */
+    --error: #d93025;  --error-bg: #fce8e6;
+    --warning: #b06000; --warning-bg: #fef7e0;
+    --success: #188038; --success-bg: #e6f4ea;
+    --scrim: rgba(32, 33, 36, .5);
+    --code-bg: #f8f9fa;
+    --shadow-sm: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-md: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+    --shadow-lg: 0 4px 12px rgba(60,64,67,.2), 0 8px 24px 6px rgba(60,64,67,.12);
+    --hero-from: #e8f0fe;
+    --shadow-xl: 0 8px 28px rgba(60,64,67,.25);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #202124;
+    --bg-card: #292a2d;
+    --bg-page: #202124;
+    --surface: #292a2d;
+    --surface-hover: #35363a;
+    --border: #3c4043;
+    --border-focus: #8ab4f8;
+    --border-hover: #5f6368;
+    --text: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --text-muted: #80868b;
+    --blue: #8ab4f8;
+    --blue-hover: #aecbfa;
+    --blue-dark: #669df6;
+    --blue-soft: rgba(138, 180, 248, .16);
+    --on-blue: #202124;
+    --error: #f28b82;  --error-bg: rgba(242, 139, 130, .14);
+    --warning: #fdd663; --warning-bg: rgba(253, 214, 99, .12);
+    --success: #81c995; --success-bg: rgba(129, 201, 149, .14);
+    --scrim: rgba(0, 0, 0, .6);
+    --code-bg: #1b1c1e;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.5), 0 1px 3px 1px rgba(0,0,0,.35);
+    --shadow-md: 0 1px 3px rgba(0,0,0,.5), 0 4px 8px 3px rgba(0,0,0,.35);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,.55), 0 8px 24px 6px rgba(0,0,0,.4);
+    --hero-from: #1d2a44;
+    --shadow-xl: 0 8px 28px rgba(0,0,0,.6);
+}
+
+/* Préférence système quand l'utilisateur n'a rien choisi */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #202124; --bg-card: #292a2d; --bg-page: #202124; --surface: #292a2d; --surface-hover: #35363a;
+        --border: #3c4043; --border-focus: #8ab4f8; --border-hover: #5f6368;
+        --text: #e8eaed; --text-secondary: #9aa0a6; --text-muted: #80868b;
+        --blue: #8ab4f8; --blue-hover: #aecbfa; --blue-dark: #669df6; --blue-soft: rgba(138,180,248,.16); --on-blue: #202124;
+        --error: #f28b82; --error-bg: rgba(242,139,130,.14); --warning: #fdd663; --warning-bg: rgba(253,214,99,.12);
+        --success: #81c995; --success-bg: rgba(129,201,149,.14); --scrim: rgba(0,0,0,.6); --code-bg: #1b1c1e;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.5), 0 1px 3px 1px rgba(0,0,0,.35);
+        --shadow-md: 0 1px 3px rgba(0,0,0,.5), 0 4px 8px 3px rgba(0,0,0,.35);
+        --shadow-lg: 0 4px 12px rgba(0,0,0,.55), 0 8px 24px 6px rgba(0,0,0,.4);
+        --hero-from: #1d2a44;
+    }
+}
+
+/* Formes / typographie communes */
+:root {
+    --radius: 4px; --radius-sm: 4px; --radius-md: 8px; --radius-lg: 8px; --radius-xl: 12px;
+    --transition-fast: .15s ease; --transition-base: .25s ease;
+    --font: 'Google Sans', 'Google Sans Text', Roboto, Arial, sans-serif;
+    --mono: 'Roboto Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --sidebar-width: 256px; --topbar-h: 56px;
+
+    /* Alias historiques (pages à variables --color-*) */
+    --color-primary: var(--blue);  --color-primary-dark: var(--blue-hover);  --color-primary-light: var(--blue-dark);
+    --color-bg: var(--bg-page);  --color-surface: var(--bg-card);  --color-surface-hover: var(--surface-hover);
+    --color-text: var(--text);  --color-text-muted: var(--text-secondary);  --color-text-light: var(--text-muted);
+    --color-text-inverse: var(--on-blue);
+    --color-border: var(--border);  --color-border-dark: var(--border-hover);
+    --color-error: var(--error);  --color-error-bg: var(--error-bg);
+    --color-success: var(--success);  --color-success-bg: var(--success-bg);
+    --color-warning: var(--warning);  --color-warning-bg: var(--warning-bg);
+    --color-info: var(--blue);  --color-info-bg: var(--blue-soft);
+    --color-secondary: var(--text);  --color-secondary-light: var(--text-secondary);
+    /* Alias console Cloud / landing */
+    --ink: var(--text); --muted: var(--text-secondary); --line: var(--border); --page: var(--bg-page);
+    --green: var(--success); --amber: var(--warning);
+}
+
+body { background: var(--bg-page); color: var(--text); }
+
+/* Bouton de bascule clair / sombre (utilisable partout) */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+    border: 0; border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer; flex-shrink: 0; }
+.theme-toggle:hover { background: var(--surface-hover); color: var(--text); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+    :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+}
+.theme-toggle.floating { position: fixed; top: 12px; right: 12px; z-index: 200; background: var(--bg-card);
+    border: 1px solid var(--border); box-shadow: var(--shadow-sm); }

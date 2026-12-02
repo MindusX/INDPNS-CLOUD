@@ -60,9 +60,9 @@ def _get_issuer() -> str:
     Récupère l'issuer OIDC (sans trailing slash).
 
     Returns:
-        Issuer (ex: "https://auth.indpns.com").
+        Issuer (ex: "https://cloud.indpns.com").
     """
-    issuer = current_app.config.get("ISSUER", "https://auth.indpns.com")
+    issuer = current_app.config.get("ISSUER", "https://cloud.indpns.com")
     return issuer.rstrip("/")
 
 
@@ -73,7 +73,7 @@ def _get_base_url() -> str:
     Returns:
         URL de base.
     """
-    base = current_app.config.get("BASE_URL", "https://auth.indpns.com")
+    base = current_app.config.get("BASE_URL", "https://cloud.indpns.com")
     return base.rstrip("/")
 
 

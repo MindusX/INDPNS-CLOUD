@@ -14,8 +14,10 @@
     {# ================================================================ #}
     <meta name="description" content="{% block meta_description %}Plateforme cloud central de l'écosystème Indpns. Un seul compte pour tous vos produits.{% endblock %}">
     <meta name="robots" content="{% block meta_robots %}noindex, nofollow{% endblock %}">
-    <meta name="theme-color" content="#1a73e8">
-    <meta name="author" content="MindusX / Indpns">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}?v={{ config.get('ASSET_VERSION', '5') }}"></script>
+    <meta name="author" content="INDPNS">
 
     {# CSRF token pour les requêtes AJAX #}
     <meta name="csrf-token" content="{{ csrf_token() if csrf_token is defined else '' }}">
@@ -98,42 +100,16 @@
         /* ========================================================== */
         :root {
             /* Couleurs principales */
-            --color-primary: #1a73e8;
-            --color-primary-dark: #1765cc;
-            --color-primary-light: #669df6;
-            --color-secondary: #1A1A1A;
-            --color-secondary-light: #4B5563;
 
             /* Couleurs de fond */
-            --color-bg: #F9FAFB;
-            --color-surface: #FFFFFF;
-            --color-surface-hover: #F3F4F6;
 
             /* Couleurs de texte */
-            --color-text: #1A1A1A;
-            --color-text-muted: #6B7280;
-            --color-text-light: #9CA3AF;
-            --color-text-inverse: #FFFFFF;
 
             /* Bordures */
-            --color-border: #E5E7EB;
-            --color-border-dark: #D1D5DB;
 
             /* États */
-            --color-success: #10B981;
-            --color-success-bg: #D1FAE5;
-            --color-warning: #F59E0B;
-            --color-warning-bg: #FEF3C7;
-            --color-error: #EF4444;
-            --color-error-bg: #FEE2E2;
-            --color-info: #3B82F6;
-            --color-info-bg: #d2e3fc;
 
             /* Ombres */
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
             /* Rayons */
             --radius-sm: 0.375rem;
@@ -179,7 +155,7 @@
         /* Sélection de texte */
         ::selection {
             background-color: var(--color-primary);
-            color: white;
+            color: var(--on-blue);
         }
 
         /* Focus visible (accessibilité) */
@@ -204,7 +180,7 @@
             cursor: pointer;
             transition: all var(--transition-fast);
             text-decoration: none;
-            white-space: nowrap;
+            var(--bg-card)-space: nowrap;
             user-select: none;
         }
 
@@ -215,7 +191,7 @@
 
         .btn-primary {
             background-color: var(--color-primary);
-            color: white;
+            color: var(--on-blue);
             box-shadow: var(--shadow-sm);
         }
 
@@ -230,7 +206,7 @@
         }
 
         .btn-secondary {
-            background-color: white;
+            background-color: var(--bg);
             color: var(--color-text);
             border-color: var(--color-border);
             box-shadow: var(--shadow-sm);
@@ -243,11 +219,11 @@
 
         .btn-danger {
             background-color: var(--color-error);
-            color: white;
+            color: var(--on-blue);
         }
 
         .btn-danger:hover:not(:disabled) {
-            background-color: #DC2626;
+            background-color: var(--error);
         }
 
         .btn-ghost {
@@ -283,7 +259,7 @@
             font-size: 0.9375rem;
             font-family: inherit;
             color: var(--color-text);
-            background-color: white;
+            background-color: var(--bg);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             transition: all var(--transition-fast);
@@ -300,7 +276,7 @@
 
         .input:focus {
             border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 10%, transparent);
         }
 
         .input:disabled {
@@ -314,7 +290,7 @@
 
         .input-error:focus {
             border-color: var(--color-error);
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 10%, transparent);
         }
 
         .input-group {
@@ -401,26 +377,26 @@
 
         .alert-success {
             background-color: var(--color-success-bg);
-            color: #065F46;
-            border-color: #A7F3D0;
+            color: var(--success);
+            border-color: color-mix(in srgb, var(--success) 40%, transparent);
         }
 
         .alert-error {
             background-color: var(--color-error-bg);
-            color: #991B1B;
-            border-color: #FCA5A5;
+            color: var(--error);
+            border-color: color-mix(in srgb, var(--error) 40%, transparent);
         }
 
         .alert-warning {
             background-color: var(--color-warning-bg);
-            color: #92400E;
-            border-color: #FCD34D;
+            color: var(--warning);
+            border-color: color-mix(in srgb, var(--warning) 40%, transparent);
         }
 
         .alert-info {
             background-color: var(--color-info-bg);
-            color: #174ea6;
-            border-color: #93C5FD;
+            color: var(--blue-dark);
+            border-color: color-mix(in srgb, var(--blue) 40%, transparent);
         }
 
         /* Flash messages container */
@@ -452,27 +428,27 @@
 
         .badge-success {
             background-color: var(--color-success-bg);
-            color: #065F46;
+            color: var(--success);
         }
 
         .badge-error {
             background-color: var(--color-error-bg);
-            color: #991B1B;
+            color: var(--error);
         }
 
         .badge-warning {
             background-color: var(--color-warning-bg);
-            color: #92400E;
+            color: var(--warning);
         }
 
         .badge-primary {
-            background-color: #d2e3fc;
-            color: #174ea6;
+            background-color: var(--blue-soft);
+            color: var(--blue-dark);
         }
 
         .badge-gray {
-            background-color: #F3F4F6;
-            color: #4B5563;
+            background-color: var(--surface-hover);
+            color: var(--text-secondary);
         }
 
         /* ========================================================== */
@@ -505,7 +481,7 @@
             gap: 0.75rem;
             width: 100%;
             padding: 0.75rem 1rem;
-            background-color: white;
+            background-color: var(--bg);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
             font-size: 0.875rem;
@@ -540,7 +516,7 @@
             top: 0;
             z-index: 100;
             backdrop-filter: blur(8px);
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: color-mix(in srgb, var(--bg) 95%, transparent);
         }
 
         .site-header-inner {
@@ -573,7 +549,7 @@
             height: 2rem;
             border-radius: var(--radius-md);
             background-color: var(--color-primary);
-            color: white;
+            color: var(--on-blue);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -701,15 +677,15 @@
         .spinner {
             width: 1.25rem;
             height: 1.25rem;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-top-color: white;
+            border: 2px solid color-mix(in srgb, var(--on-blue) 30%, transparent);
+            border-top-color: var(--bg-card);
             border-radius: 50%;
             animation: spin 0.6s linear infinite;
             display: inline-block;
         }
 
         .spinner-dark {
-            border-color: rgba(26, 115, 232, 0.2);
+            border-color: color-mix(in srgb, var(--blue) 20%, transparent);
             border-top-color: var(--color-primary);
         }
 
@@ -755,7 +731,7 @@
             top: -100px;
             left: 0;
             background: var(--color-primary);
-            color: white;
+            color: var(--on-blue);
             padding: 0.5rem 1rem;
             text-decoration: none;
             border-radius: 0 0 var(--radius-md) 0;
@@ -791,7 +767,7 @@
             }
 
             body {
-                background: white;
+                background: var(--bg);
             }
 
             .card,
@@ -806,6 +782,7 @@
 </head>
 
 <body>
+<button type="button" class="theme-toggle floating" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème"><svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg></button>
     {# ================================================================ #}
     {# SKIP LINK (accessibilité)                                        #}
     {# ================================================================ #}
@@ -818,8 +795,8 @@
     <header class="site-header">
         <div class="site-header-inner">
             <a href="/" class="site-logo" aria-label="INDPNS Cloud — Accueil">
-                <span class="site-logo-mark" aria-hidden="true">In</span>
-                <span>Indpns <span class="text-primary">Auth</span></span>
+                {% from "_brand.html" import logo %}{{ logo(28) }}
+                <span>INDPNS <span class="text-primary">Cloud</span></span>
             </a>
 
             <nav class="flex items-center gap-3" aria-label="Navigation principale">
@@ -864,7 +841,7 @@
                             <span>{{ message }}</span>
                         </div>
                     {% elif category == 'success_credentials' %}
-                        <div class="alert alert-success" style="background: #FEF3C7; border-color: #FCD34D; color: #92400E;">
+                        <div class="alert alert-success" style="background: var(--warning-bg); border-color: color-mix(in srgb, var(--warning) 40%, transparent); color: var(--warning);">
                             <i data-lucide="key" class="alert-icon"></i>
                             <span>{{ message }}</span>
                         </div>
@@ -894,7 +871,7 @@
         <div class="site-footer-inner">
             <div>
                 © {{ current_year if current_year is defined else 2026 }}
-                <strong>INDPNS Cloud</strong> — MindusX. Tous droits réservés.
+                <strong>INDPNS Cloud</strong>. Tous droits réservés.
             </div>
             <nav class="flex items-center gap-4" aria-label="Liens légaux">
                 <a href="/privacy">Confidentialité</a>

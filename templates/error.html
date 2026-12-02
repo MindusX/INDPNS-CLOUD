@@ -43,14 +43,14 @@
     }
 
     .error-code.error {
-        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+        background: linear-gradient(135deg, var(--error) 0%, var(--error) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
 
     .error-code.warning {
-        background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        background: linear-gradient(135deg, var(--warning) 0%, var(--warning) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -70,17 +70,17 @@
     }
 
     .error-icon.info {
-        background: linear-gradient(135deg, #d2e3fc 0%, #BFDBFE 100%);
+        background: linear-gradient(135deg, var(--blue-soft) 0%, color-mix(in srgb, var(--blue) 40%, transparent) 100%);
         color: var(--color-info);
     }
 
     .error-icon.warning {
-        background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+        background: linear-gradient(135deg, var(--warning-bg) 0%, color-mix(in srgb, var(--warning) 40%, transparent) 100%);
         color: var(--color-warning);
     }
 
     .error-icon.error {
-        background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        background: linear-gradient(135deg, var(--error-bg) 0%, color-mix(in srgb, var(--error) 40%, transparent) 100%);
         color: var(--color-error);
     }
 
@@ -135,7 +135,7 @@
     /* INFO BOX (contact support)                                 #}
     /* ========================================================== */
     .error-info {
-        background-color: #F9FAFB;
+        background-color: var(--bg-page);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         padding: 0.875rem 1rem;
@@ -170,8 +170,8 @@
     /* DÉTAILS TECHNIQUES (dev uniquement)                        #}
     /* ========================================================== */
     .error-debug {
-        background-color: #1A1A1A;
-        color: #A7F3D0;
+        background-color: var(--text);
+        color: color-mix(in srgb, var(--success) 40%, transparent);
         border-radius: var(--radius-md);
         padding: 1rem;
         font-family: 'Courier New', monospace;
@@ -184,7 +184,7 @@
     }
 
     .error-debug-header {
-        color: #FCD34D;
+        color: color-mix(in srgb, var(--warning) 40%, transparent);
         font-weight: 700;
         margin-bottom: 0.5rem;
         text-transform: uppercase;
@@ -193,7 +193,7 @@
 
     .error-debug pre {
         margin: 0;
-        white-space: pre-wrap;
+        var(--bg-card)-space: pre-wrap;
         word-wrap: break-word;
         line-height: 1.5;
     }

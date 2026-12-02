@@ -151,11 +151,11 @@ html, body { height: 100%; overflow-x: hidden; }
             text-decoration: none;
         }
 
-.btn-primary { color: #fff; background: var(--blue); }
+.btn-primary { color: var(--on-blue); background: var(--blue); }
 
 .btn-primary:hover:not(:disabled) {
             background: var(--blue-hover);
-            box-shadow: 0 1px 3px rgba(26,115,232, 0.4);
+            box-shadow: 0 1px 3px color-mix(in srgb, var(--blue) 40%, transparent);
         }
 
 .btn-secondary {
@@ -178,7 +178,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .flash-message.error {
             background: var(--error-bg);
-            border: 1px solid rgba(217,48,37, 0.3);
+            border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
             color: var(--error);
         }
 

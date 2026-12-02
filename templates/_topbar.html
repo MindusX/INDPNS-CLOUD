@@ -1,0 +1,60 @@
+{# =============================================================================
+   _topbar.html — LA barre horizontale unique de INDPNS Cloud
+   Utilisée par TOUTES les pages privées (compte, admin, développeur, console Cloud…)
+   via app_base.html. Pour modifier la barre du haut : c'est ICI, et nulle part ailleurs.
+   ============================================================================= #}
+{% from "_icons.html" import icon %}
+{% from "_brand.html" import logo %}
+{%- set _tu = user if (user is defined and user) else (current_user if (current_user is defined and current_user) else none) -%}
+{%- set _tadmin = (is_admin is defined and is_admin) -%}
+{%- set _tinitial = ((_tu.display_name or _tu.primary_email or '?')[0] | upper) if _tu else '?' -%}
+<header class="top-bar">
+
+    <div class="top-bar-left">
+        <button type="button" class="top-bar-menu-btn" onclick="toggleSidebar()"
+                aria-label="Ouvrir ou fermer le menu" aria-controls="account-sidebar" aria-expanded="false" title="Menu">
+            {{ icon('menu') }}
+        </button>
+
+        <a href="/" class="top-bar-brand" aria-label="INDPNS Cloud — Accueil" title="Accueil">{{ logo(28) }}<span>INDPNS <b>Cloud</b></span></a>
+    </div>
+
+    <label class="top-bar-search" aria-label="Rechercher">
+        {{ icon('search') }}
+        <input type="search" id="global-search" placeholder="Rechercher des ressources, des produits et de la documentation" autocomplete="off">
+        <kbd>/</kbd>
+    </label>
+
+    <div class="top-bar-actions">
+        {# Bascule clair / sombre #}
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème">
+            <svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg>
+        </button>
+
+        {% if _tu %}
+            <a href="/profile" class="top-bar-user" aria-label="Mon profil" title="{{ _tu.display_name or _tu.primary_email }}">
+                <span class="top-bar-user-avatar">
+                    {% if _tu.avatar_url %}<img src="{{ _tu.avatar_url }}" alt="" referrerpolicy="no-referrer">{% else %}{{ _tinitial }}{% endif %}
+                </span>
+            </a>
+
+            <a href="/developer" class="top-bar-btn dev" aria-label="Console développeur" title="Console développeur">
+                {{ icon('code') }}<span>Console Dev</span>
+            </a>
+
+            {% if _tadmin %}
+                <a href="/admin" class="top-bar-btn admin" aria-label="Administration" title="Administration">
+                    {{ icon('shield') }}<span>Admin</span>
+                </a>
+            {% endif %}
+
+            <a href="/logout" class="top-bar-btn logout" aria-label="Déconnexion" title="Déconnexion" data-no-prefetch>
+                {{ icon('log-out') }}<span>Déconnexion</span>
+            </a>
+        {% else %}
+            <a href="/signin?next={{ request.path | urlencode }}" class="top-bar-btn text" title="Connexion"><span>Connexion</span></a>
+            <a href="/signup" class="top-bar-btn primary" title="Créer un compte"><span>Créer un compte</span></a>
+        {% endif %}
+    </div>
+</header>

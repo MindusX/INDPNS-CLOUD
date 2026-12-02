@@ -832,10 +832,10 @@ def _get_issuer() -> str:
     try:
         from flask import current_app
         if current_app:
-            return current_app.config.get("ISSUER", "https://auth.indpns.com")
+            return current_app.config.get("ISSUER", "https://cloud.indpns.com")
     except RuntimeError:
         pass
-    return "https://auth.indpns.com"
+    return "https://cloud.indpns.com"
 
 
 def _get_user_agent() -> str:

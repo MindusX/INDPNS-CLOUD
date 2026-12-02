@@ -43,9 +43,9 @@ html, body {
         }
 
 .session-item.current {
-            background: rgba(26,115,232, 0.05);
+            background: color-mix(in srgb, var(--blue) 5%, transparent);
             border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(26,115,232, 0.08);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 8%, transparent);
         }
 
 .session-icon {
@@ -100,7 +100,7 @@ html, body {
             font-weight: 600;
             border-radius: 9999px;
             background: var(--blue);
-            color: #fff;
+            color: var(--on-blue);
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
@@ -160,20 +160,20 @@ html, body {
 
 .btn-revoke:hover {
             color: var(--error);
-            border-color: rgba(217,48,37, 0.5);
+            border-color: color-mix(in srgb, var(--error) 50%, transparent);
             background: var(--error-bg);
         }
 
 .btn-revoke.confirming {
             background: var(--error);
-            color: #fff;
+            color: var(--on-blue);
             border-color: var(--error);
         }
 
 .btn-revoke.confirming:hover {
-            background: #d93025;
-            border-color: #d93025;
-            color: #fff;
+            background: var(--error);
+            border-color: var(--error);
+            color: var(--on-blue);
         }
 
 .btn-revoke svg {
@@ -252,8 +252,8 @@ html, body {
         }
 
 .info-box {
-            background: rgba(26,115,232, 0.08);
-            border: 1px solid rgba(26,115,232, 0.25);
+            background: color-mix(in srgb, var(--blue) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--blue) 25%, transparent);
             border-radius: var(--radius-md);
             padding: 14px 16px;
             font-size: 13px;
@@ -291,13 +291,13 @@ html, body {
 
 .flash-message.success {
             background: var(--success-bg);
-            border: 1px solid rgba(24,128,56, 0.3);
+            border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
             color: var(--success);
         }
 
 .flash-message.error {
             background: var(--error-bg);
-            border: 1px solid rgba(217,48,37, 0.3);
+            border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
             color: var(--error);
         }
 

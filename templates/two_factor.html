@@ -12,19 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}?v={{ config.get('ASSET_VERSION', '5') }}"></script>
     <style>
         :root {
-            --bg: #ffffff;
-            --border: #dadce0;
-            --border-hover: #5F6368;
-            --text: #202124;
-            --text-secondary: #5f6368;
-            --text-muted: #5F6368;
-            --blue: #1a73e8;
-            --blue-hover: #1765cc;
-            --blue-dark: #174ea6;
-            --error: #d93025;
-            --error-bg: rgba(217,48,37, 0.1);
             --radius: 4px;
         }
 
@@ -80,7 +71,7 @@
             display: flex; align-items: flex-start; gap: 10px;
             padding: 12px 14px;
             background: var(--error-bg);
-            border: 1px solid rgba(217,48,37, 0.3);
+            border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
             border-radius: var(--radius);
             color: var(--error);
             font-size: 13px; line-height: 1.5;
@@ -140,11 +131,11 @@
         .btn-next {
             display: inline-flex; align-items: center; justify-content: center;
             padding: 12px 24px; font-family: inherit; font-size: 14px; font-weight: 500;
-            color: #fff; background: var(--blue);
+            color: var(--on-blue); background: var(--blue);
             border: none; border-radius: var(--radius); cursor: pointer;
             transition: all 0.15s ease; min-width: 100px;
         }
-        .btn-next:hover:not(:disabled) { background: var(--blue-hover); box-shadow: 0 1px 3px rgba(26,115,232, 0.4); }
+        .btn-next:hover:not(:disabled) { background: var(--blue-hover); box-shadow: 0 1px 3px color-mix(in srgb, var(--blue) 40%, transparent); }
         .btn-next:active:not(:disabled) { background: var(--blue-dark); }
         .btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -163,9 +154,9 @@
         }
 
         /* --- Google Cloud : carte centrée sur fond gris clair --- */
-        body { background: #f8f9fa; }
+        body { background: var(--bg-page); }
         .signin-container, .signup-container, .tfa-container, .container {
-            background: #fff; border: 1px solid var(--border); border-radius: 8px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
             padding: 40px 40px 36px; box-shadow: none;
         }
         .signin-brand svg, .signup-brand svg, .brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
@@ -173,6 +164,7 @@
     </style>
 </head>
 <body>
+<button type="button" class="theme-toggle floating" data-theme-toggle aria-label="Changer de thème (clair / sombre)" title="Changer de thème"><svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg></button>
 <div class="tfa-container">
 
     <div class="tfa-brand">

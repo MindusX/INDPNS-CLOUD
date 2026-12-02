@@ -9,8 +9,8 @@
 html, body { height: 100%; overflow-x: hidden; }
 
 .hero-section {
-            background: linear-gradient(135deg, rgba(26,115,232, 0.08) 0%, rgba(102, 157, 246, 0.05) 100%);
-            border: 1px solid rgba(26,115,232, 0.2);
+            background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 8%, transparent) 0%, rgba(102, 157, 246, 0.05) 100%);
+            border: 1px solid color-mix(in srgb, var(--blue) 20%, transparent);
             border-radius: var(--radius-lg);
             padding: 32px;
             margin-bottom: 24px;
@@ -18,7 +18,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .hero-icon {
             width: 56px; height: 56px; border-radius: var(--radius-md);
-            background: var(--blue); color: #fff;
+            background: var(--blue); color: var(--on-blue);
             display: flex; align-items: center; justify-content: center;
             margin-bottom: 16px;
         }
@@ -44,12 +44,12 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .action-card:hover {
             border-color: var(--blue); transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(26,115,232, 0.15);
+            box-shadow: 0 8px 24px color-mix(in srgb, var(--blue) 15%, transparent);
         }
 
 .action-card-icon {
             width: 44px; height: 44px; border-radius: var(--radius-md);
-            background: rgba(26,115,232, 0.1); color: var(--blue);
+            background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--blue);
             display: flex; align-items: center; justify-content: center;
         }
 
@@ -95,7 +95,7 @@ html, body { height: 100%; overflow-x: hidden; }
 
 .step-number {
             width: 32px; height: 32px; border-radius: 50%;
-            background: var(--blue); color: #fff;
+            background: var(--blue); color: var(--on-blue);
             display: flex; align-items: center; justify-content: center;
             font-weight: 700; font-size: 14px; flex-shrink: 0;
         }
@@ -122,11 +122,11 @@ html, body { height: 100%; overflow-x: hidden; }
             text-decoration: none;
         }
 
-.btn-primary { color: #fff; background: var(--blue); }
+.btn-primary { color: var(--on-blue); background: var(--blue); }
 
 .btn-primary:hover:not(:disabled) {
             background: var(--blue-hover);
-            box-shadow: 0 1px 3px rgba(26,115,232, 0.4);
+            box-shadow: 0 1px 3px color-mix(in srgb, var(--blue) 40%, transparent);
         }
 
 .btn-secondary {
@@ -161,7 +161,7 @@ html, body { height: 100%; overflow-x: hidden; }
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="flash-message {{ category if category in ['success', 'error'] else 'success' }}" style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 20px; {% if category == 'success' %}background: var(--success-bg); border: 1px solid rgba(24,128,56, 0.3); color: var(--success);{% else %}background: var(--error-bg); border: 1px solid rgba(217,48,37, 0.3); color: var(--error);{% endif %}">
+                    <div class="flash-message {{ category if category in ['success', 'error'] else 'success' }}" style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 20px; {% if category == 'success' %}background: var(--success-bg); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); color: var(--success);{% else %}background: var(--error-bg); border: 1px solid color-mix(in srgb, var(--error) 30%, transparent); color: var(--error);{% endif %}">
                         <span>{{ message }}</span>
                     </div>
                 {% endfor %}
@@ -266,7 +266,7 @@ html, body { height: 100%; overflow-x: hidden; }
                             <div class="step-desc">
                                 Récupérez automatiquement tous les endpoints via ce JSON standard.
                             </div>
-                            <code class="step-code">https://authprime-uccr.onrender.com/.well-known/openid-configuration</code>
+                            <code class="step-code">{{ config.get('BASE_URL', 'https://cloud.indpns.com') }}/.well-known/openid-configuration</code>
                         </div>
                     </div>
                     <div class="step-item">
@@ -276,7 +276,7 @@ html, body { height: 100%; overflow-x: hidden; }
                             <div class="step-desc">
                                 Clés publiques RS256 pour vérifier les signatures des JWT.
                             </div>
-                            <code class="step-code">https://authprime-uccr.onrender.com/.well-known/jwks.json</code>
+                            <code class="step-code">{{ config.get('BASE_URL', 'https://cloud.indpns.com') }}/.well-known/jwks.json</code>
                         </div>
                     </div>
                     <div class="step-item">
@@ -286,7 +286,7 @@ html, body { height: 100%; overflow-x: hidden; }
                             <div class="step-desc">
                                 Redirigez vos utilisateurs ici pour qu'ils s'authentifient.
                             </div>
-                            <code class="step-code">https://authprime-uccr.onrender.com/oauth/authorize</code>
+                            <code class="step-code">{{ config.get('BASE_URL', 'https://cloud.indpns.com') }}/oauth/authorize</code>
                         </div>
                     </div>
                     <div class="step-item">
@@ -296,7 +296,7 @@ html, body { height: 100%; overflow-x: hidden; }
                             <div class="step-desc">
                                 Échangez le code d'autorisation contre des tokens.
                             </div>
-                            <code class="step-code">https://authprime-uccr.onrender.com/oauth/token</code>
+                            <code class="step-code">{{ config.get('BASE_URL', 'https://cloud.indpns.com') }}/oauth/token</code>
                         </div>
                     </div>
                     <div class="step-item">
@@ -306,7 +306,7 @@ html, body { height: 100%; overflow-x: hidden; }
                             <div class="step-desc">
                                 Récupérez les informations de l'utilisateur connecté.
                             </div>
-                            <code class="step-code">https://authprime-uccr.onrender.com/oauth/userinfo</code>
+                            <code class="step-code">{{ config.get('BASE_URL', 'https://cloud.indpns.com') }}/oauth/userinfo</code>
                         </div>
                     </div>
                 </div>
@@ -346,7 +346,7 @@ html, body { height: 100%; overflow-x: hidden; }
                             <div class="step-desc">
                                 Ajoutez un bouton "Se connecter avec Indpns" qui pointe vers :
                             </div>
-                            <code class="step-code">https://authprime-uccr.onrender.com/oauth/authorize?client_id=VOTRE_ID&redirect_uri=VOTRE_CALLBACK&response_type=code&scope=openid+profile+email&state=RANDOM&code_challenge=PKCE&code_challenge_method=S256</code>
+                            <code class="step-code">{{ config.get('BASE_URL', 'https://cloud.indpns.com') }}/oauth/authorize?client_id=VOTRE_ID&redirect_uri=VOTRE_CALLBACK&response_type=code&scope=openid+profile+email&state=RANDOM&code_challenge=PKCE&code_challenge_method=S256</code>
                         </div>
                     </div>
                     <div class="step-item">

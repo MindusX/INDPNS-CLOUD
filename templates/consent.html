@@ -50,7 +50,7 @@
 
     .consent-logo.indpns {
         background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-        color: white;
+        color: var(--on-blue);
     }
 
     .consent-logo.client {
@@ -108,7 +108,7 @@
     /* USER INFO BOX                                              #}
     /* ========================================================== */
     .consent-user-box {
-        background-color: #F9FAFB;
+        background-color: var(--bg-page);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         padding: 0.875rem 1rem;
@@ -123,7 +123,7 @@
         height: 2.5rem;
         border-radius: 50%;
         background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-        color: white;
+        color: var(--on-blue);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -141,7 +141,7 @@
         font-weight: 600;
         font-size: 0.875rem;
         color: var(--color-text);
-        white-space: nowrap;
+        var(--bg-card)-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -149,7 +149,7 @@
     .consent-user-email {
         font-size: 0.75rem;
         color: var(--color-text-muted);
-        white-space: nowrap;
+        var(--bg-card)-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -159,14 +159,14 @@
         color: var(--color-primary);
         text-decoration: none;
         font-weight: 500;
-        white-space: nowrap;
+        var(--bg-card)-space: nowrap;
         padding: 0.25rem 0.5rem;
         border-radius: var(--radius-sm);
         transition: background-color var(--transition-fast);
     }
 
     .consent-change-account:hover {
-        background-color: #d2e3fc;
+        background-color: var(--blue-soft);
         text-decoration: underline;
     }
 
@@ -194,7 +194,7 @@
         align-items: flex-start;
         gap: 0.875rem;
         padding: 0.875rem;
-        background-color: #F9FAFB;
+        background-color: var(--bg-page);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         transition: border-color var(--transition-fast);
@@ -208,7 +208,7 @@
         width: 2rem;
         height: 2rem;
         border-radius: var(--radius-sm);
-        background: linear-gradient(135deg, #d2e3fc 0%, #e8f0fe 100%);
+        background: linear-gradient(135deg, var(--blue-soft) 0%, var(--blue-soft) 100%);
         color: var(--color-primary);
         display: flex;
         align-items: center;
@@ -243,12 +243,12 @@
     /* LEGAL NOTICE                                               #}
     /* ========================================================== */
     .consent-legal {
-        background-color: #e8f0fe;
-        border: 1px solid #d2e3fc;
+        background-color: var(--blue-soft);
+        border: 1px solid var(--blue-soft);
         border-radius: var(--radius-md);
         padding: 0.75rem 0.875rem;
         font-size: 0.75rem;
-        color: #174ea6;
+        color: var(--blue-dark);
         line-height: 1.5;
         display: flex;
         gap: 0.5rem;

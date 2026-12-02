@@ -40,21 +40,21 @@
     }
 
     .verify-icon.success {
-        background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+        background: linear-gradient(135deg, var(--success-bg) 0%, color-mix(in srgb, var(--success) 40%, transparent) 100%);
         color: var(--color-success);
-        box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.08);
+        box-shadow: 0 0 0 12px color-mix(in srgb, var(--success) 8%, transparent);
     }
 
     .verify-icon.error {
-        background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        background: linear-gradient(135deg, var(--error-bg) 0%, color-mix(in srgb, var(--error) 40%, transparent) 100%);
         color: var(--color-error);
-        box-shadow: 0 0 0 12px rgba(239, 68, 68, 0.08);
+        box-shadow: 0 0 0 12px color-mix(in srgb, var(--error) 8%, transparent);
     }
 
     .verify-icon.warning {
-        background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+        background: linear-gradient(135deg, var(--warning-bg) 0%, color-mix(in srgb, var(--warning) 40%, transparent) 100%);
         color: var(--color-warning);
-        box-shadow: 0 0 0 12px rgba(245, 158, 11, 0.08);
+        box-shadow: 0 0 0 12px color-mix(in srgb, var(--warning) 8%, transparent);
     }
 
     .verify-icon svg {
@@ -66,10 +66,10 @@
     /* Animation pulse sur l'icône succès */
     @keyframes pulse-success {
         0%, 100% {
-            box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.08);
+            box-shadow: 0 0 0 12px color-mix(in srgb, var(--success) 8%, transparent);
         }
         50% {
-            box-shadow: 0 0 0 20px rgba(16, 185, 129, 0.04);
+            box-shadow: 0 0 0 20px color-mix(in srgb, var(--success) 4%, transparent);
         }
     }
 
@@ -88,11 +88,11 @@
     }
 
     .verify-title.success {
-        color: #065F46;
+        color: var(--success);
     }
 
     .verify-title.error {
-        color: #991B1B;
+        color: var(--error);
     }
 
     .verify-description {
@@ -111,7 +111,7 @@
     /* USER INFO BOX                                              */
     /* ========================================================== */
     .user-info-box {
-        background-color: #F9FAFB;
+        background-color: var(--bg-page);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         padding: 1rem 1.25rem;
@@ -127,7 +127,7 @@
         height: 2.75rem;
         border-radius: 50%;
         background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-        color: white;
+        color: var(--on-blue);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -146,7 +146,7 @@
         font-size: 0.9375rem;
         color: var(--color-text);
         margin-bottom: 0.125rem;
-        white-space: nowrap;
+        var(--bg-card)-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -154,7 +154,7 @@
     .user-email {
         font-size: 0.8125rem;
         color: var(--color-text-muted);
-        white-space: nowrap;
+        var(--bg-card)-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -163,12 +163,12 @@
     /* INFO BOX (explication)                                     */
     /* ========================================================== */
     .info-box {
-        background-color: #e8f0fe;
-        border: 1px solid #d2e3fc;
+        background-color: var(--blue-soft);
+        border: 1px solid var(--blue-soft);
         border-radius: var(--radius-md);
         padding: 0.875rem 1rem;
         font-size: 0.8125rem;
-        color: #174ea6;
+        color: var(--blue-dark);
         text-align: left;
         display: flex;
         gap: 0.625rem;
@@ -177,9 +177,9 @@
     }
 
     .info-box.warning {
-        background-color: #FEF3C7;
-        border-color: #FCD34D;
-        color: #92400E;
+        background-color: var(--warning-bg);
+        border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+        color: var(--warning);
     }
 
     .info-box svg {
