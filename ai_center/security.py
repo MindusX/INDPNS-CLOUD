@@ -45,7 +45,10 @@ def owner_required(f):
         user = get_current_user_from_session()
         if not is_ai_owner(user):
             logger.warning("AI Center : accès refusé user_id=%s path=%s", session.get("user_id"), request.path)
-            abort(404)
+            # 403 explicite (et non 404) : l'application transforme les 404 en redirection
+            # vers /cloud/, ce qui masquerait la vraie raison du refus.
+            abort(403, description="Accès réservé aux administrateurs autorisés pour l'AI Center "
+                                   "(email présent dans ADMIN_EMAILS).")
         return f(*args, **kwargs)
     return wrapper
 
