@@ -105,6 +105,10 @@ class Config:
     INTERNAL_API_TOKEN = os.getenv("INTERNAL_API_TOKEN")
     FERNET_KEY = os.getenv("FERNET_KEY")
 
+    # INDPNS AI Center — accès = admins (ADMIN_EMAILS). Optionnel : restreindre à UN seul email
+    AI_CENTER_OWNER_EMAIL = os.getenv("AI_CENTER_OWNER_EMAIL", "")
+    AI_CENTER_ALLOW_PRIVATE_URLS = os.getenv("AI_CENTER_ALLOW_PRIVATE_URLS", "0") == "1"  # dev uniquement
+
     # -------------------------------------------------------------------------
     # 3. ⭐ ADMIN_EMAILS — Détection administrateurs (v2.1.0)
     # -------------------------------------------------------------------------
