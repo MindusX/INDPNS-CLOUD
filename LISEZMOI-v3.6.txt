@@ -1,0 +1,4 @@
+v3.6 — copier par-dessus v3.5.
+- Nouveau logo final INDPNS Cloud (nuage bleu + N + point vert) : templates/_brand.html (utilisé partout) + static/img/logo.svg, logo-full.svg, favicon.svg ; favicon mis à jour.
+- Barre publique mobile : menu ☰ décollé du bord.
+- Débordement horizontal corrigé (barre trop large de 16 px, carrousel, panneau de code).
