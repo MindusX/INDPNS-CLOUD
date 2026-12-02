@@ -1,0 +1,3 @@
+v3.5 — copier par-dessus v3.4 (mêmes chemins)
+- index.html : section « L'écosystème INDPNS » en défilement infini vers la gauche (pause au survol), nouvelle carte indpns.com (plateforme mère).
+- _public_bar.html : rond de profil en haut à droite des pages publiques quand l'utilisateur est connecté.
