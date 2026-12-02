@@ -267,7 +267,8 @@ class Config:
     RATELIMIT_HEADERS_ENABLED = True
 
     RATELIMIT_SIGNIN = os.getenv("RATELIMIT_SIGNIN", "5 per 15 minutes")
-    RATELIMIT_SIGNUP = os.getenv("RATELIMIT_SIGNUP", "3 per 1 hour")
+    SIGNUP_RATELIMIT_ENABLED = os.getenv("SIGNUP_RATELIMIT_ENABLED", "false").lower() == "true"  # inscriptions illimitées par défaut
+    RATELIMIT_SIGNUP = os.getenv("RATELIMIT_SIGNUP", "10 per 1 hour")  # utilisé seulement si activé
     RATELIMIT_FORGOT_PASSWORD = os.getenv("RATELIMIT_FORGOT_PASSWORD", "3 per 1 hour")
     RATELIMIT_OAUTH_TOKEN = os.getenv("RATELIMIT_OAUTH_TOKEN", "30 per 1 minute")
     RATELIMIT_OAUTH_AUTHORIZE = os.getenv("RATELIMIT_OAUTH_AUTHORIZE", "60 per 1 minute")

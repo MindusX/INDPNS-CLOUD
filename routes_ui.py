@@ -95,6 +95,7 @@ from handlers_audit import (
 from handlers_rate_limit import (
     check_signin_rate_limit,
     check_signup_rate_limit,
+    record_signup_success,
     check_forgot_password_rate_limit,
     check_reset_password_rate_limit,
 )
@@ -125,6 +126,8 @@ from utils_constants import (
 # Utils
 from utils_time import utcnow
 
+
+from extensions import limiter
 
 logger = logging.getLogger(__name__)
 
@@ -662,6 +665,7 @@ def signin():
 # =============================================================================
 
 @ui_bp.route("/signup", methods=["GET", "POST"])
+@limiter.exempt  # ⭐ v3.2.2 : pas de limite sur les inscriptions
 def signup():
     """Page d'inscription."""
     if not current_app.config.get("SIGNUP_ENABLED", True):
@@ -743,12 +747,13 @@ def signup():
             user_agent=user_agent,
         )
         flash(
-            f"Trop de tentatives. Réessayez dans {retry_after // 60} minute(s).",
+            f"Trop d'inscriptions depuis votre connexion. Réessayez dans {max(1, -(-retry_after // 60))} minute(s).",
             "error",
         )
         return render_template(
             "signup.html",
             providers=_get_providers_for_template(),
+            form_data={"first_name": first_name, "last_name": last_name, "email": email},
             error="rate_limited",
         ), 429
 
@@ -779,6 +784,9 @@ def signup():
             },
             error="signup_failed",
         ), 400
+
+    # ⭐ v3.2.1 : seules les inscriptions RÉUSSIES consomment le quota par IP
+    record_signup_success(ip_address)
 
     log_signup(
         user_id=user.id,

@@ -1,0 +1,8 @@
+Inscriptions sans limite (v3.2.2) — copier par-dessus le projet puis redéployer.
+
+- /signup n'a plus AUCUNE limite par IP (SIGNUP_RATELIMIT_ENABLED=false par défaut ; mettre "true" pour la réactiver).
+- /signup est exempté de la limite globale Flask-Limiter (100 requêtes/minute).
+- Flask-Limiter identifie maintenant le visiteur par son IP réelle (X-Forwarded-For) au lieu de l'IP du proxy Render :
+  avant, TOUS les visiteurs partageaient le même quota de 100/minute sur tout le site.
+- Débloquer les compteurs existants (une fois) :  DELETE FROM rate_limit_buckets WHERE bucket_key LIKE 'signup:ip:%';
+Note : ce zip contient les versions cumulatives de routes_ui.py, config.py et handlers_rate_limit.py (il remplace le zip précédent).

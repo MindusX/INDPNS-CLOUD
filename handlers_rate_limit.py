@@ -189,34 +189,67 @@ def check_signin_rate_limit(
     return True, 0
 
 
-def check_signup_rate_limit(ip_address: str) -> Tuple[bool, int]:
+def _signup_limit_enabled() -> bool:
+    """⭐ v3.2.2 : limite d'inscription DÉSACTIVÉE par défaut (SIGNUP_RATELIMIT_ENABLED=true pour la réactiver)."""
+    try:
+        from flask import current_app
+        return bool(current_app.config.get("SIGNUP_RATELIMIT_ENABLED", False))
+    except RuntimeError:
+        return False
+
+
+def check_signup_rate_limit(ip_address: str, increment: bool = False) -> Tuple[bool, int]:
     """
     Vérifie le rate limit de /signup.
 
-    Limites : 3 inscriptions / 1h / IP.
+    ⭐ v3.2.1 : par défaut on VÉRIFIE seulement (increment=False). Le compteur
+    n'est incrémenté (record_signup_success) qu'après une inscription RÉUSSIE :
+    les erreurs de saisie / email déjà utilisé ne consomment plus le quota.
 
-    Args:
-        ip_address: IP du client.
-
-    Returns:
-        Tuple (allowed, retry_after).
+    Limite par défaut : 10 inscriptions réussies / 1h / IP (RATELIMIT_SIGNUP).
     """
-    if not ip_address:
+    if not ip_address or not _signup_limit_enabled():
         return True, 0
 
-    max_requests, window = _parse_ratelimit_config("RATELIMIT_SIGNUP", 3, 3600)
+    max_requests, window = _parse_ratelimit_config("RATELIMIT_SIGNUP", 10, 3600)
 
     key = f"signup:ip:{ip_address}"
-    allowed, retry_after, _ = check_rate_limit(
+    # Vérification « à blanc » : bloqué si le quota est déjà atteint.
+    allowed, retry_after, count = check_rate_limit(
         key=key,
         max_requests=max_requests,
         window_seconds=window,
+        increment=increment,
     )
+    if not increment and allowed:
+        # check_rate_limit(increment=False) autorise tant que counter <= max ;
+        # on bloque dès que le quota est atteint (counter >= max).
+        if count >= max_requests:
+            allowed = False
+            from models_audit import RateLimitBucket
+            try:
+                b = db.session.query(RateLimitBucket).filter(RateLimitBucket.bucket_key == key).first()
+                retry_after = seconds_until(b.expires_at) if b else window
+            except Exception:
+                retry_after = window
 
     if not allowed:
         logger.warning(f"Rate limit signup dépassé : ip={ip_address}")
 
     return allowed, retry_after
+
+
+def record_signup_success(ip_address: str) -> None:
+    """Incrémente le quota d'inscriptions de l'IP (appelé après un succès)."""
+    if not ip_address or not _signup_limit_enabled():
+        return
+    max_requests, window = _parse_ratelimit_config("RATELIMIT_SIGNUP", 10, 3600)
+    check_rate_limit(
+        key=f"signup:ip:{ip_address}",
+        max_requests=max_requests,
+        window_seconds=window,
+        increment=True,
+    )
 
 
 def check_forgot_password_rate_limit(
@@ -725,6 +758,7 @@ __all__ = [
     # Spécifiques
     "check_signin_rate_limit",
     "check_signup_rate_limit",
+    "record_signup_success",
     "check_forgot_password_rate_limit",
     "check_reset_password_rate_limit",
     "check_oauth_token_rate_limit",

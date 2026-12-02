@@ -85,8 +85,21 @@ mail = Mail()
 # 4. RATE LIMITING — Flask-Limiter
 # =============================================================================
 
+def _client_ip_key() -> str:
+    """IP réelle du client (X-Forwarded-For derrière le proxy), sinon remote_addr.
+    Sans ça, tous les visiteurs partagent l'IP du proxy et le quota global."""
+    try:
+        from flask import request
+        fwd = request.headers.get("X-Forwarded-For", "")
+        if fwd:
+            return fwd.split(",")[0].strip()[:45]
+    except Exception:
+        pass
+    return get_remote_address()
+
+
 limiter = Limiter(
-    key_func=get_remote_address,
+    key_func=_client_ip_key,
     key_prefix="indpns_auth:",
     default_limits=["100 per minute"],
     headers_enabled=True,
