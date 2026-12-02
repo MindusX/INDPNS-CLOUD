@@ -2,6 +2,7 @@
    Bureau : logo + liens + thème + boutons. Mobile : uniquement menu ☰ + logo + « INDPNS Cloud ».
    Nécessite theme.css (variables) chargé dans la page. #}
 {% from "_brand.html" import logo %}
+{%- set _pu = user if (user is defined and user) else (current_user if (current_user is defined and current_user) else none) -%}
 <style>
 .pb{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--border);font-family:var(--font,'Google Sans',Roboto,Arial,sans-serif)}
 .pb *{box-sizing:border-box}
@@ -23,11 +24,18 @@ body > .pb + *{margin-top:auto;margin-bottom:auto}
 .pb-menu:hover{background:var(--surface-hover)}
 .pb-menu svg{width:24px;height:24px}
 .pb-panel{display:none}
+.pb-user{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;text-decoration:none;margin-left:4px;flex-shrink:0}
+.pb-user:hover{background:var(--surface-hover)}
+.pb-av{position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;background:var(--blue);color:var(--on-blue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.pb-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pb-spacer{display:none}
 @media(max-width:720px){
   .pb-in{padding:0 12px;gap:4px}
   .pb-menu{display:flex}
   .pb-brand{margin-right:0;font-size:18px}
   .pb-links,.pb-act{display:none}
+  .pb-spacer{display:block;flex:1}
+  .pb-user{margin-left:0}
   .pb-panel.open{display:block;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 8px 16px rgba(0,0,0,.15);padding:8px 16px 16px}
   .pb-panel a.pb-l{display:block;padding:12px 8px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-radius:6px}
   .pb-panel a.pb-l:hover{background:var(--surface-hover)}
@@ -49,12 +57,16 @@ body > .pb + *{margin-top:auto;margin-bottom:auto}
         <svg class="i-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg class="i-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg>
       </button>
-      {% if (user is defined and user) or (_u is defined and _u) %}
+      {% if _pu %}
         <a class="pb-btn" href="/profile">Mon compte</a><a class="pb-btn primary" href="/cloud/">Console</a>
       {% else %}
         <a class="pb-btn" href="/signin">Se connecter</a><a class="pb-btn primary" href="/signup">Commencer</a>
       {% endif %}
     </div>
+    <span class="pb-spacer"></span>
+    {% if _pu %}
+    <a class="pb-user" href="/profile" aria-label="Mon profil" title="{{ _pu.display_name or _pu.primary_email }}"><span class="pb-av">{{ ((_pu.display_name or _pu.primary_email or '?')[0]) | upper }}{% if _pu.avatar_url %}<img src="{{ _pu.avatar_url }}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span></a>
+    {% endif %}
   </div>
   <div class="pb-panel" id="pb-panel">
     <a class="pb-l" href="/#produits">Produits</a><a class="pb-l" href="/#securite">Sécurité</a><a class="pb-l" href="/#ecosysteme">Écosystème</a><a class="pb-l" href="/docs">Documentation</a><a class="pb-l" href="/support">Support</a>
@@ -64,7 +76,7 @@ body > .pb + *{margin-top:auto;margin-bottom:auto}
       <button type="button" data-theme-set="system" aria-pressed="false">Auto</button>
     </div>
     <div class="pb-row">
-      {% if (user is defined and user) or (_u is defined and _u) %}
+      {% if _pu %}
         <a class="pb-btn" href="/profile">Mon compte</a><a class="pb-btn primary" href="/cloud/">Console</a>
       {% else %}
         <a class="pb-btn" href="/signin">Se connecter</a><a class="pb-btn primary" href="/signup">Commencer</a>

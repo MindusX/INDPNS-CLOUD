@@ -65,6 +65,13 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:56px 0 32
 @media(max-width:960px){.hero .wrap,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.hero{padding:56px 0 48px}}
 @media(max-width:720px){.menu{display:flex}.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;padding:8px 16px}.links.open{display:flex}.nav .hide-s{display:none}.nav{position:relative}.grid{grid-template-columns:1fr}section{padding:56px 0}.lead{font-size:18px}.btn.lg{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.eco-marquee{overflow:hidden;margin:0 -24px;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.eco-track{display:flex;gap:24px;width:max-content;animation:eco-scroll 40s linear infinite}
+.eco-marquee:hover .eco-track,.eco-marquee:focus-within .eco-track{animation-play-state:paused}
+.eco-card{width:320px;flex:0 0 320px}
+@keyframes eco-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 12px))}}
+@media(max-width:720px){.eco-card{width:270px;flex-basis:270px}.eco-track{animation-duration:32s}}
+@media(prefers-reduced-motion:reduce){.eco-track{animation:none}.eco-marquee{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -122,10 +129,17 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:56px 0 32
 <section id="ecosysteme"><div class="wrap">
   <h2>L'écosystème INDPNS</h2>
   <p class="sub">Un seul compte pour accéder à toutes les plateformes de l'entreprise.</p>
-  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
-    <a class="card" href="https://forge.indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico y">{{ icon('zap') }}</div><h3>Forge</h3><p>Plateforme d'IA et de création pour développeurs : chat, plugins et déploiement assisté.</p><span class="more">Visiter forge.indpns.com {{ icon('external-link') }}</span></a>
-    <a class="card" href="https://market.indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico g">{{ icon('box') }}</div><h3>Market</h3><p>Marketplace pour publier, découvrir et vendre des services et des outils numériques.</p><span class="more">Visiter market.indpns.com {{ icon('external-link') }}</span></a>
-  </div>
+  <div class="eco-marquee" aria-label="Plateformes INDPNS"><div class="eco-track">
+    <a class="card eco-card" href="https://indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico b">{{ icon('globe') }}</div><h3>INDPNS</h3><p>Plateforme mère : le site officiel d'INDPNS et point d'entrée de tout l'écosystème.</p><span class="more">Visiter indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="https://forge.indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico y">{{ icon('zap') }}</div><h3>Forge</h3><p>Plateforme d'IA et de création pour développeurs : chat, plugins et déploiement assisté.</p><span class="more">Visiter forge.indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="https://market.indpns.com" rel="noopener"><span class="tag live">En ligne</span><div class="ico g">{{ icon('box') }}</div><h3>Market</h3><p>Marketplace pour publier, découvrir et vendre des services et des outils numériques.</p><span class="more">Visiter market.indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="/cloud/"><span class="tag live">Vous êtes ici</span><div class="ico r">{{ icon('cloud') }}</div><h3>Cloud</h3><p>Console Cloud : projets, ressources, identité OAuth 2.0 / OIDC et API.</p><span class="more">Visiter cloud.indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="https://indpns.com" rel="noopener" aria-hidden="true" tabindex="-1"><span class="tag live">En ligne</span><div class="ico b">{{ icon('globe') }}</div><h3>INDPNS</h3><p>Plateforme mère : le site officiel d'INDPNS et point d'entrée de tout l'écosystème.</p><span class="more">Visiter indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="https://forge.indpns.com" rel="noopener" aria-hidden="true" tabindex="-1"><span class="tag live">En ligne</span><div class="ico y">{{ icon('zap') }}</div><h3>Forge</h3><p>Plateforme d'IA et de création pour développeurs : chat, plugins et déploiement assisté.</p><span class="more">Visiter forge.indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="https://market.indpns.com" rel="noopener" aria-hidden="true" tabindex="-1"><span class="tag live">En ligne</span><div class="ico g">{{ icon('box') }}</div><h3>Market</h3><p>Marketplace pour publier, découvrir et vendre des services et des outils numériques.</p><span class="more">Visiter market.indpns.com {{ icon('external-link') }}</span></a>
+    <a class="card eco-card" href="/cloud/" aria-hidden="true" tabindex="-1"><span class="tag live">Vous êtes ici</span><div class="ico r">{{ icon('cloud') }}</div><h3>Cloud</h3><p>Console Cloud : projets, ressources, identité OAuth 2.0 / OIDC et API.</p><span class="more">Visiter cloud.indpns.com {{ icon('external-link') }}</span></a>
+  </div></div>
+
 </div></section>
 
 <div class="band"><div class="wrap">
