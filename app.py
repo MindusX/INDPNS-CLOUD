@@ -354,10 +354,16 @@ def register_context_processors(app: Flask) -> None:
         is_admin_global = False
         is_super_admin_global = False
         current_user = None
+        is_ai_owner_global = False
         try:
             from handlers_auth import get_current_user_from_session
             current_user = get_current_user_from_session()
             if current_user:
+                try:
+                    from ai_center.security import is_ai_owner
+                    is_ai_owner_global = is_ai_owner(current_user)
+                except Exception as e:
+                    logger.debug(f"Erreur is_ai_owner : {e}")
                 try:
                     is_admin_global = bool(current_user.is_admin())
                     is_super_admin_global = (
@@ -381,6 +387,8 @@ def register_context_processors(app: Flask) -> None:
             "is_admin": is_admin_global,
             "is_super_admin": is_super_admin_global,
             "current_user": current_user,
+            # AI Center : True uniquement pour le compte propriétaire
+            "is_ai_owner": is_ai_owner_global,
         }
 
     logger.debug("Context processors Jinja2 enregistrés.")

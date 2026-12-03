@@ -79,6 +79,9 @@ from routes_ui import ui_bp
 # INDPNS Cloud control plane (authenticated console + project API)
 from cloud.routes import cloud_bp
 
+# INDPNS AI Center (admin propriétaire + passerelle API)
+from ai_center.routes import ai_center_bp, ai_gateway_bp
+
 
 # =============================================================================
 # 2. LISTE ORDONNÉE DES BLUEPRINTS
@@ -116,6 +119,10 @@ BLUEPRINTS_IN_ORDER = [
 
     # 8. INDPNS Cloud console (isolated /cloud namespace)
     ("cloud", cloud_bp),
+
+    # 9. INDPNS AI Center (/ai-center = propriétaire ; /ai-gateway/v1 = plateformes)
+    ("ai_center", ai_center_bp),
+    ("ai_gateway", ai_gateway_bp),
 ]
 
 

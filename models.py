@@ -169,3 +169,9 @@ MODELS_BY_CATEGORY = {
 # INDPNS Cloud control-plane models
 from models_cloud import CloudProject, CloudResource
 from models_media import UserMedia
+
+# INDPNS AI Center (passerelle IA centralisée)
+from models_ai import (
+    AIProvider, AICredential, AIModel, AIPlatform,
+    AIRequestLog, AIAdminLog, AISetting,
+)

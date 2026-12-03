@@ -1,0 +1,65 @@
+INDPNS AI CENTER — AJOUT À INDPNS CLOUD
+=======================================
+
+INSTALLATION
+1. Décompressez ce zip À LA RACINE du projet INDPNS-CLOUD (les chemins sont déjà les bons).
+   Acceptez le remplacement des 7 fichiers modifiés (liste plus bas).
+2. Variables d'environnement (Render) :
+   - FERNET_KEY  : déjà requise par le projet. Elle chiffre les clés API des fournisseurs.
+                   ⚠ Ne la changez jamais : les clés déjà enregistrées deviendraient illisibles.
+   - ADMIN_EMAILS : déjà en place (c'est elle qui donne l'accès).
+   - AI_CENTER_OWNER_EMAIL : optionnel (voir ACCÈS).
+3. Redéployez. Les 7 tables ai_* sont créées automatiquement au démarrage.
+   Aucune nouvelle dépendance Python.
+
+ACCÈS
+- Aucun email n'est écrit dans le code : l'accès suit la variable Render ADMIN_EMAILS
+  (les mêmes comptes que « Administration »). Pour changer qui y accède, modifiez ADMIN_EMAILS.
+- Optionnel : définir AI_CENTER_OWNER_EMAIL=parisienthis@gmail.com pour restreindre l'AI Center
+  à ce seul compte, même s'il y a d'autres admins.
+- Lien « AI CENTER » dans la barre latérale + bouton dans la barre du haut, visibles seulement
+  pour les comptes autorisés. Les autres sont redirigés comme si la page n'existait pas.
+
+PAGES
+/ai-center/              Vue générale (compteurs, quotas, indisponibilités, état)
+/ai-center/providers     Fournisseurs (URL, auth, priorité, limites, gratuit/payant)
+/ai-center/models        Modèles (alias, capacités, contexte, gratuit, priorité)
+/ai-center/credentials   Clés API chiffrées (ajouter, tester, activer, renouveler, supprimer)
+/ai-center/platforms     Plateformes (Mindus Forge, Market, Cloud, Pay…) : clés, permissions, limites
+/ai-center/analytics     Requêtes, tokens in/out, par fournisseur/modèle/plateforme, erreurs, historique
+/ai-center/security      Mode FREE PROVIDERS ONLY + journal des actions admin
+
+PASSERELLE POUR LES PLATEFORMES (compatible OpenAI)
+POST https://VOTRE-DOMAINE/ai-gateway/v1/chat/completions
+     Authorization: Bearer aic_XXXX   (clé générée dans « Plateformes », affichée une seule fois)
+     {"model":"<alias>","messages":[...]}
+GET  /ai-gateway/v1/models     GET /ai-gateway/v1/health
+
+FONCTIONNEMENT DU ROUTEUR
+- Le « model » demandé est un ALIAS. Plusieurs modèles de fournisseurs différents peuvent
+  partager le même alias : c'est ce qui permet le repli automatique.
+- Ordre : priorité du fournisseur, puis du modèle. Rotation entre les clés d'un fournisseur.
+- Repli si : fournisseur injoignable, erreur 5xx, quota épuisé (429 → clé mise en pause),
+  clé refusée (401/403 → clé marquée « auth_error »). Maximum 3 tentatives par requête.
+- Capacités vérifiées (tools, vision) selon ce que vous avez déclaré pour le modèle.
+- FREE PROVIDERS ONLY (activé par défaut) : seuls fournisseurs ET modèles marqués « gratuit »
+  sont utilisés ; sinon la requête est refusée (HTTP 503).
+- Tokens : valeurs du fournisseur = « mesurées » ; sinon estimation (~4 car./token) signalée
+  comme telle dans Analytics.
+
+LIMITES ACTUELLES (honnêteté)
+- Streaming (stream=true) non pris en charge : refusé avec une erreur claire.
+- Un seul adaptateur : API compatible OpenAI (ADAPTERS dans ai_center/router.py pour en ajouter).
+- Pas de synchronisation automatique des modèles : ils se déclarent à la main.
+- Les limites de débit par plateforme/fournisseur sont calculées depuis la base (suffisant
+  pour une instance ; à revoir en multi-instances à fort trafic).
+- Aucun token gratuit n'est « garanti » : suivez les quotas réels de chaque fournisseur.
+- Non testé sur votre base PostgreSQL réelle : faites un test de bout en bout après déploiement
+  (ajouter fournisseur → clé → « Tester » → modèle → plateforme → appel curl).
+
+FICHIERS
+NOUVEAUX : models_ai.py · ai_center/{__init__,security,router,routes}.py ·
+           templates/ai_center/*.html (9) · static/css/ai-center.css
+MODIFIÉS : routes.py (enregistrement) · app.py (variable is_ai_owner) · config.py (2 variables) ·
+           models.py (import des modèles) · templates/app_base.html (lien latéral) ·
+           templates/_topbar.html (bouton) · templates/_icons.html (icône « sparkles »)
