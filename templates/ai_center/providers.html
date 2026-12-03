@@ -1,0 +1,77 @@
+{% extends "ai_center/_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "ai_center/_macros.html" import csrf, status_pill %}
+{% from "admin/_macros.html" import empty_state %}
+{% block title %}Fournisseurs · AI Center{% endblock %}
+
+{% macro provider_fields(p=none) %}
+    <div class="adm-row">
+        <div class="adm-field"><label>Nom *</label><input class="adm-input" name="name" required maxlength="80" value="{{ p.name if p else '' }}" {% if not p %}id="pv-name"{% endif %}></div>
+        {% if not p %}<div class="adm-field"><label>Identifiant technique</label><input class="adm-input" name="slug" maxlength="60" placeholder="groq" id="pv-slug"></div>
+        {% else %}<div class="adm-field"><label>Identifiant technique</label><input class="adm-input" value="{{ p.slug }}" disabled></div>{% endif %}
+    </div>
+    <div class="adm-field"><label>URL de l’API (HTTPS) *</label><input class="adm-input" name="base_url" type="url" required value="{{ p.base_url if p else '' }}" placeholder="https://api.exemple.com/v1" {% if not p %}id="pv-url"{% endif %}>
+        <div class="hint">Format compatible OpenAI (<code>/chat/completions</code>). Les adresses internes sont refusées.</div></div>
+    <div class="adm-row">
+        <div class="adm-field"><label>Authentification</label>
+            <select class="adm-select" style="width:100%" name="auth_type">{% for v, l in [('bearer','Bearer token'),('header','En-tête personnalisé'),('none','Aucune')] %}<option value="{{ v }}" {% if p and p.auth_type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <div class="adm-field"><label>Nom de l’en-tête (si personnalisé)</label><input class="adm-input" name="auth_header" value="{{ (p.auth_header if p else '') or '' }}" placeholder="x-api-key"></div>
+    </div>
+    <div class="adm-row">
+        <div class="adm-field"><label>Priorité de routage</label><input class="adm-input" type="number" name="priority" min="0" value="{{ p.priority if p else 100 }}"><div class="hint">Plus petit = utilisé en premier.</div></div>
+        <div class="adm-field"><label>Limite requêtes / minute</label><input class="adm-input" type="number" name="rpm_limit" min="1" value="{{ (p.rpm_limit if p else '') or '' }}" placeholder="illimité"></div>
+    </div>
+    <div class="adm-row">
+        <div class="adm-field"><label>Limite tokens / jour (si connue)</label><input class="adm-input" type="number" name="daily_token_limit" min="1" value="{{ (p.daily_token_limit if p else '') or '' }}"></div>
+        <div class="adm-field"><label>Notes (conditions, expiration…)</label><input class="adm-input" name="notes" maxlength="500" value="{{ (p.notes if p else '') or '' }}"></div>
+    </div>
+    <label class="adm-check"><input type="checkbox" name="is_free" value="1" {% if not p or p.is_free %}checked{% endif %}> Offre gratuite (nécessaire pour le mode FREE PROVIDERS ONLY)</label>
+{% endmacro %}
+
+{% block aic_body %}
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('server') }} Fournisseurs enregistrés</div></div>
+    {% if items %}
+    <div class="adm-table-wrap"><table class="adm-table">
+        <thead><tr><th>Fournisseur</th><th>API</th><th>Priorité</th><th>Limites</th><th>Statut</th><th>Dernière vérif.</th><th></th></tr></thead>
+        <tbody>
+        {% for p in items %}
+        <tr>
+            <td><b>{{ p.name }}</b><div class="aic-note mono">{{ p.slug }}</div>{% if p.is_free %}<span class="aic-pill free">Gratuit</span>{% else %}<span class="aic-pill warn">Payant</span>{% endif %}</td>
+            <td class="mono" style="word-break:break-all">{{ p.base_url }}<div class="aic-note">{{ p.auth_type }}</div></td>
+            <td>{{ p.priority }}</td>
+            <td>{{ p.rpm_limit or '—' }} /min<br>{{ p.daily_token_limit or '—' }} tok/j</td>
+            <td>{% if p.enabled %}<span class="aic-pill ok">Actif</span>{% else %}<span class="aic-pill">Désactivé</span>{% endif %}{% if p.last_status %}<div class="aic-note">{{ p.last_status }}</div>{% endif %}</td>
+            <td>{{ p.last_checked_at | datetime_format if p.last_checked_at else '—' }}</td>
+            <td>
+                <div class="aic-row-actions">
+                    <form method="post" action="/ai-center/providers/{{ p.id }}/toggle">{{ csrf(ai_csrf) }}<button class="btn btn-secondary btn-sm">{{ 'Désactiver' if p.enabled else 'Activer' }}</button></form>
+                    <form method="post" action="/ai-center/providers/{{ p.id }}/delete" data-confirm="Supprimer {{ p.name }} avec ses clés et ses modèles ?">{{ csrf(ai_csrf) }}<button class="btn btn-danger btn-sm">{{ icon('trash') }}</button></form>
+                </div>
+                <details class="aic-edit"><summary>Modifier</summary>
+                    <form method="post" action="/ai-center/providers/{{ p.id }}/update" class="adm-form">{{ csrf(ai_csrf) }}{{ provider_fields(p) }}<button class="btn btn-primary btn-sm">Enregistrer</button></form>
+                </details>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="adm-card-body">{{ empty_state('Aucun fournisseur', 'Ajoutez-en un avec le formulaire ci-dessous.', 'server') }}</div>{% endif %}
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('plus') }} Ajouter un fournisseur</div>
+        <select class="adm-select" id="pv-preset"><option value="">Préremplir…</option>{% for n, s, u in presets %}<option value="{{ s }}|{{ u }}|{{ n }}">{{ n }}</option>{% endfor %}</select></div>
+    <form method="post" action="/ai-center/providers" class="adm-card-body adm-form">{{ csrf(ai_csrf) }}{{ provider_fields() }}
+        <div class="adm-actions"><button class="btn btn-primary">{{ icon('check') }} Ajouter</button></div>
+        <div class="aic-note">Les préréglages ne fournissent que l’URL : vérifiez vous-même les conditions et quotas gratuits du fournisseur.</div>
+    </form>
+</section>
+{% endblock %}
+{% block admin_scripts %}
+<script>
+document.getElementById('pv-preset').addEventListener('change', function () {
+    if (!this.value) return; var p = this.value.split('|');
+    document.getElementById('pv-slug').value = p[0]; document.getElementById('pv-url').value = p[1]; document.getElementById('pv-name').value = p[2];
+});
+</script>
+{% endblock %}

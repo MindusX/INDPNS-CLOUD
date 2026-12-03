@@ -1,0 +1,69 @@
+{% extends "ai_center/_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "ai_center/_macros.html" import csrf %}
+{% from "admin/_macros.html" import empty_state %}
+{% block title %}Modèles · AI Center{% endblock %}
+
+{% macro model_fields(m=none) %}
+    <div class="adm-row">
+        <div class="adm-field"><label>Identifiant chez le fournisseur *</label><input class="adm-input" name="model_id" required maxlength="160" value="{{ m.model_id if m else '' }}" placeholder="llama-3.3-70b-versatile"></div>
+        <div class="adm-field"><label>Alias demandé par les plateformes</label><input class="adm-input" name="alias" maxlength="160" value="{{ m.alias if m else '' }}" placeholder="idem par défaut">
+            <div class="hint">Des modèles équivalents de fournisseurs différents partagent le même alias : c’est ce qui permet le repli automatique.</div></div>
+    </div>
+    <div class="adm-row">
+        <div class="adm-field"><label>Nom affiché</label><input class="adm-input" name="display_name" maxlength="120" value="{{ (m.display_name if m else '') or '' }}"></div>
+        <div class="adm-field"><label>Priorité d’utilisation</label><input class="adm-input" type="number" min="0" name="priority" value="{{ m.priority if m else 100 }}"></div>
+    </div>
+    <div class="adm-row">
+        <div class="adm-field"><label>Fenêtre de contexte (tokens)</label><input class="adm-input" type="number" min="1" name="context_window" value="{{ (m.context_window if m else '') or '' }}"></div>
+        <div class="adm-field"><label>Tokens de sortie max</label><input class="adm-input" type="number" min="1" name="max_output_tokens" value="{{ (m.max_output_tokens if m else '') or '' }}"></div>
+    </div>
+    <div class="aic-checks">
+        {% for c in capabilities %}<label class="adm-check"><input type="checkbox" name="capabilities" value="{{ c }}" {% if (m and c in (m.capabilities or [])) or (not m and c == 'chat') %}checked{% endif %}> {{ c }}</label>{% endfor %}
+        <label class="adm-check"><input type="checkbox" name="is_free" value="1" {% if not m or m.is_free %}checked{% endif %}> Gratuit</label>
+    </div>
+    <div class="aic-note">Ne cochez que les capacités réellement déclarées par le fournisseur.</div>
+{% endmacro %}
+
+{% block aic_body %}
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('cpu') }} Modèles</div></div>
+    {% if items %}
+    <div class="adm-table-wrap"><table class="adm-table">
+        <thead><tr><th>Alias / modèle</th><th>Fournisseur</th><th>Capacités</th><th>Contexte</th><th>Tarif</th><th>Prio.</th><th>État</th><th></th></tr></thead>
+        <tbody>
+        {% for m, p in items %}
+        <tr>
+            <td><b>{{ m.display_name or m.alias }}</b><div class="aic-note mono">alias : {{ m.alias }}<br>{{ m.model_id }}</div></td>
+            <td>{{ p.name }}</td>
+            <td>{% for c in (m.capabilities or []) %}<span class="aic-pill">{{ c }}</span> {% endfor %}</td>
+            <td>{{ m.context_window or '—' }}<div class="aic-note">sortie max {{ m.max_output_tokens or '—' }}</div></td>
+            <td>{% if m.is_free %}<span class="aic-pill free">Gratuit</span>{% else %}<span class="aic-pill warn">Payant</span>{% endif %}</td>
+            <td>{{ m.priority }}</td>
+            <td>{% if m.enabled and p.enabled %}<span class="aic-pill ok">Disponible</span>{% else %}<span class="aic-pill">Indisponible</span>{% endif %}</td>
+            <td>
+                <div class="aic-row-actions">
+                    <form method="post" action="/ai-center/models/{{ m.id }}/toggle">{{ csrf(ai_csrf) }}<button class="btn btn-secondary btn-sm">{{ 'Désactiver' if m.enabled else 'Activer' }}</button></form>
+                    <form method="post" action="/ai-center/models/{{ m.id }}/delete" data-confirm="Supprimer ce modèle ?">{{ csrf(ai_csrf) }}<button class="btn btn-danger btn-sm">{{ icon('trash') }}</button></form>
+                </div>
+                <details class="aic-edit"><summary>Modifier</summary>
+                    <form method="post" action="/ai-center/models/{{ m.id }}/update" class="adm-form">{{ csrf(ai_csrf) }}{{ model_fields(m) }}<button class="btn btn-primary btn-sm">Enregistrer</button></form>
+                </details>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="adm-card-body">{{ empty_state('Aucun modèle', 'Ajoutez un modèle à un fournisseur.', 'cpu') }}</div>{% endif %}
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('plus') }} Ajouter un modèle</div></div>
+    {% if providers %}
+    <form method="post" action="/ai-center/models" class="adm-card-body adm-form">{{ csrf(ai_csrf) }}
+        <div class="adm-field"><label>Fournisseur *</label><select class="adm-select" style="width:100%" name="provider_id" required>{% for p in providers %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div>
+        {{ model_fields() }}
+        <div class="adm-actions"><button class="btn btn-primary">{{ icon('check') }} Ajouter</button></div>
+    </form>
+    {% else %}<div class="adm-card-body">{{ empty_state('Ajoutez d’abord un fournisseur', '', 'server') }}</div>{% endif %}
+</section>
+{% endblock %}

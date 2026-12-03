@@ -1,0 +1,2 @@
+{% macro csrf(token) %}<input type="hidden" name="csrf_token" value="{{ token }}">{% endmacro %}
+{% macro status_pill(s) %}{% if s == 'ok' or s == 'success' %}<span class="aic-pill ok">{{ s }}</span>{% elif s in ('auth_error','error','unauthorized','blocked') %}<span class="aic-pill bad">{{ s }}</span>{% else %}<span class="aic-pill">{{ s }}</span>{% endif %}{% endmacro %}

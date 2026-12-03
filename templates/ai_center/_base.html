@@ -1,0 +1,34 @@
+{# AI Center — base commune : onglets + thème bleu nuit. Réservé au propriétaire. #}
+{% extends "admin/_admin_base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ai-center.css') }}?v={{ config.get('ASSET_VERSION', '5') }}">
+{% endblock %}
+
+{% block admin_content %}
+<div class="aic">
+    <div class="adm-head">
+        <div class="account-main-header">
+            <h1 class="account-main-title">AI CENTER</h1>
+            <p class="account-main-subtitle">One Infrastructure. Multiple AI Providers. One Connected Ecosystem.</p>
+        </div>
+        <div class="adm-head-actions">
+            {% if ai_free_only %}<span class="aic-pill free">FREE PROVIDERS ONLY</span>{% else %}<span class="aic-pill warn">Fournisseurs payants autorisés</span>{% endif %}
+        </div>
+    </div>
+
+    <nav class="aic-tabs" aria-label="Sections AI Center">
+        {% set tabs = [('overview','/ai-center/','Vue générale','dashboard'),('providers','/ai-center/providers','Fournisseurs','server'),
+                       ('models','/ai-center/models','Modèles','cpu'),('credentials','/ai-center/credentials','Clés API','key'),
+                       ('platforms','/ai-center/platforms','Plateformes','link'),('analytics','/ai-center/analytics','Analytics','bar-chart'),
+                       ('security','/ai-center/security','Sécurité','shield')] %}
+        {% for key, href, label, ico in tabs %}
+            <a class="aic-tab{% if tab == key %} active{% endif %}" href="{{ href }}">{{ icon(ico) }}{{ label }}</a>
+        {% endfor %}
+    </nav>
+
+    {% block aic_body %}{% endblock %}
+</div>
+{% endblock %}

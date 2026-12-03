@@ -1,0 +1,43 @@
+{% extends "ai_center/_base.html" %}
+{% from "admin/_macros.html" import stat, empty_state %}
+{% from "_icons.html" import icon %}
+{% block title %}AI Center · INDPNS Cloud{% endblock %}
+{% block aic_body %}
+<div class="adm-stats">
+    {{ stat('Fournisseurs', n_providers, n_active ~ ' actifs', ico='server') }}
+    {{ stat('Modèles actifs', n_models, ico='cpu') }}
+    {{ stat('Requêtes', total_req, today_req ~ ' aujourd’hui', ico='activity') }}
+    {{ stat('Tokens', '{:,}'.format(tokens_total).replace(',', ' '), 'mesurés ou estimés (voir Analytics)', ico='zap') }}
+    {{ stat('Plateformes', n_platforms, ico='link') }}
+    {{ stat('État du système', health[0], tone=health[1], ico='shield-check') }}
+</div>
+
+<div class="adm-grid-2">
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('alert-triangle') }} Fournisseurs indisponibles</div></div>
+        <div class="adm-card-body">
+            {% if unavailable %}
+                {% for p, why in unavailable %}<p><b>{{ p.name }}</b> — <span class="aic-pill bad">{{ why }}</span></p>{% endfor %}
+            {% else %}{{ empty_state('Aucun problème détecté', 'Tous les fournisseurs actifs sont utilisables.', 'check-circle') }}{% endif %}
+        </div>
+    </section>
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('database') }} Quotas du jour</div></div>
+        <div class="adm-card-body">
+            {% if quotas %}
+                {% for p, used in quotas %}{% set pct = [used / p.daily_token_limit * 100, 100] | min %}
+                <p style="margin:0 0 14px"><b>{{ p.name }}</b> <span class="aic-note">{{ used }} / {{ p.daily_token_limit }} tokens</span>
+                <span class="aic-meter {% if pct >= 90 %}bad{% endif %}"><i style="width:{{ pct | round(1) }}%"></i></span></p>
+                {% endfor %}
+            {% else %}{{ empty_state('Quota non communiqué', 'Renseignez la limite journalière d’un fournisseur pour la suivre ici.', 'database') }}{% endif %}
+        </div>
+    </section>
+</div>
+
+{% if not n_providers %}
+<section class="adm-card"><div class="adm-card-body">
+    <b>Pour démarrer :</b> 1) ajoutez un fournisseur → 2) enregistrez sa clé API → 3) déclarez un modèle → 4) créez une plateforme (Mindus Forge…) et copiez sa clé.
+    <div class="adm-actions" style="margin-top:14px"><a class="btn btn-primary" href="/ai-center/providers">{{ icon('plus') }} Ajouter un fournisseur</a></div>
+</div></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "ai_center/_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "admin/_macros.html" import stat, empty_state %}
+{% block title %}Analytics · AI Center{% endblock %}
+
+{% macro table(title, rows, ico) %}
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon(ico) }} {{ title }}</div></div>
+    {% if rows %}<div class="adm-table-wrap"><table class="adm-table">
+        <thead><tr><th>Nom</th><th class="num">Requêtes</th><th class="num">Tokens in</th><th class="num">Tokens out</th></tr></thead>
+        <tbody>{% for n, r, i, o in rows %}<tr><td>{{ n }}</td><td class="num">{{ r }}</td><td class="num">{{ i }}</td><td class="num">{{ o }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="adm-card-body">{{ empty_state('Pas de données', '', 'bar-chart') }}</div>{% endif %}
+</section>
+{% endmacro %}
+
+{% block aic_body %}
+<div class="aic-tabs">
+    {% for d, l in [(1,'24 h'),(7,'7 jours'),(30,'30 jours'),(90,'90 jours')] %}<a class="aic-tab {% if days == d %}active{% endif %}" href="?days={{ d }}">{{ l }}</a>{% endfor %}
+</div>
+<div class="adm-stats">
+    {{ stat('Requêtes', totals.requests, ico='activity') }}
+    {{ stat('Tokens d’entrée', totals['in'], ico='arrow-right') }}
+    {{ stat('Tokens de sortie', totals.out, ico='arrow-left') }}
+    {{ stat('Total tokens', totals['in'] + totals.out, ico='zap') }}
+    {{ stat('Taux de réussite', (success_rate ~ ' %') if success_rate is not none else '—', tone=('ok' if success_rate and success_rate >= 90 else ('warn' if success_rate and success_rate >= 70 else '')), ico='check-circle') }}
+</div>
+{% if totals.estimated %}<div class="adm-note" style="margin-bottom:18px">{{ icon('alert-triangle') }} {{ totals.estimated }} requête(s) sans comptage du fournisseur : leurs tokens sont <b>estimés</b> (≈ 4 caractères / token), pas mesurés.</div>{% endif %}
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('bar-chart') }} Historique journalier (requêtes)</div></div>
+    <div class="adm-card-body">
+        {% if daily %}<div class="aic-daily">{% for d in daily %}<div title="{{ d.date }} : {{ d.requests }} requêtes, {{ d.tokens }} tokens"><i style="height:{{ (d.requests / max_daily * 100) | round(1) }}%"></i>{{ d.date[8:10] }}/{{ d.date[5:7] }}</div>{% endfor %}</div>
+        {% else %}{{ empty_state('Pas de données', 'Aucune requête sur la période.', 'activity') }}{% endif %}
+    </div>
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('clock') }} Journalier · hebdomadaire · mensuel</div></div>
+    <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Période</th><th class="num">Requêtes</th><th class="num">Tokens in</th><th class="num">Tokens out</th></tr></thead>
+    <tbody>{% for k, v in periods.items() %}<tr><td>{{ k }}</td><td class="num">{{ v.requests }}</td><td class="num">{{ v['in'] }}</td><td class="num">{{ v.out }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+
+<div class="adm-grid-2">
+    {{ table('Par fournisseur', by_provider, 'server') }}
+    {{ table('Par modèle', by_model, 'cpu') }}
+</div>
+<div class="adm-grid-2">
+    {{ table('Par plateforme', by_platform, 'link') }}
+    <section class="adm-card">
+        <div class="adm-card-head"><div class="adm-card-title">{{ icon('alert') }} Erreurs et indisponibilités</div></div>
+        {% if errors %}<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Type</th><th class="num">Nombre</th></tr></thead>
+        <tbody>{% for s, n in errors %}<tr><td>{{ s }}</td><td class="num">{{ n }}</td></tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="adm-card-body">{{ empty_state('Aucune erreur', '', 'check-circle') }}</div>{% endif %}
+    </section>
+</div>
+{% endblock %}

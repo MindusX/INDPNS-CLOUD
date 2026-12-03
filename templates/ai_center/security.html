@@ -1,0 +1,27 @@
+{% extends "ai_center/_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "ai_center/_macros.html" import csrf %}
+{% from "admin/_macros.html" import stat, empty_state %}
+{% block title %}Sécurité · AI Center{% endblock %}
+{% block aic_body %}
+<div class="adm-stats">
+    {{ stat('Accès réservé à', owner, 'admin + email vérifié', ico='lock') }}
+    {{ stat('Accès refusés (24 h)', blocked, 'clés de plateforme invalides', 'warn' if blocked else 'ok', 'shield') }}
+</div>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('zap') }} Mode économique</div></div>
+    <form method="post" action="/ai-center/security/free-only" class="adm-card-body adm-form">{{ csrf(ai_csrf) }}
+        <label class="adm-check"><input type="checkbox" name="free_only" value="1" {% if ai_free_only %}checked{% endif %}> <b>FREE PROVIDERS ONLY</b> — bloquer les fournisseurs et modèles non gratuits</label>
+        <div class="aic-note">Si aucune ressource gratuite n’est disponible, la requête est refusée proprement (HTTP 503). Aucun dépassement ne déclenche de facturation via ce module.</div>
+        <div class="adm-actions"><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('file-text') }} Journal des actions administratives</div></div>
+    {% if logs %}<div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Date</th><th>Action</th><th>Détail</th><th>IP</th></tr></thead>
+    <tbody>{% for l in logs %}<tr><td class="mono">{{ l.created_at | datetime_format }}</td><td><span class="chip">{{ l.action }}</span></td><td>{{ l.detail }}</td><td class="mono">{{ l.ip }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="adm-card-body">{{ empty_state('Aucune action', '', 'file-text') }}</div>{% endif %}
+</section>
+{% endblock %}

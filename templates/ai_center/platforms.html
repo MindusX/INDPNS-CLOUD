@@ -1,0 +1,65 @@
+{% extends "ai_center/_base.html" %}
+{% from "_icons.html" import icon %}
+{% from "ai_center/_macros.html" import csrf %}
+{% from "admin/_macros.html" import empty_state %}
+{% block title %}Plateformes · AI Center{% endblock %}
+
+{% macro limits(p=none) %}
+    <div class="adm-field"><label>Modèles autorisés (alias, séparés par des virgules)</label><input class="adm-input" name="allowed_models" value="{{ ((p.allowed_models if p else ['*']) | join(', ')) }}"><div class="hint"><code>*</code> = tous les modèles.</div></div>
+    <div class="adm-row">
+        <div class="adm-field"><label>Requêtes / minute</label><input class="adm-input" type="number" min="1" name="rpm_limit" value="{{ p.rpm_limit if p else 60 }}"></div>
+        <div class="adm-field"><label>Requêtes / jour</label><input class="adm-input" type="number" min="1" name="daily_request_limit" value="{{ (p.daily_request_limit if p else '') or '' }}" placeholder="illimité"></div>
+    </div>
+{% endmacro %}
+
+{% block aic_body %}
+<section class="adm-card">
+    <div class="adm-card-head"><div><div class="adm-card-title">{{ icon('link') }} Plateformes connectées</div>
+        <div class="adm-card-desc">Chaque application a sa propre clé. Les clés des fournisseurs ne lui sont jamais transmises.</div></div></div>
+    {% if items %}
+    <div class="adm-table-wrap"><table class="adm-table">
+        <thead><tr><th>Plateforme</th><th>Clé</th><th>Permissions</th><th>Limites</th><th>Aujourd’hui</th><th>État</th><th></th></tr></thead>
+        <tbody>
+        {% for p in items %}
+        <tr>
+            <td><b>{{ p.name }}</b><div class="aic-note">dernier usage : {{ p.last_used_at | datetime_format if p.last_used_at else '—' }}</div></td>
+            <td class="mono">{% if p.key_prefix %}{{ p.key_prefix }}…{% else %}<span class="aic-pill bad">révoquée</span>{% endif %}</td>
+            <td>{{ p.allowed_models | join(', ') }}</td>
+            <td>{{ p.rpm_limit }}/min<br>{{ p.daily_request_limit or '∞' }}/jour</td>
+            <td>{{ usage.get(p.id, 0) }} req.</td>
+            <td>{% if p.enabled %}<span class="aic-pill ok">Active</span>{% else %}<span class="aic-pill">Désactivée</span>{% endif %}</td>
+            <td>
+                <div class="aic-row-actions">
+                    <form method="post" action="/ai-center/platforms/{{ p.id }}/toggle">{{ csrf(ai_csrf) }}<button class="btn btn-secondary btn-sm">{{ 'Désactiver' if p.enabled else 'Activer' }}</button></form>
+                    <form method="post" action="/ai-center/platforms/{{ p.id }}/rotate" data-confirm="Générer une nouvelle clé ? L’ancienne cessera de fonctionner." data-confirm-label="Renouveler">{{ csrf(ai_csrf) }}<button class="btn btn-secondary btn-sm">Renouveler</button></form>
+                    {% if p.key_prefix %}<form method="post" action="/ai-center/platforms/{{ p.id }}/revoke" data-confirm="Révoquer la clé de {{ p.name }} ?" data-confirm-label="Révoquer">{{ csrf(ai_csrf) }}<button class="btn btn-danger btn-sm">Révoquer</button></form>{% endif %}
+                    <form method="post" action="/ai-center/platforms/{{ p.id }}/delete" data-confirm="Supprimer {{ p.name }} ?">{{ csrf(ai_csrf) }}<button class="btn btn-danger btn-sm">{{ icon('trash') }}</button></form>
+                </div>
+                <details class="aic-edit"><summary>Permissions et limites</summary>
+                    <form method="post" action="/ai-center/platforms/{{ p.id }}/update" class="adm-form">{{ csrf(ai_csrf) }}{{ limits(p) }}<button class="btn btn-primary btn-sm">Enregistrer</button></form>
+                </details>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="adm-card-body">{{ empty_state('Aucune plateforme', 'Créez une clé d’accès pour Mindus Forge, Market, Cloud ou Pay.', 'link') }}</div>{% endif %}
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('plus') }} Nouvelle plateforme</div></div>
+    <form method="post" action="/ai-center/platforms" class="adm-card-body adm-form">{{ csrf(ai_csrf) }}
+        <div class="adm-field"><label>Nom *</label><input class="adm-input" name="name" required maxlength="80" list="hints">
+            <datalist id="hints">{% for h in hints %}<option value="{{ h }}">{% endfor %}</datalist></div>
+        {{ limits() }}
+        <div class="adm-actions"><button class="btn btn-primary">{{ icon('key') }} Créer et générer la clé</button></div>
+    </form>
+</section>
+
+<section class="adm-card">
+    <div class="adm-card-head"><div class="adm-card-title">{{ icon('terminal') }} Utilisation (côté plateforme)</div></div>
+    <div class="adm-card-body"><pre class="mono" style="white-space:pre-wrap;margin:0;color:var(--cyan)">curl -X POST {{ request.host_url }}ai-gateway/v1/chat/completions \
+  -H "Authorization: Bearer aic_XXXX" -H "Content-Type: application/json" \
+  -d '{"model":"mon-alias","messages":[{"role":"user","content":"Bonjour"}]}'</pre>
+    <div class="aic-note">Format compatible OpenAI. Liste des modèles autorisés : <code>GET /ai-gateway/v1/models</code>. Streaming non pris en charge pour l’instant.</div></div>
+</section>
+{% endblock %}
