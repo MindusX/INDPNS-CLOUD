@@ -136,6 +136,12 @@
                     {% endif %}
                 {% endif %}
 
+                {# AI CENTER — visible uniquement pour le compte propriétaire (is_ai_owner) #}
+                {% if is_ai_owner is defined and is_ai_owner %}
+                    <div class="account-nav-section-label">AI Center</div>
+                    {{ nav_item('/ai-center/', 'AI CENTER', 'sparkles', prefix='/ai-center', badge='Admin') }}
+                {% endif %}
+
                 <div class="account-nav-section-label">Aide</div>
                 {{ nav_item('/support', 'Support',                  'life-buoy') }}
                 {{ nav_item('/terms',   'Conditions d’utilisation', 'file-text') }}

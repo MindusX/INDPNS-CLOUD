@@ -43,6 +43,12 @@
                 </a>
             {% endif %}
 
+            {% if is_ai_owner is defined and is_ai_owner %}
+                <a href="/ai-center/" class="top-bar-btn admin" aria-label="AI Center" title="AI Center">
+                    {{ icon('sparkles') }}<span>AI Center</span>
+                </a>
+            {% endif %}
+
             <a href="/logout" class="top-bar-btn logout" aria-label="Déconnexion" title="Déconnexion" data-no-prefetch>
                 {{ icon('log-out') }}<span>Déconnexion</span>
             </a>
