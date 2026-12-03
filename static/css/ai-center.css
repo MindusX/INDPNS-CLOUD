@@ -1,0 +1,43 @@
+/* INDPNS AI Center — thème bleu nuit (indépendant du thème clair/sombre du compte) */
+.aic {
+    --bg: #070d1f; --bg-card: #0d1631; --surface: #101b3b; --surface-hover: #15224a;
+    --border: #1d2c57; --border-hover: #2b4180; --border-focus: #22d3ee;
+    --text: #e8eeff; --text-secondary: #a5b4d8; --text-muted: #6f80ad;
+    --blue: #3b82f6; --cyan: #22d3ee; --success: #34d399; --warning: #fbbf24; --error: #f87171;
+    --success-bg: rgba(52,211,153,.1); --error-bg: rgba(248,113,113,.1);
+    color: var(--text); background: radial-gradient(1200px 500px at 85% -10%, rgba(34,211,238,.10), transparent 60%), var(--bg);
+    border: 1px solid var(--border); border-radius: 18px; padding: 24px; min-width: 0;
+}
+.aic .account-main-title { color: var(--text); }
+.aic .account-main-subtitle { color: var(--text-secondary); }
+.aic .adm-stat-value { background: linear-gradient(90deg, var(--blue), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.aic .adm-stat-value.ok { background: none; color: var(--success); } .aic .adm-stat-value.warn { background: none; color: var(--warning); } .aic .adm-stat-value.bad { background: none; color: var(--error); }
+.aic .adm-card { box-shadow: 0 0 0 1px rgba(59,130,246,.04), 0 10px 30px rgba(0,0,0,.25); }
+.aic .adm-table th { color: var(--text-muted); } .aic .adm-table td { color: var(--text); border-color: var(--border); }
+.aic .btn-primary { background: linear-gradient(90deg, #2563eb, #0891b2); border: 0; color: #fff; }
+.aic .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.aic code { color: var(--cyan); }
+
+.aic-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 22px; padding-bottom: 4px; scrollbar-width: thin; }
+.aic-tab { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 500; white-space: nowrap;
+    color: var(--text-secondary); text-decoration: none; border: 1px solid transparent; }
+.aic-tab svg { width: 16px; height: 16px; }
+.aic-tab:hover { background: var(--surface); color: var(--text); }
+.aic-tab.active { background: rgba(59,130,246,.15); border-color: rgba(34,211,238,.4); color: var(--cyan); }
+
+.aic-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+.aic-pill.ok { color: var(--success); border-color: rgba(52,211,153,.4); } .aic-pill.warn { color: var(--warning); border-color: rgba(251,191,36,.4); }
+.aic-pill.bad { color: var(--error); border-color: rgba(248,113,113,.4); } .aic-pill.free { color: var(--cyan); border-color: rgba(34,211,238,.4); }
+.aic-row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.aic-row-actions form { margin: 0; }
+.aic details.aic-edit { margin-top: 8px; } .aic details.aic-edit > summary { cursor: pointer; font-size: 12.5px; color: var(--cyan); }
+.aic details.aic-edit .adm-form { margin-top: 12px; padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+.aic-meter { height: 8px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: 6px; }
+.aic-meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+.aic-meter.bad i { background: var(--error); }
+.aic-daily { display: flex; align-items: flex-end; gap: 6px; height: 150px; overflow-x: auto; padding-top: 8px; }
+.aic-daily div { flex: 1 0 28px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 10px; color: var(--text-muted); }
+.aic-daily i { width: 100%; min-height: 2px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, var(--cyan), var(--blue)); }
+.aic-note { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
+.aic-checks { display: flex; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 640px) { .aic { padding: 14px; border-radius: 14px; } }
