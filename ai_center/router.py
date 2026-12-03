@@ -104,27 +104,41 @@ def usable_credentials(provider):
 
 
 # ------------------------------------------------------------- test de clé ----
+def probe(provider, secret):
+    """Teste une clé auprès du fournisseur. Retourne (statut, erreur, liste_de_modèles)."""
+    url, err = validate_provider_url(provider.base_url)
+    if err:
+        return "error", err, []
+    try:
+        r = ADAPTERS.get(provider.adapter, ADAPTERS["openai"])["ping"](provider, secret)
+    except requests.RequestException as e:
+        return "error", f"Fournisseur injoignable ({type(e).__name__})", []
+    if r.status_code in (401, 403):
+        return "auth_error", f"Clé refusée par le fournisseur (HTTP {r.status_code})", []
+    if r.status_code >= 400:
+        return "error", f"Réponse inattendue du fournisseur (HTTP {r.status_code})", []
+    models = []
+    try:
+        data = r.json()
+        items = data.get("data") if isinstance(data, dict) else None
+        models = [m for m in (items or []) if isinstance(m, dict) and m.get("id")]
+    except ValueError:
+        pass
+    return "ok", "", models
+
+
 def test_credential(cred: AICredential):
     provider = cred.provider
-    url, err = validate_provider_url(provider.base_url)
     secret = decrypt_secret(cred.secret_enc)
     cred.last_tested_at = provider.last_checked_at = utcnow()
-    if err or secret is None:
-        cred.status, cred.last_error = "error", (err or "Clé illisible (FERNET_KEY modifiée ?)")
+    if secret is None:
+        status, error = "error", "Clé illisible (FERNET_KEY modifiée ?)"
     else:
-        try:
-            r = ADAPTERS.get(provider.adapter, ADAPTERS["openai"])["ping"](provider, secret)
-            if r.status_code in (401, 403):
-                cred.status, cred.last_error = "auth_error", f"Authentification refusée (HTTP {r.status_code})"
-            elif r.status_code >= 400:
-                cred.status, cred.last_error = "error", f"HTTP {r.status_code}"
-            else:
-                cred.status, cred.last_error = "ok", None
-        except requests.RequestException as e:
-            cred.status, cred.last_error = "error", type(e).__name__
-    provider.last_status = cred.status
+        status, error, _ = probe(provider, secret)
+    cred.status, cred.last_error = status, (error or None)
+    provider.last_status = status
     db.session.commit()
-    return cred.status
+    return status
 
 
 # ---------------------------------------------------------------- routage ----

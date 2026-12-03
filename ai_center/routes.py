@@ -12,22 +12,15 @@ from sqlalchemy import func
 from extensions import db
 from models_ai import (AIAdminLog, AICredential, AIModel, AIPlatform, AIProvider,
                        AIRequestLog, utcnow)
-from ai_center import router
-from ai_center.security import (audit, check_csrf, client_ip, csrf_token, encrypt_secret, free_only,
+from ai_center import catalog, router
+from ai_center.security import (audit, check_csrf, client_ip, csrf_token, decrypt_secret, encrypt_secret, free_only,
                                 hash_platform_key, new_platform_key, owner_required, set_setting,
                                 validate_provider_url, get_setting)
 
 ai_center_bp = Blueprint("ai_center", __name__, url_prefix="/ai-center")
 ai_gateway_bp = Blueprint("ai_gateway", __name__, url_prefix="/ai-gateway/v1")
 
-PRESETS = [  # simples suggestions d'URL ; le caractère gratuit est à vérifier chez chaque fournisseur
-    ("OpenRouter", "openrouter", "https://openrouter.ai/api/v1"),
-    ("Groq", "groq", "https://api.groq.com/openai/v1"),
-    ("Mistral", "mistral", "https://api.mistral.ai/v1"),
-    ("Cerebras", "cerebras", "https://api.cerebras.ai/v1"),
-    ("Google Gemini (compat. OpenAI)", "gemini", "https://generativelanguage.googleapis.com/v1beta/openai"),
-    ("Together AI", "together", "https://api.together.xyz/v1"),
-]
+PRESETS = [(p.name, p.slug, p.base_url) for p in catalog.PRESET_LIST]  # suggestions d'URL
 CAPABILITIES = ["chat", "tools", "vision", "json"]
 PLATFORM_HINTS = ["Mindus Forge", "INDPNS Market", "INDPNS Cloud", "INDPNS Pay"]
 
@@ -258,7 +251,7 @@ def model_delete(mid):
 # ============================================================== Credentials ====
 @ai_center_bp.get("/credentials")
 def credentials():
-    return render_template("ai_center/credentials.html", tab="credentials",
+    return render_template("ai_center/credentials.html", tab="credentials", presets=PRESETS,
                            providers=AIProvider.query.order_by(AIProvider.name).all(),
                            items=db.session.query(AICredential, AIProvider).join(AIProvider)
                            .order_by(AIProvider.name, AICredential.id).all())
@@ -290,6 +283,104 @@ def credential_create():
         audit("credential.create", f"{prov.slug}:{label}")
         db.session.commit()
         flash("Clé enregistrée et chiffrée. Elle ne sera plus jamais affichée.", "success")
+    return redirect("/ai-center/credentials")
+
+
+_SKIP_MODELS = ("embed", "whisper", "tts", "guard", "moderation", "rerank", "dall-e", "image", "audio", "transcribe", "speech")
+
+
+def _import_models(provider, items, limit=40):
+    """Déclare les modèles de chat renvoyés par le fournisseur (capacité « chat » seulement :
+    ajoutez tools/vision vous-même dans l'onglet Modèles si le fournisseur les déclare)."""
+    existing = {m.model_id for m in provider.models}
+    added = 0
+    for it in items:
+        mid = str(it["id"])
+        mid = mid[7:] if mid.startswith("models/") else mid
+        if mid in existing or any(w in mid.lower() for w in _SKIP_MODELS):
+            continue
+        pricing = it.get("pricing") if isinstance(it.get("pricing"), dict) else None
+        if pricing is not None:
+            free = str(pricing.get("prompt")) in ("0", "0.0") and str(pricing.get("completion")) in ("0", "0.0")
+            if provider.is_free and not free:
+                continue          # fournisseur gratuit : on n'importe que ses modèles gratuits
+            is_free = free
+        else:
+            is_free = provider.is_free
+        ctx = it.get("context_length") or it.get("context_window")
+        db.session.add(AIModel(provider_id=provider.id, model_id=mid[:160], alias=mid[:160],
+                               capabilities=["chat"], context_window=ctx if isinstance(ctx, int) else None,
+                               is_free=is_free, enabled=True, priority=100))
+        added += 1
+        if added >= limit:
+            break
+    return added
+
+
+@ai_center_bp.post("/credentials/quick")
+def credential_quick():
+    """Ajout rapide : on colle la clé ; le fournisseur est détecté, la clé testée, puis activée."""
+    secret = (request.form.get("secret") or "").strip()
+    if len(secret) < 8 or any(ch.isspace() for ch in secret):
+        flash("Collez une clé API valide (sans espace).", "error")
+        return redirect("/ai-center/credentials")
+
+    provider, preset, choice = None, None, (request.form.get("provider_choice") or "")
+    if choice.startswith("id:") and choice[3:].isdigit():
+        provider = db.session.get(AIProvider, int(choice[3:]))
+    elif choice.startswith("preset:") and choice[7:] in catalog.PRESETS:
+        preset = catalog.PRESETS[choice[7:]]
+    else:
+        kind, found = catalog.detect(secret)
+        if kind == "unsupported":
+            flash(f"Clé {found} reconnue, mais ce fournisseur n’est pas encore pris en charge (API non compatible OpenAI).", "error")
+            return redirect("/ai-center/credentials")
+        if kind == "unknown":
+            flash("Fournisseur non reconnu d’après la clé. Choisissez-le dans la liste « Fournisseur » puis réessayez "
+                  "(la clé n’a été envoyée à personne).", "warning")
+            return redirect("/ai-center/credentials")
+        preset = found
+    if provider is None and preset is None:
+        flash("Fournisseur introuvable. Choisissez-le dans la liste.", "error")
+        return redirect("/ai-center/credentials")
+    created = False
+    if provider is None:
+        provider = AIProvider.query.filter_by(slug=preset.slug).first()
+        if provider is None:
+            provider = AIProvider(name=preset.name, slug=preset.slug, base_url=preset.base_url, adapter="openai",
+                                  auth_type="bearer", is_free=preset.is_free, priority=100)
+            created = True
+
+    if not created:
+        for c in provider.credentials.all():
+            if decrypt_secret(c.secret_enc) == secret:
+                flash(f"Cette clé est déjà enregistrée pour {provider.name}.", "warning")
+                return redirect("/ai-center/credentials")
+
+    status, error, models = router.probe(provider, secret)
+    if status == "auth_error":
+        db.session.rollback()
+        flash(f"{provider.name} a refusé cette clé : elle n’a pas été enregistrée. Vérifiez qu’elle est complète et active.", "error")
+        return redirect("/ai-center/credentials")
+
+    if created:
+        db.session.add(provider)
+        db.session.flush()
+    now = utcnow()
+    n = provider.credentials.count() + 1
+    cred = AICredential(provider_id=provider.id, label=f"Clé {n}", secret_enc=encrypt_secret(secret), last4=secret[-4:],
+                        status=status, last_error=error or None, last_tested_at=now)
+    provider.last_checked_at, provider.last_status = now, status
+    db.session.add(cred)
+    imported = _import_models(provider, models) if status == "ok" else 0
+    audit("credential.quick", f"{provider.slug}:{status}")
+    db.session.commit()
+    if status == "ok":
+        extra = f" · {imported} modèle(s) ajouté(s)" if imported else ""
+        paid = "" if provider.is_free else " ⚠ Fournisseur payant : bloqué tant que FREE PROVIDERS ONLY est activé (onglet Sécurité)."
+        flash(f"✅ {provider.name} — ACTIF. Clé analysée et testée avec succès{extra}.{paid}", "success")
+    else:
+        flash(f"{provider.name} reconnu, clé enregistrée mais le test a échoué : {error}. Réessayez avec « Tester ».", "warning")
     return redirect("/ai-center/credentials")
 
 
